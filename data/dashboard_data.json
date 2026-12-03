@@ -1,15 +1,15 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-03 05:05:16 UTC",
-  "last_updated_jst": "2026-12-03 14:05:16 JST",
+  "last_updated_utc": "2026-12-03 05:14:02 UTC",
+  "last_updated_jst": "2026-12-03 14:14:02 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": {
-    "ref": 59282521,
-    "description": "v01: Official Gemma 4 31B starter baseline",
-    "start_jst": "2026-12-03 11:55:15 JST",
-    "elapsed_hours": 2.17,
-    "progress_pct": 33.3,
-    "est_completion_jst": "2026-12-03 18:25:15 JST"
+    "ref": 59286950,
+    "description": "v02: 0.388 Stateful Thinking Coach + Fast Actor baseline",
+    "start_jst": "2026-12-03 14:13:53 JST",
+    "elapsed_hours": 0.0,
+    "progress_pct": 5.0,
+    "est_completion_jst": "2026-12-03 20:43:53 JST"
   },
   "my_team": {
     "rank": null,
@@ -27,6 +27,15 @@
   },
   "submissions": [
     {
+      "ref": 59286950,
+      "date_utc": "2026-12-03 05:13:53 UTC",
+      "date_jst": "2026-12-03 14:13:53 JST",
+      "status": "PENDING",
+      "score": null,
+      "description": "v02: 0.388 Stateful Thinking Coach + Fast Actor baseline",
+      "error": ""
+    },
+    {
       "ref": 59282521,
       "date_utc": "2026-12-03 02:55:15 UTC",
       "date_jst": "2026-12-03 11:55:15 JST",
@@ -39,7 +48,7 @@
   "kernel_runs": [
     {
       "ref": "tsuyoshichiba/gga-v02-0388-baseline",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "failure_message": "",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v02-0388-baseline"
     },
@@ -187,7 +196,7 @@
       "id": 764170,
       "title": "Anyone tried Lumine2",
       "votes": 3,
-      "comments": 0,
+      "comments": 1,
       "author": "",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
     },
@@ -268,7 +277,7 @@
     {
       "version": "v02: Stateful Thinking Coach + Fast Actor (0.388 Stack)",
       "kernel_ref": "tsuyoshichiba/gga-v02-0388-baseline",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "expected_score": "Public ~0.374-0.388（Qwen3.8-Flash-Next + SGLang SM120 + Coach/Actor）",
       "objective": "公開最高 0.388 スタックの再現と、96GB VRAM 環境での 6.5分起動・非同期制御・ログの確認",
       "next_step": "Save & Run All 完了後に Submit を実行し、並行して Colab Pro で Tracer / 未知ゲーム検証へ進む"
