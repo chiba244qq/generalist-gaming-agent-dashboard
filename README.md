@@ -7,6 +7,7 @@ Kaggle コンペティション [Generalist Gaming Agent](https://www.kaggle.com
 - `scripts/update_dashboard.py`: Kaggle API から最新の提出履歴・リーダーボード・ディスカッション・カーネル状態を取得し `data/dashboard_data.json` を生成
 - `.github/workflows/update.yml`: 毎時0分にデータを自動更新する GitHub Actions ワークフロー
 - `notebooks/`: 提出用 Kaggle Notebook 管理ディレクトリ
+- `docs/GGA_STRATEGY_AND_GUIDE.md`: コンペ解説・Discussion/Code調査・攻略戦略ドキュメント
 
 ## GitHub Actions 自動更新の設定
 GitHub リポジトリの `Settings > Secrets and variables > Actions` に以下を登録すると、毎時自動更新が有効になります：
