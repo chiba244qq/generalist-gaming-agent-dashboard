@@ -1,23 +1,16 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-03 05:52:11 UTC",
-  "last_updated_jst": "2026-12-03 14:52:11 JST",
+  "last_updated_utc": "2026-12-03 11:43:56 UTC",
+  "last_updated_jst": "2026-12-03 20:43:56 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
-  "active_job": {
-    "ref": 59286950,
-    "description": "v02: 0.388 Stateful Thinking Coach + Fast Actor baseline",
-    "start_jst": "2026-12-03 14:13:53 JST",
-    "elapsed_hours": 0.64,
-    "progress_pct": 9.8,
-    "est_completion_jst": "2026-12-03 20:43:53 JST"
-  },
+  "active_job": null,
   "my_team": {
     "rank": null,
     "team_name": "Tsuyoshi Chiba",
-    "score": 0.0,
+    "score": 0.317,
     "is_my_team": true
   },
-  "best_score": 0.0,
+  "best_score": 0.317,
   "benchmarks": {
     "top_public_lb": 0.588,
     "public_notebook_best": 0.388,
@@ -30,8 +23,8 @@
       "ref": 59286950,
       "date_utc": "2026-12-03 05:13:53 UTC",
       "date_jst": "2026-12-03 14:13:53 JST",
-      "status": "PENDING",
-      "score": null,
+      "status": "COMPLETE",
+      "score": 0.317,
       "description": "v02: 0.388 Stateful Thinking Coach + Fast Actor baseline",
       "error": ""
     },
@@ -39,8 +32,8 @@
       "ref": 59282521,
       "date_utc": "2026-12-03 02:55:15 UTC",
       "date_jst": "2026-12-03 11:55:15 JST",
-      "status": "PENDING",
-      "score": null,
+      "status": "COMPLETE",
+      "score": 0.093,
       "description": "v01: Official Gemma 4 31B starter baseline",
       "error": ""
     }
@@ -210,9 +203,17 @@
       "id": 764170,
       "title": "Anyone tried Lumine2",
       "votes": 3,
-      "comments": 1,
+      "comments": 2,
       "author": "",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
+    },
+    {
+      "id": 763460,
+      "title": "Harness distillation using teacher steering",
+      "votes": 3,
+      "comments": 2,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763460"
     },
     {
       "id": 762867,
@@ -237,14 +238,6 @@
       "comments": 0,
       "author": "",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761501"
-    },
-    {
-      "id": 763460,
-      "title": "Harness distillation using teacher steering",
-      "votes": 2,
-      "comments": 2,
-      "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763460"
     },
     {
       "id": 762902,
