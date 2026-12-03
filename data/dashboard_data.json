@@ -1,14 +1,14 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-03 02:55:31 UTC",
-  "last_updated_jst": "2026-12-03 11:55:31 JST",
+  "last_updated_utc": "2026-12-03 05:05:16 UTC",
+  "last_updated_jst": "2026-12-03 14:05:16 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": {
     "ref": 59282521,
     "description": "v01: Official Gemma 4 31B starter baseline",
     "start_jst": "2026-12-03 11:55:15 JST",
-    "elapsed_hours": 0.0,
-    "progress_pct": 5.0,
+    "elapsed_hours": 2.17,
+    "progress_pct": 33.3,
     "est_completion_jst": "2026-12-03 18:25:15 JST"
   },
   "my_team": {
@@ -37,6 +37,12 @@
     }
   ],
   "kernel_runs": [
+    {
+      "ref": "tsuyoshichiba/gga-v02-0388-baseline",
+      "status": "RUNNING",
+      "failure_message": "",
+      "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v02-0388-baseline"
+    },
     {
       "ref": "tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline",
       "status": "COMPLETE",
@@ -146,6 +152,38 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
     },
     {
+      "id": 761698,
+      "title": "Play the public games here",
+      "votes": 33,
+      "comments": 10,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761698"
+    },
+    {
+      "id": 761749,
+      "title": "How to start: All harness engineering start with a tracer",
+      "votes": 14,
+      "comments": 9,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761749"
+    },
+    {
+      "id": 761671,
+      "title": "Maybe Useful test set",
+      "votes": 6,
+      "comments": 2,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761671"
+    },
+    {
+      "id": 761726,
+      "title": "Paper: AutoPILOT - A Visual Agent Harness for Real-Time Gameplay",
+      "votes": 5,
+      "comments": 0,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761726"
+    },
+    {
       "id": 764170,
       "title": "Anyone tried Lumine2",
       "votes": 3,
@@ -154,68 +192,28 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
     },
     {
-      "id": 764164,
-      "title": "Rules Clarification: Autonomous Learning",
-      "votes": 0,
+      "id": 762867,
+      "title": "are we getting 5 subs/day throughout the competition??",
+      "votes": 3,
       "comments": 0,
       "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764164"
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762867"
     },
     {
-      "id": 764117,
-      "title": "Games recorded by oneself also needs to be made public?",
-      "votes": 0,
-      "comments": 1,
-      "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764117"
-    },
-    {
-      "id": 763960,
-      "title": "Clarification on the Use of ChatGPT Plus for Competition Development",
-      "votes": -2,
-      "comments": 1,
-      "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763960"
-    },
-    {
-      "id": 763861,
-      "title": "Quick curiosity check: how many of us are routing the 4 public games to the public visual solvers on the LB?",
-      "votes": 0,
-      "comments": 2,
-      "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763861"
-    },
-    {
-      "id": 763830,
-      "title": "Question regarding competition participation",
-      "votes": 0,
+      "id": 762744,
+      "title": "How fast a reply actually has to be",
+      "votes": 3,
       "comments": 0,
       "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763830"
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762744"
     },
     {
-      "id": 763810,
-      "title": "How noisy is the public LB? Pooled identical-code repeats, and how many resubmits a change needs",
-      "votes": 0,
+      "id": 761501,
+      "title": "Maybe useful materials",
+      "votes": 3,
       "comments": 0,
       "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763810"
-    },
-    {
-      "id": 763729,
-      "title": " NVIDIA RTX Pro 6000 (96 GB) GPU Access",
-      "votes": 1,
-      "comments": 1,
-      "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763729"
-    },
-    {
-      "id": 763717,
-      "title": "How much Inference delay is right",
-      "votes": 0,
-      "comments": 0,
-      "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763717"
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761501"
     },
     {
       "id": 762902,
@@ -226,20 +224,28 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762902"
     },
     {
-      "id": 762534,
-      "title": "Are game-specific controllers for the four sample games within the rules?",
-      "votes": 1,
-      "comments": 5,
+      "id": 761523,
+      "title": "For those who submitted, how long does submission take?",
+      "votes": 2,
+      "comments": 7,
       "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762534"
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761523"
     },
     {
-      "id": 763537,
-      "title": "rewards that work across games",
-      "votes": 0,
-      "comments": 0,
+      "id": 761382,
+      "title": "A visual guide to the competition: clock, action space, who it fits",
+      "votes": 2,
+      "comments": 1,
       "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763537"
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761382"
+    },
+    {
+      "id": 763729,
+      "title": " NVIDIA RTX Pro 6000 (96 GB) GPU Access",
+      "votes": 1,
+      "comments": 1,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763729"
     },
     {
       "id": 763460,
@@ -250,22 +256,30 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763460"
     },
     {
-      "id": 763335,
-      "title": "Winner MIT license and Apache-2.0 code from public notebooks",
+      "id": 762534,
+      "title": "Are game-specific controllers for the four sample games within the rules?",
       "votes": 1,
-      "comments": 0,
+      "comments": 5,
       "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763335"
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762534"
     }
   ],
   "pipeline": [
+    {
+      "version": "v02: Stateful Thinking Coach + Fast Actor (0.388 Stack)",
+      "kernel_ref": "tsuyoshichiba/gga-v02-0388-baseline",
+      "status": "RUNNING",
+      "expected_score": "Public ~0.374-0.388（Qwen3.8-Flash-Next + SGLang SM120 + Coach/Actor）",
+      "objective": "公開最高 0.388 スタックの再現と、96GB VRAM 環境での 6.5分起動・非同期制御・ログの確認",
+      "next_step": "Save & Run All 完了後に Submit を実行し、並行して Colab Pro で Tracer / 未知ゲーム検証へ進む"
+    },
     {
       "version": "v01: Official Gemma 4 31B Starter Baseline",
       "kernel_ref": "tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline",
       "status": "COMPLETE",
       "expected_score": "Public ~0.093（公式スターター再現・提出パイプライン疎通確認）",
       "objective": "RTX Pro 6000 (96GB) 環境での GGAInferenceServer 疎通・評価時間・ログ形式のベースライン確認",
-      "next_step": "Save & Run All 完了後に初回 Submit を実行し、以降 v02 で非同期 Thinking Coach + Fast Actor アーキテクチャへ移行"
+      "next_step": "評価実行中（Ref 59282521 / 完了待ち）"
     }
   ],
   "key_insights": [
