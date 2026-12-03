@@ -7,7 +7,12 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
   <script>
+    if (window.mermaid) {
+      mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose', fontFamily: 'Inter, sans-serif' });
+    }
     tailwind.config = {
       darkMode: 'class',
       theme: {
@@ -39,6 +44,23 @@
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
+    .md-content h1 { font-size: 1.6rem; font-weight: 800; margin-top: 1.25rem; margin-bottom: 0.75rem; color: #fff; border-bottom: 1px solid #374151; padding-bottom: 0.4rem; }
+    .md-content h2 { font-size: 1.25rem; font-weight: 700; margin-top: 1.5rem; margin-bottom: 0.6rem; color: #f3f4f6; border-bottom: 1px solid #1f2937; padding-bottom: 0.3rem; }
+    .md-content h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1.1rem; margin-bottom: 0.4rem; color: #e5e7eb; }
+    .md-content p { margin-bottom: 0.8rem; line-height: 1.65; color: #d1d5db; font-size: 0.9rem; }
+    .md-content ul, .md-content ol { margin-left: 1.4rem; margin-bottom: 0.9rem; font-size: 0.9rem; color: #d1d5db; }
+    .md-content ul { list-style-type: disc; }
+    .md-content ol { list-style-type: decimal; }
+    .md-content li { margin-bottom: 0.3rem; }
+    .md-content pre { background: #0B0F19; border: 1px solid #1F2937; padding: 1rem; border-radius: 0.75rem; overflow-x: auto; margin-bottom: 1rem; }
+    .md-content code { background: #1f2937; color: #818cf8; padding: 0.15rem 0.35rem; border-radius: 0.25rem; font-size: 0.82rem; }
+    .md-content pre code { background: transparent; color: #e5e7eb; padding: 0; }
+    .md-content table { width: 100%; border-collapse: collapse; margin-bottom: 1.1rem; font-size: 0.82rem; }
+    .md-content th, .md-content td { border: 1px solid #374151; padding: 0.5rem 0.75rem; text-align: left; }
+    .md-content th { background: #1f2937; color: #f9fafb; font-weight: 600; }
+    .md-content blockquote { border-left: 4px solid #6366f1; padding-left: 1rem; margin: 0 0 1rem 0; color: #9ca3af; }
+    .md-content a { color: #818cf8; text-decoration: underline; }
+    .md-content hr { border-color: #1f2937; margin: 1.5rem 0; }
   </style>
 </head>
 <body class="min-h-screen antialiased selection:bg-brand-500 selection:text-white">
@@ -67,6 +89,11 @@
             Syncs via GitHub Actions hourly
           </p>
         </div>
+        <a href="#docs-section"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-brand-500/10 hover:bg-brand-500/20 text-brand-400 border border-brand-500/20 transition">
+          <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+          Docs
+        </a>
         <a href="https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard" target="_blank" rel="noopener noreferrer"
            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-dark-card hover:bg-dark-border text-gray-200 border border-dark-border transition">
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
@@ -213,6 +240,18 @@
           </table>
         </div>
       </div>
+    </section>
+
+    <!-- DOCUMENTATION & GUIDES -->
+    <section id="docs-section" class="glass-card rounded-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <i data-lucide="book-open" class="w-4 h-4 text-brand-400"></i>
+          Strategy & Technical Docs (Markdown)
+        </h2>
+        <span class="text-xs text-gray-400">クリックしてモーダルで閲覧</span>
+      </div>
+      <div id="docs-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
     <!-- DISCUSSIONS -->
@@ -368,6 +407,23 @@
           </tr>
         `).join('');
 
+        // Docs
+        const docsListEl = document.getElementById('docs-list');
+        const docs = data.docs || [];
+        docsListEl.innerHTML = docs.length ? docs.map(doc => `
+          <button onclick="openDocModal('${doc.path}', '${doc.title.replace(/'/g, "\\'")}')"
+                  class="text-left p-4 rounded-xl bg-dark-bg/70 border border-dark-border hover:border-brand-500/50 hover:bg-dark-card transition group">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-xs font-bold text-white group-hover:text-brand-400 transition flex items-center gap-1.5">
+                <i data-lucide="file-text" class="w-3.5 h-3.5 text-brand-400 shrink-0"></i>
+                ${doc.title}
+              </span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-brand-500/10 text-brand-400 shrink-0">${doc.filename}</span>
+            </div>
+            <p class="text-xs text-gray-400 line-clamp-2">${doc.summary || 'Markdown ドキュメントを開く'}</p>
+          </button>
+        `).join('') : '<p class="text-xs text-gray-500">ドキュメントがありません</p>';
+
         // Discussions
         document.getElementById('discussions-list').innerHTML = (data.discussions || []).slice(0, 10).map(d => `
           <a href="${d.url}" target="_blank" rel="noopener noreferrer"
@@ -386,6 +442,60 @@
       }
     }
     loadDashboard();
+
+    async function openDocModal(docPath, title) {
+      const modal = document.getElementById('doc-modal');
+      const modalTitle = document.getElementById('doc-modal-title');
+      const modalBody = document.getElementById('doc-modal-body');
+      modalTitle.textContent = title;
+      modalBody.innerHTML = '<p class="text-gray-400 text-sm">Loading...</p>';
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      try {
+        const res = await fetch(docPath + '?t=' + Date.now());
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const mdText = await res.text();
+        modalBody.innerHTML = marked.parse(mdText);
+
+        // Render Mermaid blocks if present
+        const mermaidBlocks = modalBody.querySelectorAll('pre code.language-mermaid');
+        if (mermaidBlocks.length && window.mermaid) {
+          mermaidBlocks.forEach(block => {
+            const pre = block.parentElement;
+            const div = document.createElement('div');
+            div.className = 'mermaid my-4 flex justify-center';
+            div.textContent = block.textContent;
+            pre.replaceWith(div);
+          });
+          await mermaid.run({ nodes: modalBody.querySelectorAll('.mermaid') });
+        }
+      } catch (err) {
+        modalBody.innerHTML = `<p class="text-rose-400 text-sm">ドキュメントの読み込みに失敗しました: ${err.message}</p>`;
+      }
+    }
+
+    function closeDocModal() {
+      document.getElementById('doc-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeDocModal();
+    });
   </script>
+
+  <!-- MARKDOWN DOCUMENT MODAL -->
+  <div id="doc-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="if (event.target === this) closeDocModal()">
+    <div class="bg-dark-card border border-dark-border rounded-2xl max-w-4xl w-full max-h-[88vh] flex flex-col shadow-2xl">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-dark-border">
+        <h3 id="doc-modal-title" class="text-sm font-bold text-white truncate pr-4">Document</h3>
+        <button onclick="closeDocModal()" class="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-dark-border transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="doc-modal-body" class="p-6 overflow-y-auto md-content"></div>
+    </div>
+  </div>
 </body>
 </html>

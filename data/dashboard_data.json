@@ -1,14 +1,14 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-03 05:14:02 UTC",
-  "last_updated_jst": "2026-12-03 14:14:02 JST",
+  "last_updated_utc": "2026-12-03 05:52:11 UTC",
+  "last_updated_jst": "2026-12-03 14:52:11 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": {
     "ref": 59286950,
     "description": "v02: 0.388 Stateful Thinking Coach + Fast Actor baseline",
     "start_jst": "2026-12-03 14:13:53 JST",
-    "elapsed_hours": 0.0,
-    "progress_pct": 5.0,
+    "elapsed_hours": 0.64,
+    "progress_pct": 9.8,
     "est_completion_jst": "2026-12-03 20:43:53 JST"
   },
   "my_team": {
@@ -57,6 +57,20 @@
       "status": "COMPLETE",
       "failure_message": "",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline"
+    }
+  ],
+  "docs": [
+    {
+      "filename": "GGA_STRATEGY_AND_GUIDE.md",
+      "path": "docs/GGA_STRATEGY_AND_GUIDE.md",
+      "title": "Generalist Gaming Agent (GGA) — コンペティション徹底解説 & 攻略戦略ガイド",
+      "summary": "* **課題**: 10ジャンル・計 **32本の初見リアルタイムブラウザゲーム** を、事前の個別学習なしでプレイする単一のオフライン AI エージェントを構築する。"
+    },
+    {
+      "filename": "V02_0388_STACK_EXPLAINED.md",
+      "path": "docs/V02_0388_STACK_EXPLAINED.md",
+      "title": "候補 A（`v02` ベースライン）：`0.388` Stateful Thinking Coach + Fast Actor 徹底解説",
+      "summary": "公式スターター（Gemma 4 31B / Public LB `0.093`）は、**「1人の賢い人が、毎回じっくり画面を見てから1ボタンずつ押す」** スタイルでした。これでは 1手に 1秒以上かかり、リアルタイムゲームでは敵にぶつかっ"
     }
   ],
   "leaderboard_sample": [
@@ -156,14 +170,14 @@
       "id": 760722,
       "title": "How to get started + Competition's Official Discord",
       "votes": 2,
-      "comments": 0,
+      "comments": 1,
       "author": "",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
     },
     {
       "id": 761698,
       "title": "Play the public games here",
-      "votes": 33,
+      "votes": 34,
       "comments": 10,
       "author": "",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761698"
@@ -225,6 +239,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761501"
     },
     {
+      "id": 763460,
+      "title": "Harness distillation using teacher steering",
+      "votes": 2,
+      "comments": 2,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763460"
+    },
+    {
       "id": 762902,
       "title": "Run-to-run variance",
       "votes": 2,
@@ -255,14 +277,6 @@
       "comments": 1,
       "author": "",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763729"
-    },
-    {
-      "id": 763460,
-      "title": "Harness distillation using teacher steering",
-      "votes": 1,
-      "comments": 2,
-      "author": "",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763460"
     },
     {
       "id": 762534,

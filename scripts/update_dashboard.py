@@ -157,7 +157,33 @@ def main():
                 "url": f"https://www.kaggle.com/code/{k_ref}",
             })
 
-    # 5. Assemble Payload
+    # 5. Scan Markdown Docs
+    docs_list = []
+    docs_dir = BASE_DIR / "docs"
+    if docs_dir.exists():
+        for md_path in sorted(docs_dir.glob("*.md")):
+            title = md_path.stem
+            summary = ""
+            try:
+                lines = md_path.read_text(encoding="utf-8").splitlines()
+                for line in lines:
+                    s = line.strip()
+                    if s.startswith("# "):
+                        title = s[2:].strip()
+                    elif s and not s.startswith("#") and not s.startswith(">") and not s.startswith("---") and not summary:
+                        summary = s[:120]
+                    if title != md_path.stem and summary:
+                        break
+            except Exception:
+                pass
+            docs_list.append({
+                "filename": md_path.name,
+                "path": f"docs/{md_path.name}",
+                "title": title,
+                "summary": summary,
+            })
+
+    # 6. Assemble Payload
     payload = {
         "competition": COMPETITION,
         "last_updated_utc": now_utc.strftime("%Y-%m-%d %H:%M:%S UTC"),
@@ -175,6 +201,7 @@ def main():
         },
         "submissions": submissions,
         "kernel_runs": kernel_runs,
+        "docs": docs_list,
         "leaderboard_sample": leaderboard[:15],
         "discussions": topics,
         "pipeline": [
