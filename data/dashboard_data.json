@@ -1,9 +1,16 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-03 02:52:43 UTC",
-  "last_updated_jst": "2026-12-03 11:52:43 JST",
+  "last_updated_utc": "2026-12-03 02:55:31 UTC",
+  "last_updated_jst": "2026-12-03 11:55:31 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
-  "active_job": null,
+  "active_job": {
+    "ref": 59282521,
+    "description": "v01: Official Gemma 4 31B starter baseline",
+    "start_jst": "2026-12-03 11:55:15 JST",
+    "elapsed_hours": 0.0,
+    "progress_pct": 5.0,
+    "est_completion_jst": "2026-12-03 18:25:15 JST"
+  },
   "my_team": {
     "rank": null,
     "team_name": "Tsuyoshi Chiba",
@@ -18,11 +25,21 @@
     "official_starter_drex": 0.058,
     "human_baseline": 1.0
   },
-  "submissions": [],
+  "submissions": [
+    {
+      "ref": 59282521,
+      "date_utc": "2026-12-03 02:55:15 UTC",
+      "date_jst": "2026-12-03 11:55:15 JST",
+      "status": "PENDING",
+      "score": null,
+      "description": "v01: Official Gemma 4 31B starter baseline",
+      "error": ""
+    }
+  ],
   "kernel_runs": [
     {
       "ref": "tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "failure_message": "",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline"
     }
@@ -245,7 +262,7 @@
     {
       "version": "v01: Official Gemma 4 31B Starter Baseline",
       "kernel_ref": "tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "expected_score": "Public ~0.093（公式スターター再現・提出パイプライン疎通確認）",
       "objective": "RTX Pro 6000 (96GB) 環境での GGAInferenceServer 疎通・評価時間・ログ形式のベースライン確認",
       "next_step": "Save & Run All 完了後に初回 Submit を実行し、以降 v02 で非同期 Thinking Coach + Fast Actor アーキテクチャへ移行"
