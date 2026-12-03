@@ -1,0 +1,271 @@
+{
+  "competition": "generalist-gaming-agent",
+  "last_updated_utc": "2026-12-03 02:52:43 UTC",
+  "last_updated_jst": "2026-12-03 11:52:43 JST",
+  "deadline_utc": "2027-03-01 23:59:00 UTC",
+  "active_job": null,
+  "my_team": {
+    "rank": null,
+    "team_name": "Tsuyoshi Chiba",
+    "score": 0.0,
+    "is_my_team": true
+  },
+  "best_score": 0.0,
+  "benchmarks": {
+    "top_public_lb": 0.588,
+    "public_notebook_best": 0.388,
+    "official_starter_gemma4": 0.093,
+    "official_starter_drex": 0.058,
+    "human_baseline": 1.0
+  },
+  "submissions": [],
+  "kernel_runs": [
+    {
+      "ref": "tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline",
+      "status": "RUNNING",
+      "failure_message": "",
+      "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline"
+    }
+  ],
+  "leaderboard_sample": [
+    {
+      "rank": 1,
+      "team_name": "Daniel Franzen",
+      "score": 0.588,
+      "is_my_team": false
+    },
+    {
+      "rank": 2,
+      "team_name": "Majkel",
+      "score": 0.505,
+      "is_my_team": false
+    },
+    {
+      "rank": 3,
+      "team_name": "Elias T.-H. Shieh",
+      "score": 0.494,
+      "is_my_team": false
+    },
+    {
+      "rank": 4,
+      "team_name": "Android",
+      "score": 0.49,
+      "is_my_team": false
+    },
+    {
+      "rank": 5,
+      "team_name": "Keith Tyser",
+      "score": 0.477,
+      "is_my_team": false
+    },
+    {
+      "rank": 6,
+      "team_name": "Zero",
+      "score": 0.448,
+      "is_my_team": false
+    },
+    {
+      "rank": 7,
+      "team_name": "Emre Cirak",
+      "score": 0.446,
+      "is_my_team": false
+    },
+    {
+      "rank": 8,
+      "team_name": "Lebxgue.",
+      "score": 0.441,
+      "is_my_team": false
+    },
+    {
+      "rank": 9,
+      "team_name": "Dries @ Tufa Labs",
+      "score": 0.422,
+      "is_my_team": false
+    },
+    {
+      "rank": 10,
+      "team_name": "hwlee",
+      "score": 0.42,
+      "is_my_team": false
+    },
+    {
+      "rank": 11,
+      "team_name": "Arihant Jain",
+      "score": 0.418,
+      "is_my_team": false
+    },
+    {
+      "rank": 12,
+      "team_name": "Saeed Sabzeh",
+      "score": 0.41,
+      "is_my_team": false
+    },
+    {
+      "rank": 13,
+      "team_name": "Giridharan R",
+      "score": 0.4,
+      "is_my_team": false
+    },
+    {
+      "rank": 14,
+      "team_name": "Mevlana Yalçın",
+      "score": 0.4,
+      "is_my_team": false
+    },
+    {
+      "rank": 15,
+      "team_name": "Pratham Jain",
+      "score": 0.399,
+      "is_my_team": false
+    }
+  ],
+  "discussions": [
+    {
+      "id": 760722,
+      "title": "How to get started + Competition's Official Discord",
+      "votes": 2,
+      "comments": 0,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
+    },
+    {
+      "id": 764170,
+      "title": "Anyone tried Lumine2",
+      "votes": 3,
+      "comments": 0,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
+    },
+    {
+      "id": 764164,
+      "title": "Rules Clarification: Autonomous Learning",
+      "votes": 0,
+      "comments": 0,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764164"
+    },
+    {
+      "id": 764117,
+      "title": "Games recorded by oneself also needs to be made public?",
+      "votes": 0,
+      "comments": 1,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764117"
+    },
+    {
+      "id": 763960,
+      "title": "Clarification on the Use of ChatGPT Plus for Competition Development",
+      "votes": -2,
+      "comments": 1,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763960"
+    },
+    {
+      "id": 763861,
+      "title": "Quick curiosity check: how many of us are routing the 4 public games to the public visual solvers on the LB?",
+      "votes": 0,
+      "comments": 2,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763861"
+    },
+    {
+      "id": 763830,
+      "title": "Question regarding competition participation",
+      "votes": 0,
+      "comments": 0,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763830"
+    },
+    {
+      "id": 763810,
+      "title": "How noisy is the public LB? Pooled identical-code repeats, and how many resubmits a change needs",
+      "votes": 0,
+      "comments": 0,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763810"
+    },
+    {
+      "id": 763729,
+      "title": " NVIDIA RTX Pro 6000 (96 GB) GPU Access",
+      "votes": 1,
+      "comments": 1,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763729"
+    },
+    {
+      "id": 763717,
+      "title": "How much Inference delay is right",
+      "votes": 0,
+      "comments": 0,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763717"
+    },
+    {
+      "id": 762902,
+      "title": "Run-to-run variance",
+      "votes": 2,
+      "comments": 6,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762902"
+    },
+    {
+      "id": 762534,
+      "title": "Are game-specific controllers for the four sample games within the rules?",
+      "votes": 1,
+      "comments": 5,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762534"
+    },
+    {
+      "id": 763537,
+      "title": "rewards that work across games",
+      "votes": 0,
+      "comments": 0,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763537"
+    },
+    {
+      "id": 763460,
+      "title": "Harness distillation using teacher steering",
+      "votes": 1,
+      "comments": 2,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763460"
+    },
+    {
+      "id": 763335,
+      "title": "Winner MIT license and Apache-2.0 code from public notebooks",
+      "votes": 1,
+      "comments": 0,
+      "author": "",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763335"
+    }
+  ],
+  "pipeline": [
+    {
+      "version": "v01: Official Gemma 4 31B Starter Baseline",
+      "kernel_ref": "tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline",
+      "status": "RUNNING",
+      "expected_score": "Public ~0.093（公式スターター再現・提出パイプライン疎通確認）",
+      "objective": "RTX Pro 6000 (96GB) 環境での GGAInferenceServer 疎通・評価時間・ログ形式のベースライン確認",
+      "next_step": "Save & Run All 完了後に初回 Submit を実行し、以降 v02 で非同期 Thinking Coach + Fast Actor アーキテクチャへ移行"
+    }
+  ],
+  "key_insights": [
+    {
+      "title": "Thinking Coach + Fast Actor 非同期二層構成",
+      "tag": "ARCHITECTURE",
+      "desc": "公開上位（0.35〜0.388）は、低頻度で戦略を立案する Coach と高頻度で操作を返す Actor を分離し、sequence マクロを活用しています。"
+    },
+    {
+      "title": "Run-to-run variance（再現性ブレ）と時間コスト",
+      "tag": "RISK",
+      "desc": "同一コードでもスコアが大きく変動する報告があり、1回の提出評価に約6〜7時間を要するため、4サンプルゲームでのローカルハーネス評価が不可欠です。"
+    },
+    {
+      "title": "Private 16ゲームの未知環境リスク",
+      "tag": "GENERALIZATION",
+      "desc": "全32ゲームのうち Public 16 / Private 16 が完全に分離されているため、公開4ゲームへの過剰適合を避ける汎用プロンプト・適応設計が重要です。"
+    }
+  ]
+}

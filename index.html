@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ja" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generalist Gaming Agent — Live Competition Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              400: '#818cf8',
+              500: '#6366f1',
+              600: '#4f46e5',
+              900: '#312e81',
+            },
+            dark: {
+              bg: '#0B0F19',
+              card: '#111827',
+              border: '#1F2937',
+              subtle: '#374151'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+    body { font-family: 'Inter', sans-serif; background-color: #0B0F19; color: #F3F4F6; }
+    code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-brand-500 selection:text-white">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="border-b border-dark-border bg-dark-bg/80 backdrop-blur sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-400 flex items-center justify-center shadow-lg shadow-brand-500/20">
+          <i data-lucide="gamepad-2" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <h1 class="text-base font-bold text-white flex items-center gap-2">
+            Generalist Gaming Agent
+            <span class="text-xs px-2 py-0.5 rounded-full bg-brand-500/10 text-brand-400 border border-brand-500/20 font-mono font-medium">LIVE</span>
+          </h1>
+          <p class="text-xs text-gray-400">Team: <span class="font-semibold text-gray-200" id="team-name">Tsuyoshi Chiba</span> · GARC / Kaggle ($50,000)</p>
+        </div>
+      </div>
+
+      <div class="flex items-center space-x-4">
+        <div class="text-right hidden sm:block">
+          <p class="text-xs text-gray-400 font-mono">Last Updated: <span id="last-updated" class="text-gray-200">Loading...</span></p>
+          <p class="text-[11px] text-emerald-400 flex items-center justify-end gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            Syncs via GitHub Actions hourly
+          </p>
+        </div>
+        <a href="https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg bg-dark-card hover:bg-dark-border text-gray-200 border border-dark-border transition">
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          Leaderboard
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- ACTIVE SUBMISSION BANNER -->
+    <div id="active-job-card" class="glass-card rounded-2xl p-6 border-brand-500/30 relative overflow-hidden shadow-2xl shadow-brand-900/10 hidden">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+        <div class="flex items-center space-x-3">
+          <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+          </span>
+          <div>
+            <h2 class="text-sm font-bold text-white uppercase tracking-wider">Active Evaluation Running (32 Games)</h2>
+            <p class="text-xs text-gray-400 font-mono" id="active-job-desc">-</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-4 text-xs font-mono">
+          <span class="text-gray-400">Elapsed: <strong class="text-white" id="active-job-elapsed">-</strong>h</span>
+          <span class="text-gray-400">Est. Done: <strong class="text-emerald-400" id="active-job-est">-</strong></span>
+        </div>
+      </div>
+      <div class="w-full bg-dark-bg rounded-full h-2.5 overflow-hidden border border-dark-border">
+        <div id="active-job-bar" class="bg-gradient-to-r from-brand-600 to-amber-400 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- KPI CARDS -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-gray-400">Best Public Score</span>
+          <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i>
+        </div>
+        <div class="text-3xl font-extrabold text-white font-mono" id="kpi-best-score">0.000</div>
+        <p class="text-xs text-gray-400 mt-1" id="kpi-score-gap">1st Place: -</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-gray-400">Current LB Rank</span>
+          <i data-lucide="bar-chart-2" class="w-4 h-4 text-brand-400"></i>
+        </div>
+        <div class="text-3xl font-extrabold text-white font-mono" id="kpi-rank">-</div>
+        <p class="text-xs text-gray-400 mt-1" id="kpi-sub-count">Submissions: 0</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-gray-400">Latest Kernel Build</span>
+          <i data-lucide="cpu" class="w-4 h-4 text-sky-400"></i>
+        </div>
+        <div class="text-xl font-bold text-white font-mono truncate" id="kpi-kernel-status">-</div>
+        <p class="text-xs text-gray-400 mt-2 truncate" id="kpi-kernel-ref">-</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-gray-400">Submission Deadline</span>
+          <i data-lucide="clock" class="w-4 h-4 text-emerald-400"></i>
+        </div>
+        <div class="text-3xl font-extrabold text-white font-mono" id="kpi-days-left">-</div>
+        <p class="text-xs text-gray-400 mt-1">2027-03-01 23:59 UTC</p>
+      </div>
+    </section>
+
+    <!-- CHARTS & BENCHMARKS -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl p-6 lg:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-sm font-bold text-white uppercase tracking-wider">Score Progression & Benchmarks</h2>
+            <p class="text-xs text-gray-400">Human Baseline = 1.000 (16 Public / 16 Private Games)</p>
+          </div>
+        </div>
+        <div class="h-64">
+          <canvas id="scoreChart"></canvas>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider">Reference Benchmarks</h2>
+        <div class="space-y-3 text-xs" id="benchmark-list"></div>
+      </div>
+    </section>
+
+    <!-- PIPELINE & KEY INSIGHTS -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <i data-lucide="git-branch" class="w-4 h-4 text-brand-400"></i>
+          Agent Pipeline
+        </h2>
+        <div id="pipeline-list" class="space-y-3"></div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider flex items-center gap-2">
+          <i data-lucide="lightbulb" class="w-4 h-4 text-amber-400"></i>
+          Competition Constraints & Insights
+        </h2>
+        <div id="insights-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- SUBMISSIONS & LEADERBOARD -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="glass-card rounded-2xl p-6">
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Submission Ledger</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-dark-border text-gray-400">
+                <th class="py-2 pr-3">Date (JST)</th>
+                <th class="py-2 pr-3">Status</th>
+                <th class="py-2 pr-3">Score</th>
+                <th class="py-2">Description</th>
+              </tr>
+            </thead>
+            <tbody id="submissions-tbody" class="divide-y divide-dark-border/60"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6">
+        <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Public Leaderboard (Top 15)</h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead>
+              <tr class="border-b border-dark-border text-gray-400">
+                <th class="py-2 pr-3">Rank</th>
+                <th class="py-2 pr-3">Team</th>
+                <th class="py-2 text-right">Score</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody" class="divide-y divide-dark-border/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCUSSIONS -->
+    <section class="glass-card rounded-2xl p-6">
+      <h2 class="text-sm font-bold text-white uppercase tracking-wider mb-4">Recent Top Discussions</h2>
+      <div id="discussions-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+  </main>
+
+  <script>
+    async function loadDashboard() {
+      try {
+        const res = await fetch('data/dashboard_data.json?t=' + Date.now());
+        const data = await res.json();
+
+        document.getElementById('last-updated').textContent = data.last_updated_jst || data.last_updated_utc;
+        document.getElementById('team-name').textContent = data.my_team?.team_name || 'Tsuyoshi Chiba';
+
+        // Active job
+        if (data.active_job) {
+          const card = document.getElementById('active-job-card');
+          card.classList.remove('hidden');
+          document.getElementById('active-job-desc').textContent = data.active_job.description || `Ref #${data.active_job.ref}`;
+          document.getElementById('active-job-elapsed').textContent = data.active_job.elapsed_hours;
+          document.getElementById('active-job-est').textContent = data.active_job.est_completion_jst;
+          document.getElementById('active-job-bar').style.width = `${data.active_job.progress_pct}%`;
+        }
+
+        // KPIs
+        const bestScore = data.best_score || 0;
+        const topLB = data.benchmarks?.top_public_lb || 0.588;
+        document.getElementById('kpi-best-score').textContent = bestScore.toFixed(3);
+        document.getElementById('kpi-score-gap').textContent = `1st Place: ${topLB.toFixed(3)} (Gap: ${(topLB - bestScore).toFixed(3)})`;
+        document.getElementById('kpi-rank').textContent = data.my_team?.rank ? `#${data.my_team.rank}` : 'Unranked';
+        document.getElementById('kpi-sub-count').textContent = `Submissions: ${(data.submissions || []).length}`;
+
+        const k0 = (data.kernel_runs || [])[0];
+        if (k0) {
+          document.getElementById('kpi-kernel-status').textContent = k0.status;
+          document.getElementById('kpi-kernel-ref').innerHTML = `<a href="${k0.url}" target="_blank" class="text-brand-400 hover:underline">${k0.ref}</a>`;
+        }
+
+        const deadline = new Date(data.deadline_utc || '2027-03-01T23:59:00Z');
+        const daysLeft = Math.max(0, Math.ceil((deadline - new Date()) / (1000 * 60 * 60 * 24)));
+        document.getElementById('kpi-days-left').textContent = `${daysLeft}d`;
+
+        // Benchmarks
+        const bList = document.getElementById('benchmark-list');
+        const bItems = [
+          { label: 'Human Baseline (Cap)', val: 1.000, color: 'bg-gray-500' },
+          { label: 'Public LB #1', val: topLB, color: 'bg-amber-400' },
+          { label: 'Top Public Notebook (Coach+Actor)', val: data.benchmarks?.public_notebook_best || 0.388, color: 'bg-emerald-400' },
+          { label: 'Official Starter (Gemma 4 31B)', val: data.benchmarks?.official_starter_gemma4 || 0.093, color: 'bg-sky-400' },
+          { label: 'Official Starter (Drex Max)', val: data.benchmarks?.official_starter_drex || 0.058, color: 'bg-indigo-400' },
+        ];
+        bList.innerHTML = bItems.map(b => `
+          <div>
+            <div class="flex justify-between mb-1">
+              <span class="text-gray-300">${b.label}</span>
+              <span class="font-mono font-bold text-white">${b.val.toFixed(3)}</span>
+            </div>
+            <div class="w-full bg-dark-bg h-2 rounded-full overflow-hidden border border-dark-border">
+              <div class="${b.color} h-2 rounded-full" style="width: ${Math.min(100, b.val * 100)}%"></div>
+            </div>
+          </div>
+        `).join('');
+
+        // Chart
+        const completed = (data.submissions || []).filter(s => s.score !== null).reverse();
+        const labels = completed.length ? completed.map((s, i) => `Sub #${i + 1}`) : ['Baseline Target'];
+        const values = completed.length ? completed.map(s => s.score) : [0];
+        new Chart(document.getElementById('scoreChart'), {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'My Public Score',
+                data: values,
+                borderColor: '#6366f1',
+                backgroundColor: 'rgba(99, 102, 241, 0.15)',
+                fill: true,
+                tension: 0.3,
+              },
+              {
+                label: 'Top Public Notebook (0.388)',
+                data: labels.map(() => 0.388),
+                borderColor: '#10b981',
+                borderDash: [5, 5],
+                pointRadius: 0,
+              },
+              {
+                label: `Public LB #1 (${topLB.toFixed(3)})`,
+                data: labels.map(() => topLB),
+                borderColor: '#f59e0b',
+                borderDash: [5, 5],
+                pointRadius: 0,
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { min: 0, max: Math.max(0.7, topLB + 0.1), grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#9ca3af' } },
+              x: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#9ca3af' } }
+            },
+            plugins: { legend: { labels: { color: '#d1d5db' } } }
+          }
+        });
+
+        // Pipeline
+        document.getElementById('pipeline-list').innerHTML = (data.pipeline || []).map(p => `
+          <div class="p-4 rounded-xl bg-dark-bg/70 border border-dark-border space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold text-white">${p.version}</span>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-brand-500/10 text-brand-400 border border-brand-500/20">${p.status}</span>
+            </div>
+            <p class="text-xs text-gray-300">${p.objective}</p>
+            <p class="text-[11px] text-emerald-400">Next: ${p.next_step}</p>
+          </div>
+        `).join('');
+
+        // Insights
+        document.getElementById('insights-list').innerHTML = (data.key_insights || []).map(ins => `
+          <div class="p-4 rounded-xl bg-dark-bg/70 border border-dark-border space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">${ins.title}</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-400">${ins.tag}</span>
+            </div>
+            <p class="text-xs text-gray-400 leading-relaxed">${ins.desc}</p>
+          </div>
+        `).join('');
+
+        // Submissions Table
+        const subs = data.submissions || [];
+        document.getElementById('submissions-tbody').innerHTML = subs.length ? subs.map(s => `
+          <tr>
+            <td class="py-2 pr-3 font-mono text-gray-300 whitespace-nowrap">${s.date_jst}</td>
+            <td class="py-2 pr-3 font-mono">${s.status}</td>
+            <td class="py-2 pr-3 font-mono font-bold text-white">${s.score !== null ? s.score.toFixed(3) : '-'}</td>
+            <td class="py-2 text-gray-400">${s.description || '-'}</td>
+          </tr>
+        `).join('') : `<tr><td colspan="4" class="py-4 text-center text-gray-500">まだ提出履歴がありません（v01 カーネル実行中）</td></tr>`;
+
+        // Leaderboard Table
+        document.getElementById('leaderboard-tbody').innerHTML = (data.leaderboard_sample || []).map(r => `
+          <tr class="${r.is_my_team ? 'bg-brand-500/10' : ''}">
+            <td class="py-2 pr-3 font-mono text-gray-300">#${r.rank}</td>
+            <td class="py-2 pr-3 font-medium ${r.is_my_team ? 'text-brand-400 font-bold' : 'text-gray-200'}">${r.team_name}</td>
+            <td class="py-2 text-right font-mono font-bold text-white">${r.score.toFixed(3)}</td>
+          </tr>
+        `).join('');
+
+        // Discussions
+        document.getElementById('discussions-list').innerHTML = (data.discussions || []).slice(0, 10).map(d => `
+          <a href="${d.url}" target="_blank" rel="noopener noreferrer"
+             class="p-3 rounded-xl bg-dark-bg/70 border border-dark-border hover:border-brand-500/40 transition flex items-start justify-between gap-3">
+            <div>
+              <p class="text-xs font-semibold text-gray-200 line-clamp-1">${d.title}</p>
+              <p class="text-[11px] text-gray-500 mt-1">${d.author || 'Kaggle User'}</p>
+            </div>
+            <span class="text-[11px] font-mono text-gray-400 whitespace-nowrap">▲ ${d.votes} · 💬 ${d.comments}</span>
+          </a>
+        `).join('');
+
+        lucide.createIcons();
+      } catch (err) {
+        console.error('Failed to load dashboard:', err);
+      }
+    }
+    loadDashboard();
+  </script>
+</body>
+</html>
