@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Colab Pro validation & Tracer notebook (v2: Open Jam Test Set + Fast Inference)."""
+"""Generate Colab Pro validation & Tracer notebook (v3: Diagnostics, Stats, and Log Export)."""
 
 import json
 from pathlib import Path
@@ -27,17 +27,17 @@ def code_cell(code: str) -> dict:
 
 cells = [
     md_cell("""
-# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v2)
+# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v3)
 
-このノートブックは、Colab Pro (L4 / A100) 上で以下の2つを並行検証するための統合ハーネスです：
-1. **高速化実験 (B)**: ゲーム領域自動クロップ + 解像度最適化 (`512x320`) + `{"tool":"` プリフィル誘導 + `max_new_tokens=48` + `sequence` マクロ活用（オプションで `vLLM` も選択可）
-2. **未知ゲーム評価 (A)**: `alexchilton/gga-open-jam-games-test-set`（54本のオープンソースブラウザゲーム）を使い、ローカル推論サーバー経由で **正規化スコア (0.0〜1.0)** を自動算出
-3. **Tracer (`viewer.html`)**: 毎ターンの画面・クリック座標・遅延・CoT・Refusal を HTML で可視化
+このノートブックは、Colab Pro (L4 / A100) 上で以下を高速検証・診断するための統合ハーネスです：
+1. **高速化実験 (B)**: ゲーム領域自動クロップ + 解像度最適化 (`512x320`) + `{"tool":"` プリフィル誘導 + `max_new_tokens=72`
+2. **未知ゲーム評価 (A)**: `alexchilton/gga-open-jam-games-test-set`（54本）で正規化スコアを算出
+3. **診断ログ & サマリー出力**: JSON パース成功率・モデル生出力サンプル・レイテンシ・ゲーム別スコアを自動集計（任意で GitHub へ直接 Push 可能）
 
-> **事前準備**: Colab 左メニューのシークレット（鍵アイコン）に `KAGGLE_USERNAME` と `KAGGLE_KEY` を登録してください。
+> **事前準備**: Colab 左メニューのシークレット（鍵アイコン）に `KAGGLE_USERNAME` と `KAGGLE_KEY` を登録してください。結果を自動で GitHub に Push したい場合は `GITHUB_TOKEN` も登録できます。
 """),
     code_cell("""
-#@title 1. 環境セットアップ (Playwright / Chromium / Xvfb / Kaggle / Optional vLLM)
+#@title 1. 環境セットアップ (Playwright / Chromium / Xvfb / Kaggle)
 import os, subprocess, sys
 
 USE_VLLM = False  #@param {type:"boolean"}
@@ -98,7 +98,6 @@ if not (OPEN_JAM_DIR / "tools" / "extra_games_score.py").exists():
     !kaggle datasets download -d alexchilton/gga-open-jam-games-test-set -p /content/open_jam_work
     !unzip -q -o /content/open_jam_work/gga-open-jam-games-test-set.zip -d /content/open_jam_work
 
-# extra_games_score.py が参照する data/raw/gga を配置
 raw_dir = OPEN_JAM_DIR / "data" / "raw"
 raw_dir.mkdir(parents=True, exist_ok=True)
 if not (raw_dir / "gga").exists():
@@ -220,9 +219,10 @@ render(0);
         return viewer_path
 """),
     code_cell(r"""
-#@title 4. 高速化エージェント & ローカル推論サーバー起動 (B: クロップ + プリフィル + 短縮生成)
+#@title 4. 高速化エージェント & 診断対応ローカル推論サーバー (127.0.0.1:8899)
 import base64, io, json, re, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from statistics import median
 import numpy as np
 from PIL import Image
 from gga.protocol import Action
@@ -231,12 +231,14 @@ AGENT_MODE = "qwen25_vl_7b_fast"  #@param ["probe_only", "qwen25_vl_7b_fast"]
 MODEL_ID = "Qwen/Qwen2.5-VL-7B-Instruct"
 MAX_IMG_W = 512   #@param {type:"integer"}
 MAX_IMG_H = 320   #@param {type:"integer"}
-MAX_NEW_TOKENS = 48  #@param {type:"integer"}
+MAX_NEW_TOKENS = 72  #@param {type:"integer"}
 USE_CROP = True   #@param {type:"boolean"}
 
 vlm_model = None
 vlm_processor = None
 infer_lock = threading.Lock()
+
+STATS = {"calls": 0, "json_ok": 0, "json_fail": 0, "latencies_ms": [], "samples": [], "tools": {}}
 
 if AGENT_MODE == "qwen25_vl_7b_fast":
     import torch
@@ -251,8 +253,16 @@ if AGENT_MODE == "qwen25_vl_7b_fast":
         print("Model loaded.")
 
 
+def reset_stats():
+    STATS["calls"] = 0
+    STATS["json_ok"] = 0
+    STATS["json_fail"] = 0
+    STATS["latencies_ms"] = []
+    STATS["samples"] = []
+    STATS["tools"] = {}
+
+
 def detect_game_area(img: Image.Image):
-    '''Detect uniform outer margin and return (cropped_img, (x0, y0, cw, ch)).'''
     arr = np.asarray(img)
     h, w, _ = arr.shape
     if not USE_CROP or h < 100 or w < 100:
@@ -272,9 +282,19 @@ def detect_game_area(img: Image.Image):
 
 def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h: int, turn: int):
     t0 = time.time()
-    if AGENT_MODE == "probe_only" or turn <= 2:
-        key = "Space" if turn % 2 == 1 else "Enter"
-        return {"tool": "press_key", "params": {"key": key}, "cot": f"StartStep({key})", "latency_s": time.time() - t0}
+    if AGENT_MODE == "probe_only" or turn <= 3:
+        if turn == 1:
+            tool, params = "click", {"x": w // 2, "y": int(h * 0.6)}
+        elif turn == 2:
+            tool, params = "press_key", {"key": "Space"}
+        else:
+            tool, params = "press_key", {"key": "Enter"}
+        lat = time.time() - t0
+        STATS["calls"] += 1
+        STATS["json_ok"] += 1
+        STATS["latencies_ms"].append(round(lat * 1000, 1))
+        STATS["tools"][tool] = STATS["tools"].get(tool, 0) + 1
+        return {"tool": tool, "params": params, "cot": f"StartStep({tool})", "latency_s": lat}
 
     raw_bytes = base64.b64decode(img_b64)
     img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
@@ -284,7 +304,7 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
     prompt = (
         f"Real-time game. Goal/controls: {brief[:300]}\n"
         f"Prev: {last_action}\n"
-        "Output ONLY JSON on 0-999 grid: "
+        "Output ONLY one compact JSON object on 0-999 grid: "
         '{"tool":"click","params":{"x":500,"y":500}} or '
         '{"tool":"press_key","params":{"key":"Space"}} or '
         '{"tool":"sequence","params":{"steps":[{"keys":["ArrowRight"],"duration_ms":150}]}}'
@@ -303,6 +323,7 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
 
     gen = '{"tool":"' + tail
     tool, params = "skip", {}
+    parsed_ok = False
     m = re.search(r"\{.*\}", gen, re.DOTALL)
     if m:
         try:
@@ -317,9 +338,18 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
                     if isinstance(st, dict) and "x" in st and "y" in st:
                         st["x"] = int(max(0, min(w - 1, x0 + st["x"] * cw / 1000.0)))
                         st["y"] = int(max(0, min(h - 1, y0 + st["y"] * ch / 1000.0)))
+            parsed_ok = True
         except Exception:
             pass
-    return {"tool": tool, "params": params, "cot": gen, "latency_s": time.time() - t0}
+
+    lat = time.time() - t0
+    STATS["calls"] += 1
+    STATS["json_ok" if parsed_ok else "json_fail"] += 1
+    STATS["latencies_ms"].append(round(lat * 1000, 1))
+    STATS["tools"][tool] = STATS["tools"].get(tool, 0) + 1
+    if len(STATS["samples"]) < 8:
+        STATS["samples"].append({"turn": turn, "ok": parsed_ok, "tool": tool, "raw": gen[:160]})
+    return {"tool": tool, "params": params, "cot": gen, "latency_s": lat}
 
 
 class FastColabAgent:
@@ -332,20 +362,37 @@ class FastColabAgent:
         self.turn += 1
         img_b64 = base64.b64encode(obs.image).decode("ascii")
         res = infer_action_from_b64(
-            img_b64,
-            obs.info.get("brief", ""),
-            str(obs.last_action),
-            obs.info.get("width", 1600),
-            obs.info.get("height", 1000),
-            self.turn,
+            img_b64, obs.info.get("brief", ""), str(obs.last_action),
+            obs.info.get("width", 1600), obs.info.get("height", 1000), self.turn,
         )
         self.last_cot = res["cot"]
         self.thought_s = res["latency_s"]
         return Action(res["tool"], res["params"])
 
 
-# Open Jam サブプロセス評価用の軽量ローカル HTTP サーバー (127.0.0.1:8899)
 class _Handler(BaseHTTPRequestHandler):
+    def do_GET(self):
+        if self.path == "/reset":
+            reset_stats()
+            body = b'{"ok":true}'
+        else:
+            lats = STATS["latencies_ms"]
+            summary = {
+                "calls": STATS["calls"],
+                "json_ok": STATS["json_ok"],
+                "json_fail": STATS["json_fail"],
+                "median_ms": round(median(lats), 1) if lats else 0.0,
+                "max_ms": max(lats) if lats else 0.0,
+                "tools": STATS["tools"],
+                "samples": STATS["samples"],
+            }
+            body = json.dumps(summary, ensure_ascii=False).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_POST(self):
         length = int(self.headers.get("Content-Length", 0))
         req = json.loads(self.rfile.read(length))
@@ -367,13 +414,16 @@ if not globals().get("_HTTP_STARTED"):
     srv = ThreadingHTTPServer(("127.0.0.1", 8899), _Handler)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     _HTTP_STARTED = True
-    print("Local inference server listening on http://127.0.0.1:8899")
+    print("Local inference server listening on http://127.0.0.1:8899 (POST /, GET /stats, GET /reset)")
 """),
     code_cell(r"""
 #@title 5. 公開4ゲーム 単体ベンチマーク & Tracer 出力 (B の速度計測)
+import urllib.request
 from statistics import median
 from IPython.display import HTML, display
 from gga.game import Game
+
+urllib.request.urlopen("http://127.0.0.1:8899/reset").read()
 
 GAME = "asteroid_capitalist"  #@param ["asteroid_capitalist", "blarglike", "cavebots", "off_line"]
 PLAY_SECONDS = 45             #@param {type:"integer"}
@@ -400,17 +450,20 @@ while not game.is_terminal():
 
 game.stop()
 viewer_path = recorder.save_html()
-print(f"Done: {GAME} | turns={turns} | median_latency={median(latencies)*1000:.1f}ms | max={max(latencies)*1000:.1f}ms | refused={len(refused)}")
+stats = json.loads(urllib.request.urlopen("http://127.0.0.1:8899/stats").read())
+print(f"Done: {GAME} | turns={turns} | median={median(latencies)*1000:.1f}ms | max={max(latencies)*1000:.1f}ms | refused={len(refused)}")
+print("Inference Stats:", json.dumps(stats, ensure_ascii=False))
 print(f"Tracer saved to: {viewer_path}")
 display(HTML(f"<p><b>Tracer generated:</b> <code>{viewer_path}</code></p>"))
 """),
     code_cell(r"""
-#@title 6. 未知ゲームベンチマーク (A: Open Jam Test Set で正規化スコア計測)
-import json, subprocess, sys, time
+#@title 6. 未知ゲームベンチマーク + 診断ログ自動レポート出力
+import datetime, json, subprocess, sys, time, urllib.request
 from pathlib import Path
 import pandas as pd
 
-# サブプロセスが Cell 4 のローカル推論サーバー (127.0.0.1:8899) を叩くラッパーエージェントを書き出す
+urllib.request.urlopen("http://127.0.0.1:8899/reset").read()
+
 Path("/content/open_jam_agent.py").write_text('''
 import base64, json, urllib.request
 from gga.protocol import Action
@@ -437,7 +490,7 @@ class Agent:
 
 GAMES_TO_EVAL = "roads,falling_down,pulse"  #@param {type:"string"}
 MINUTES_PER_GAME = 0.5  #@param {type:"number"}
-TAG = "fast_v1"
+TAG = "fast_v2"
 
 t0 = time.time()
 cmd = [
@@ -449,18 +502,23 @@ cmd = [
     "--tag", TAG,
 ]
 out = subprocess.run(cmd, cwd="/content/open_jam_work", capture_output=True, text=True)
-print(out.stdout[-3000:])
-if out.returncode != 0:
-    print("STDERR:", out.stderr[-2000:])
+wall_s = time.time() - t0
 
 meta = json.loads(Path("/content/open_jam_work/data/extra_games/games_extra.json").read_text())["games"]
 rows = []
+log_snippets = []
 for g in [x.strip() for x in GAMES_TO_EVAL.split(",") if x.strip()]:
     p = Path(f"/content/open_jam_work/logs/extra_games/runs/{TAG}/{g}.json")
     raw = None
+    turns_g = None
+    refused_g = None
     if p.exists():
-        r = json.loads(p.read_text()).get("reading") or {}
+        d = json.loads(p.read_text())
+        r = d.get("reading") or {}
         raw = r.get("best_value", r.get("value"))
+        turns_g = d.get("turns") or d.get("steps")
+        refused_g = d.get("refused")
+        log_snippets.append(f"- `{g}`: keys={list(d.keys())[:8]} | reading={r}")
     sc = meta[g].get("scoring") or {}
     norm = None
     if raw is not None and sc and sc["reference"] > sc["idle"]:
@@ -468,8 +526,64 @@ for g in [x.strip() for x in GAMES_TO_EVAL.split(",") if x.strip()]:
     rows.append({"game": g, "genre": meta[g]["genre"], "raw": raw, "idle": sc.get("idle"), "ref": sc.get("reference"), "norm_score": norm})
 
 df_res = pd.DataFrame(rows)
-print(df_res.to_string(index=False))
-print(f"\nMean Normalised Score ({TAG}): {df_res['norm_score'].mean():.3f} | Wall time: {time.time()-t0:.1f}s")
+stats = json.loads(urllib.request.urlopen("http://127.0.0.1:8899/stats").read())
+
+report_md = f'''# Colab Validation Report ({TAG})
+- Timestamp: {datetime.datetime.utcnow().strftime('%Y-%m-%d %H:%M:%S UTC')}
+- Model: {MODEL_ID} ({AGENT_MODE}) | Crop: {USE_CROP} ({MAX_IMG_W}x{MAX_IMG_H}) | MaxNewTokens: {MAX_NEW_TOKENS}
+- Wall time: {wall_s:.1f}s | Mean Normalised Score: {df_res['norm_score'].mean():.4f}
+
+## Inference Stats
+- Calls: {stats['calls']} (JSON OK: {stats['json_ok']}, Fail: {stats['json_fail']})
+- Median latency: {stats['median_ms']} ms | Max: {stats['max_ms']} ms
+- Tool counts: `{json.dumps(stats['tools'])}`
+
+## Game Scores
+```text
+{df_res.to_string(index=False)}
+```
+
+## Sample Raw Outputs
+```json
+{json.dumps(stats['samples'], ensure_ascii=False, indent=2)}
+```
+
+## Raw Run Log Snippets
+{chr(10).join(log_snippets)}
+'''
+
+Path("/content/colab_latest_report.md").write_text(report_md, encoding="utf-8")
+print(report_md)
+"""),
+    code_cell(r"""
+#@title 7. (任意) 診断レポートを GitHub リポジトリへ直接 Push する
+# Colab Secrets に GITHUB_TOKEN (repo権限) を登録している場合、docs/COLAB_LATEST_REPORT.md として Push できます。
+import os, subprocess
+from pathlib import Path
+
+REPO_URL = "github.com/chiba244qq/generalist-gaming-agent-dashboard.git"
+token = None
+try:
+    from google.colab import userdata
+    token = userdata.get("GITHUB_TOKEN")
+except Exception:
+    pass
+
+if not token:
+    print("GITHUB_TOKEN not found in Colab Secrets. Copy the report printed in Cell 6 above.")
+else:
+    repo_dir = Path("/content/repo_push")
+    subprocess.run(["rm", "-rf", str(repo_dir)], check=True)
+    subprocess.run(["git", "clone", f"https://{token}@{REPO_URL}", str(repo_dir)], check=True)
+    (repo_dir / "docs" / "COLAB_LATEST_REPORT.md").write_text(
+        Path("/content/colab_latest_report.md").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    subprocess.run(["git", "-C", str(repo_dir), "config", "user.email", "colab-runner@users.noreply.github.com"], check=True)
+    subprocess.run(["git", "-C", str(repo_dir), "config", "user.name", "Colab Runner"], check=True)
+    subprocess.run(["git", "-C", str(repo_dir), "add", "docs/COLAB_LATEST_REPORT.md"], check=True)
+    subprocess.run(["git", "-C", str(repo_dir), "commit", "-m", "chore: update Colab latest validation report"], check=False)
+    subprocess.run(["git", "-C", str(repo_dir), "push", "origin", "main"], check=True)
+    print("Pushed docs/COLAB_LATEST_REPORT.md to GitHub! Dashboard Docs section will also show it.")
 """),
 ]
 
