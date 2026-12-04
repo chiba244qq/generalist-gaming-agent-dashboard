@@ -27,12 +27,12 @@ def code_cell(code: str) -> dict:
 
 cells = [
     md_cell("""
-# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v3)
+# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v4)
 
-このノートブックは、Colab Pro (L4 / A100) 上で以下を高速検証・診断するための統合ハーネスです：
-1. **高速化実験 (B)**: ゲーム領域自動クロップ + 解像度最適化 (`512x320`) + `{"tool":"` プリフィル誘導 + `max_new_tokens=72`
-2. **未知ゲーム評価 (A)**: `alexchilton/gga-open-jam-games-test-set`（54本）で正規化スコアを算出
-3. **診断ログ & サマリー出力**: JSON パース成功率・モデル生出力サンプル・レイテンシ・ゲーム別スコアを自動集計（任意で GitHub へ直接 Push 可能）
+このノートブックは、Colab Pro (L4 / A100 / T4) 上で以下を高速検証・診断するための統合ハーネスです：
+1. **高速化実験 (B)**: ゲーム領域自動クロップ + 解像度最適化 (`512x320`) + `{"tool":"` プリフィル誘導 + 自動4bit量子化
+2. **ループ脱出 & 履歴フィードバック (v4)**: 例示座標バイアス除去 + ピクセル差分 (`pixel_diff`) 検知 + 連続無変化時の `sequence` 強制ローテーション
+3. **未知ゲーム評価 (A)**: `alexchilton/gga-open-jam-games-test-set`（54本）で正規化スコアを算出し、`docs/COLAB_LATEST_REPORT.md` へ出力
 
 > **事前準備**: Colab 左メニューのシークレット（鍵アイコン）に `KAGGLE_USERNAME` と `KAGGLE_KEY` を登録してください。結果を自動で GitHub に Push したい場合は `GITHUB_TOKEN` も登録できます。
 """),
@@ -239,7 +239,8 @@ vlm_model = None
 vlm_processor = None
 infer_lock = threading.Lock()
 
-STATS = {"calls": 0, "json_ok": 0, "json_fail": 0, "latencies_ms": [], "samples": [], "tools": {}}
+STATS = {"calls": 0, "json_ok": 0, "json_fail": 0, "loop_breaks": 0, "latencies_ms": [], "samples": [], "tools": {}}
+SESSION_STATE = {"prev_arr": None, "history": [], "last_sig": None, "stall_count": 0}
 
 if AGENT_MODE == "qwen25_vl_7b_fast":
     import os
@@ -271,9 +272,14 @@ def reset_stats():
     STATS["calls"] = 0
     STATS["json_ok"] = 0
     STATS["json_fail"] = 0
+    STATS["loop_breaks"] = 0
     STATS["latencies_ms"] = []
     STATS["samples"] = []
     STATS["tools"] = {}
+    SESSION_STATE["prev_arr"] = None
+    SESSION_STATE["history"] = []
+    SESSION_STATE["last_sig"] = None
+    SESSION_STATE["stall_count"] = 0
 
 
 def detect_game_area(img: Image.Image):
@@ -296,6 +302,23 @@ def detect_game_area(img: Image.Image):
 
 def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h: int, turn: int):
     t0 = time.time()
+    if turn == 1:
+        SESSION_STATE["prev_arr"] = None
+        SESSION_STATE["history"] = []
+        SESSION_STATE["last_sig"] = None
+        SESSION_STATE["stall_count"] = 0
+
+    raw_bytes = base64.b64decode(img_b64)
+    img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+    cropped, (x0, y0, cw, ch) = detect_game_area(img)
+    img_small = cropped.resize((min(MAX_IMG_W, cw), min(MAX_IMG_H, ch)), Image.BILINEAR)
+    cur_arr = np.asarray(img_small, dtype=np.int16)
+
+    pixel_diff = 99.0
+    if SESSION_STATE["prev_arr"] is not None and SESSION_STATE["prev_arr"].shape == cur_arr.shape:
+        pixel_diff = float(np.abs(cur_arr - SESSION_STATE["prev_arr"]).mean())
+    SESSION_STATE["prev_arr"] = cur_arr
+
     if AGENT_MODE == "probe_only" or turn <= 3:
         if turn == 1:
             tool, params = "click", {"x": w // 2, "y": int(h * 0.6)}
@@ -308,20 +331,24 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
         STATS["json_ok"] += 1
         STATS["latencies_ms"].append(round(lat * 1000, 1))
         STATS["tools"][tool] = STATS["tools"].get(tool, 0) + 1
+        SESSION_STATE["history"].append(f"t{turn}:{tool}(diff={pixel_diff:.1f})")
         return {"tool": tool, "params": params, "cot": f"StartStep({tool})", "latency_s": lat}
 
-    raw_bytes = base64.b64decode(img_b64)
-    img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
-    cropped, (x0, y0, cw, ch) = detect_game_area(img)
-    img_small = cropped.resize((min(MAX_IMG_W, cw), min(MAX_IMG_H, ch)), Image.BILINEAR)
+    hist_str = " | ".join(SESSION_STATE["history"][-4:]) if SESSION_STATE["history"] else "none"
+    stall_warn = ""
+    if pixel_diff < 1.5:
+        stall_warn = "WARNING: Screen barely changed after previous action! Do NOT repeat the same click. Switch to keyboard movement (sequence/press_key) or click an actual UI button.\n"
 
     prompt = (
-        f"Real-time game. Goal/controls: {brief[:300]}\n"
-        f"Prev: {last_action}\n"
-        "Output ONLY one compact JSON object on 0-999 grid: "
-        '{"tool":"click","params":{"x":500,"y":500}} or '
-        '{"tool":"press_key","params":{"key":"Space"}} or '
-        '{"tool":"sequence","params":{"steps":[{"keys":["ArrowRight"],"duration_ms":150}]}}'
+        f"Real-time game. Goal/controls: {brief[:450]}\n"
+        f"Recent actions & screen diff: {hist_str}\n"
+        f"Current screen diff={pixel_diff:.1f}. {stall_warn}"
+        "Choose the best tool. Use keyboard 'sequence' with duration_ms=250 for movement/racing/platforming; use 'click' ONLY on visible buttons/targets.\n"
+        "Output ONLY one compact JSON object on 0-999 grid:\n"
+        '- {"tool":"sequence","params":{"steps":[{"keys":["<KeyName>"],"duration_ms":250}]}}\n'
+        '- {"tool":"press_key","params":{"key":"<KeyName>"}}\n'
+        '- {"tool":"click","params":{"x":<int 0-999>,"y":<int 0-999>}}\n'
+        "Valid KeyNames: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Space, Enter, w, a, s, d"
     )
     messages = [{"role": "user", "content": [{"type": "image", "image": img_small}, {"type": "text", "text": prompt}]}]
     text = vlm_processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True) + '{"tool":"'
@@ -356,13 +383,30 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
         except Exception:
             pass
 
+    # Anti-loop fallback: if identical action repeats with near-zero screen diff, rotate keyboard sequence
+    sig = f"{tool}:{json.dumps(params, sort_keys=True)}"
+    if sig == SESSION_STATE["last_sig"] and pixel_diff < 1.5:
+        SESSION_STATE["stall_count"] += 1
+    else:
+        SESSION_STATE["stall_count"] = 0
+    SESSION_STATE["last_sig"] = sig
+
+    if SESSION_STATE["stall_count"] >= 2:
+        rot_keys = ["ArrowRight", "ArrowLeft", "ArrowUp", "Space"]
+        rk = rot_keys[(turn + SESSION_STATE["stall_count"]) % len(rot_keys)]
+        tool = "sequence"
+        params = {"steps": [{"keys": [rk], "duration_ms": 250}]}
+        STATS["loop_breaks"] += 1
+        gen = f"[LOOP_BREAK->{rk}] " + gen
+
     lat = time.time() - t0
     STATS["calls"] += 1
     STATS["json_ok" if parsed_ok else "json_fail"] += 1
     STATS["latencies_ms"].append(round(lat * 1000, 1))
     STATS["tools"][tool] = STATS["tools"].get(tool, 0) + 1
+    SESSION_STATE["history"].append(f"t{turn}:{tool}(diff={pixel_diff:.1f})")
     if len(STATS["samples"]) < 8:
-        STATS["samples"].append({"turn": turn, "ok": parsed_ok, "tool": tool, "raw": gen[:160]})
+        STATS["samples"].append({"turn": turn, "ok": parsed_ok, "diff": round(pixel_diff, 1), "tool": tool, "raw": gen[:160]})
     return {"tool": tool, "params": params, "cot": gen, "latency_s": lat}
 
 
@@ -395,6 +439,7 @@ class _Handler(BaseHTTPRequestHandler):
                 "calls": STATS["calls"],
                 "json_ok": STATS["json_ok"],
                 "json_fail": STATS["json_fail"],
+                "loop_breaks": STATS["loop_breaks"],
                 "median_ms": round(median(lats), 1) if lats else 0.0,
                 "max_ms": max(lats) if lats else 0.0,
                 "tools": STATS["tools"],
@@ -504,7 +549,7 @@ class Agent:
 
 GAMES_TO_EVAL = "roads,falling_down,pulse"  #@param {type:"string"}
 MINUTES_PER_GAME = 0.5  #@param {type:"number"}
-TAG = "fast_v2"
+TAG = "fast_v4"
 
 t0 = time.time()
 cmd = [
@@ -548,7 +593,7 @@ report_md = f'''# Colab Validation Report ({TAG})
 - Wall time: {wall_s:.1f}s | Mean Normalised Score: {df_res['norm_score'].mean():.4f}
 
 ## Inference Stats
-- Calls: {stats['calls']} (JSON OK: {stats['json_ok']}, Fail: {stats['json_fail']})
+- Calls: {stats['calls']} (JSON OK: {stats['json_ok']}, Fail: {stats['json_fail']}, LoopBreaks: {stats.get('loop_breaks', 0)})
 - Median latency: {stats['median_ms']} ms | Max: {stats['max_ms']} ms
 - Tool counts: `{json.dumps(stats['tools'])}`
 
