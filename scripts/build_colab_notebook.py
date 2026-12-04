@@ -42,7 +42,7 @@ import os, subprocess, sys
 
 USE_VLLM = False  #@param {type:"boolean"}
 
-!pip install -q kaggle playwright pillow tqdm accelerate transformers qwen-vl-utils pandas
+!pip install -q kaggle playwright pillow tqdm accelerate transformers qwen-vl-utils pandas bitsandbytes
 if USE_VLLM:
     !pip install -q vllm
 
@@ -228,7 +228,8 @@ from PIL import Image
 from gga.protocol import Action
 
 AGENT_MODE = "qwen25_vl_7b_fast"  #@param ["probe_only", "qwen25_vl_7b_fast"]
-MODEL_ID = "Qwen/Qwen2.5-VL-7B-Instruct"
+MODEL_ID = "Qwen/Qwen2.5-VL-7B-Instruct"  #@param ["Qwen/Qwen2.5-VL-7B-Instruct", "Qwen/Qwen2.5-VL-3B-Instruct"]
+LOAD_IN_4BIT = "auto"  #@param ["auto", "always", "never"]
 MAX_IMG_W = 512   #@param {type:"integer"}
 MAX_IMG_H = 320   #@param {type:"integer"}
 MAX_NEW_TOKENS = 72  #@param {type:"integer"}
@@ -241,16 +242,29 @@ infer_lock = threading.Lock()
 STATS = {"calls": 0, "json_ok": 0, "json_fail": 0, "latencies_ms": [], "samples": [], "tools": {}}
 
 if AGENT_MODE == "qwen25_vl_7b_fast":
+    import os
+    os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     import torch
-    from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor
+    from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor, BitsAndBytesConfig
     if vlm_model is None:
-        print(f"Loading {MODEL_ID} in bfloat16...")
+        vram_gb = torch.cuda.get_device_properties(0).total_memory / (1024**3) if torch.cuda.is_available() else 0.0
+        use_4bit = (LOAD_IN_4BIT == "always") or (LOAD_IN_4BIT == "auto" and vram_gb < 22.0 and "7B" in MODEL_ID)
+        dtype = torch.float16 if vram_gb < 22.0 else torch.bfloat16
+        print(f"GPU VRAM: {vram_gb:.1f} GB | Loading {MODEL_ID} | 4bit={use_4bit} | dtype={dtype}")
         vlm_processor = AutoProcessor.from_pretrained(MODEL_ID)
-        vlm_model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-            MODEL_ID, torch_dtype=torch.bfloat16, device_map="auto"
-        )
+        load_kwargs = {"device_map": "auto"}
+        if use_4bit:
+            load_kwargs["quantization_config"] = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_use_double_quant=True,
+                bnb_4bit_compute_dtype=dtype,
+            )
+        else:
+            load_kwargs["torch_dtype"] = dtype
+        vlm_model = Qwen2_5_VLForConditionalGeneration.from_pretrained(MODEL_ID, **load_kwargs)
         vlm_model.eval()
-        print("Model loaded.")
+        print("Model loaded successfully.")
 
 
 def reset_stats():
