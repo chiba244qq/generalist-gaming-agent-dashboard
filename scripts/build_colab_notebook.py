@@ -240,7 +240,7 @@ vlm_processor = None
 infer_lock = threading.Lock()
 
 STATS = {"calls": 0, "json_ok": 0, "json_fail": 0, "loop_breaks": 0, "latencies_ms": [], "samples": [], "tools": {}}
-SESSION_STATE = {"prev_arr": None, "history": [], "last_sig": None, "stall_count": 0}
+SESSION_STATE = {"prev_arr": None, "history": [], "last_sig": None, "stall_count": 0, "recorder": None, "game_idx": 0}
 
 if AGENT_MODE == "qwen25_vl_7b_fast":
     import os
@@ -303,6 +303,11 @@ def detect_game_area(img: Image.Image):
 def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h: int, turn: int):
     t0 = time.time()
     if turn == 1:
+        if SESSION_STATE.get("recorder") and SESSION_STATE["recorder"].steps:
+            p = SESSION_STATE["recorder"].save_html()
+            print(f"[Server] Saved Open Jam trace: {p}")
+        SESSION_STATE["game_idx"] += 1
+        SESSION_STATE["recorder"] = TraceRecorder(f"open_jam_g{SESSION_STATE['game_idx']}")
         SESSION_STATE["prev_arr"] = None
         SESSION_STATE["history"] = []
         SESSION_STATE["last_sig"] = None
@@ -405,6 +410,13 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
     STATS["latencies_ms"].append(round(lat * 1000, 1))
     STATS["tools"][tool] = STATS["tools"].get(tool, 0) + 1
     SESSION_STATE["history"].append(f"t{turn}:{tool}(diff={pixel_diff:.1f})")
+    # Record frame into server-side TraceRecorder for Open Jam playback
+    if SESSION_STATE.get("recorder") is not None:
+        SESSION_STATE["recorder"].steps.append({
+            "turn": turn, "frame": turn, "elapsed_s": 0.0, "latency_ms": round(lat * 1000, 1),
+            "tool": tool, "params": params, "ok": True, "error": "", "cot": gen,
+            "img_b64": img_b64, "width": w, "height": h,
+        })
     if len(STATS["samples"]) < 8:
         STATS["samples"].append({"turn": turn, "ok": parsed_ok, "diff": round(pixel_diff, 1), "tool": tool, "raw": gen[:160]})
     return {"tool": tool, "params": params, "cot": gen, "latency_s": lat}
@@ -432,7 +444,15 @@ class _Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/reset":
             reset_stats()
+            SESSION_STATE["recorder"] = None
+            SESSION_STATE["game_idx"] = 0
             body = b'{"ok":true}'
+        elif self.path == "/save_trace":
+            saved = []
+            if SESSION_STATE.get("recorder") and SESSION_STATE["recorder"].steps:
+                saved.append(str(SESSION_STATE["recorder"].save_html()))
+                SESSION_STATE["recorder"] = None
+            body = json.dumps({"saved": saved}).encode("utf-8")
         else:
             lats = STATS["latencies_ms"]
             summary = {
@@ -476,16 +496,17 @@ if not globals().get("_HTTP_STARTED"):
     print("Local inference server listening on http://127.0.0.1:8899 (POST /, GET /stats, GET /reset)")
 """),
     code_cell(r"""
-#@title 5. 公開4ゲーム 単体ベンチマーク & Tracer 出力 (B の速度計測)
+#@title 5. 公開4ゲーム 単体ベンチマーク & ライブ表示 & Tracer 出力
 import urllib.request
 from statistics import median
-from IPython.display import HTML, display
+from IPython.display import HTML, Image as Frame, display
 from gga.game import Game
 
 urllib.request.urlopen("http://127.0.0.1:8899/reset").read()
 
 GAME = "asteroid_capitalist"  #@param ["asteroid_capitalist", "blarglike", "cavebots", "off_line"]
 PLAY_SECONDS = 45             #@param {type:"integer"}
+LIVE_VIEW = True              #@param {type:"boolean"}
 
 game = Game(GAME, video_dir="/content/traces")
 game.initialize({"minutes": PLAY_SECONDS / 60})
@@ -493,17 +514,24 @@ tools = game.tools()
 agent = FastColabAgent()
 recorder = TraceRecorder(GAME)
 
+screen = display(HTML("<i>Starting game...</i>"), display_id=True) if LIVE_VIEW else None
+status = display(HTML(""), display_id=True) if LIVE_VIEW else None
+
 turns = 0
 refused = []
 latencies = []
 
 while not game.is_terminal():
     obs = game.get_observation()
+    if LIVE_VIEW:
+        screen.update(Frame(data=obs.image, width=720))
     action = agent.step(obs, tools)
     result = game.handle_tool(action.tool, action.params)
     recorder.record(turns + 1, obs, action, result, agent.thought_s, agent.last_cot)
     turns += 1
     latencies.append(agent.thought_s)
+    if LIVE_VIEW:
+        status.update(HTML(f"Turn {turns} | t={obs.elapsed_s:.1f}s | latency={agent.thought_s*1000:.0f}ms | <code>{action.tool} {action.params}</code>"))
     if not result.get("ok", True) and not game.is_terminal():
         refused.append(result.get("error"))
 
@@ -585,6 +613,7 @@ for g in [x.strip() for x in GAMES_TO_EVAL.split(",") if x.strip()]:
     rows.append({"game": g, "genre": meta[g]["genre"], "raw": raw, "idle": sc.get("idle"), "ref": sc.get("reference"), "norm_score": norm})
 
 df_res = pd.DataFrame(rows)
+urllib.request.urlopen("http://127.0.0.1:8899/save_trace").read()
 stats = json.loads(urllib.request.urlopen("http://127.0.0.1:8899/stats").read())
 
 report_md = f'''# Colab Validation Report ({TAG})
