@@ -3,4 +3,5 @@ __pycache__/
 .DS_Store
 notebooks/starter/
 notebooks/ref_0388/
+notebooks/ref_open_jam/
 *.log

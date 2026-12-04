@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate Colab Pro validation & Tracer notebook for Generalist Gaming Agent."""
+"""Generate Colab Pro validation & Tracer notebook (v2: Open Jam Test Set + Fast Inference)."""
 
 import json
 from pathlib import Path
@@ -27,33 +27,37 @@ def code_cell(code: str) -> dict:
 
 cells = [
     md_cell("""
-# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック
+# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v2)
 
-このノートブックは、Kaggle の 6〜7 時間提出待ちを使わずに **Colab Pro (L4 / A100)** 上で以下を高速検証するためのハーネスです：
-1. **環境構築**: Playwright + Chromium + Xvfb + `gga` ゲーム環境のセットアップ
-2. **Tracer (`viewer.html`)**: 毎ターンのスクリーンショット・クリック座標・応答時間・CoT・Refusal エラーを記録し、単一 HTML ビューアで再生
-3. **エージェント検証**: `probe_only`（疎通テスト）または `qwen25_vl_7b`（L4 24GB でも動作する軽量 VLM + StartStep + クロップ）で短縮ベンチマークを実行
+このノートブックは、Colab Pro (L4 / A100) 上で以下の2つを並行検証するための統合ハーネスです：
+1. **高速化実験 (B)**: ゲーム領域自動クロップ + 解像度最適化 (`512x320`) + `{"tool":"` プリフィル誘導 + `max_new_tokens=48` + `sequence` マクロ活用（オプションで `vLLM` も選択可）
+2. **未知ゲーム評価 (A)**: `alexchilton/gga-open-jam-games-test-set`（54本のオープンソースブラウザゲーム）を使い、ローカル推論サーバー経由で **正規化スコア (0.0〜1.0)** を自動算出
+3. **Tracer (`viewer.html`)**: 毎ターンの画面・クリック座標・遅延・CoT・Refusal を HTML で可視化
 
-> **事前準備**: Colab 左メニューの「シークレット（鍵アイコン）」に `KAGGLE_USERNAME` と `KAGGLE_KEY` を登録しておくと自動でデータ取得できます（未登録の場合は `kaggle.json` のアップロード画面が出ます）。
+> **事前準備**: Colab 左メニューのシークレット（鍵アイコン）に `KAGGLE_USERNAME` と `KAGGLE_KEY` を登録してください。
 """),
     code_cell("""
-#@title 1. 環境セットアップ (Playwright / Chromium / Xvfb / Kaggle)
+#@title 1. 環境セットアップ (Playwright / Chromium / Xvfb / Kaggle / Optional vLLM)
 import os, subprocess, sys
 
-!pip install -q kaggle playwright pillow tqdm accelerate transformers qwen-vl-utils
+USE_VLLM = False  #@param {type:"boolean"}
+
+!pip install -q kaggle playwright pillow tqdm accelerate transformers qwen-vl-utils pandas
+if USE_VLLM:
+    !pip install -q vllm
+
 !apt-get -qq update && apt-get -qq install -y xvfb > /dev/null
 !playwright install chromium
 !playwright install-deps chromium > /dev/null 2>&1 || true
 
-# Xvfb 起動 (重複起動防止)
 subprocess.run("pkill -f 'Xvfb :99' || true", shell=True)
 subprocess.Popen(["Xvfb", ":99", "-screen", "0", "1920x1080x24"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 os.environ["DISPLAY"] = ":99"
-print("Setup complete. DISPLAY=:99")
+print("Setup complete. DISPLAY=:99 | USE_VLLM =", USE_VLLM)
 """),
     code_cell("""
-#@title 2. Kaggle 認証 & GGA データセット取得
-import json
+#@title 2. Kaggle 認証 & GGA + Open Jam Test Set (54ゲーム) 取得
+import json, shutil
 from pathlib import Path
 
 kaggle_dir = Path.home() / ".kaggle"
@@ -72,32 +76,44 @@ if not kaggle_json.exists():
             print("Loaded Kaggle credentials from Colab Secrets.")
     except Exception:
         pass
-
     if not loaded:
         from google.colab import files
-        print("Upload your kaggle.json:")
         uploaded = files.upload()
         if "kaggle.json" in uploaded:
             kaggle_json.write_bytes(uploaded["kaggle.json"])
-            loaded = True
 
 os.chmod(kaggle_json, 0o600)
 
 DATA_DIR = Path("/content/gga_data")
 DATA_DIR.mkdir(parents=True, exist_ok=True)
-zip_path = DATA_DIR / "generalist-gaming-agent.zip"
-
 if not (DATA_DIR / "gga" / "protocol.py").exists():
-    print("Downloading generalist-gaming-agent competition files...")
+    print("Downloading generalist-gaming-agent...")
     !kaggle competitions download -c generalist-gaming-agent -p /content/gga_data
     !unzip -q -o /content/gga_data/generalist-gaming-agent.zip -d /content/gga_data
-    print("Unzipped GGA data.")
+
+OPEN_JAM_DIR = Path("/content/open_jam_work")
+if not (OPEN_JAM_DIR / "tools" / "extra_games_score.py").exists():
+    print("Downloading alexchilton/gga-open-jam-games-test-set...")
+    OPEN_JAM_DIR.mkdir(parents=True, exist_ok=True)
+    !kaggle datasets download -d alexchilton/gga-open-jam-games-test-set -p /content/open_jam_work
+    !unzip -q -o /content/open_jam_work/gga-open-jam-games-test-set.zip -d /content/open_jam_work
+
+# extra_games_score.py が参照する data/raw/gga を配置
+raw_dir = OPEN_JAM_DIR / "data" / "raw"
+raw_dir.mkdir(parents=True, exist_ok=True)
+if not (raw_dir / "gga").exists():
+    shutil.copytree(DATA_DIR / "gga", raw_dir / "gga")
+for fname in ["games.json", "__init__.py"]:
+    src = DATA_DIR / fname
+    if src.exists() and not (raw_dir / fname).exists():
+        shutil.copy(src, raw_dir / fname)
 
 import sys
-sys.path.insert(0, str(DATA_DIR))
+if str(DATA_DIR) not in sys.path:
+    sys.path.insert(0, str(DATA_DIR))
 os.environ["GGA_ROOT"] = str(DATA_DIR)
 os.environ["GGA_SEED"] = "0"
-print("GGA_ROOT =", os.environ["GGA_ROOT"])
+print("Data ready: GGA_ROOT =", os.environ["GGA_ROOT"], "| OPEN_JAM =", OPEN_JAM_DIR)
 """),
     code_cell(r"""
 #@title 3. Tracer & HTML ビューア (viewer.html) ジェネレータ
@@ -142,7 +158,7 @@ class TraceRecorder:
         steps_json = json.dumps(self.steps, ensure_ascii=False)
         html_doc = f'''<!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8">
-<title>GGA Tracer — {html.escape(self.game_name)}</title>
+<title>GGA Tracer - {html.escape(self.game_name)}</title>
 <style>
   body {{ font-family: system-ui, sans-serif; background: #0b0f19; color: #e5e7eb; margin: 0; padding: 20px; }}
   .wrap {{ max-width: 1100px; margin: 0 auto; }}
@@ -204,92 +220,157 @@ render(0);
         return viewer_path
 """),
     code_cell(r"""
-#@title 4. 検証用エージェント定義 (probe_only / qwen25_vl_7b)
-import io, json, re, time
+#@title 4. 高速化エージェント & ローカル推論サーバー起動 (B: クロップ + プリフィル + 短縮生成)
+import base64, io, json, re, threading, time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import numpy as np
 from PIL import Image
 from gga.protocol import Action
 
-AGENT_MODE = "qwen25_vl_7b"  #@param ["probe_only", "qwen25_vl_7b"]
+AGENT_MODE = "qwen25_vl_7b_fast"  #@param ["probe_only", "qwen25_vl_7b_fast"]
 MODEL_ID = "Qwen/Qwen2.5-VL-7B-Instruct"
+MAX_IMG_W = 512   #@param {type:"integer"}
+MAX_IMG_H = 320   #@param {type:"integer"}
+MAX_NEW_TOKENS = 48  #@param {type:"integer"}
+USE_CROP = True   #@param {type:"boolean"}
 
 vlm_model = None
 vlm_processor = None
+infer_lock = threading.Lock()
 
-if AGENT_MODE == "qwen25_vl_7b":
+if AGENT_MODE == "qwen25_vl_7b_fast":
     import torch
     from transformers import Qwen2_5_VLForConditionalGeneration, AutoProcessor
-    print(f"Loading {MODEL_ID} in bfloat16...")
-    vlm_processor = AutoProcessor.from_pretrained(MODEL_ID)
-    vlm_model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
-        MODEL_ID, torch_dtype=torch.bfloat16, device_map="auto"
+    if vlm_model is None:
+        print(f"Loading {MODEL_ID} in bfloat16...")
+        vlm_processor = AutoProcessor.from_pretrained(MODEL_ID)
+        vlm_model = Qwen2_5_VLForConditionalGeneration.from_pretrained(
+            MODEL_ID, torch_dtype=torch.bfloat16, device_map="auto"
+        )
+        vlm_model.eval()
+        print("Model loaded.")
+
+
+def detect_game_area(img: Image.Image):
+    '''Detect uniform outer margin and return (cropped_img, (x0, y0, cw, ch)).'''
+    arr = np.asarray(img)
+    h, w, _ = arr.shape
+    if not USE_CROP or h < 100 or w < 100:
+        return img, (0, 0, w, h)
+    bg = arr[0, 0].astype(np.int16)
+    diff = np.abs(arr.astype(np.int16) - bg).max(axis=2) > 12
+    ys, xs = np.where(diff)
+    if len(xs) < 100 or len(ys) < 100:
+        return img, (0, 0, w, h)
+    x0, x1 = int(xs.min()), int(xs.max()) + 1
+    y0, y1 = int(ys.min()), int(ys.max()) + 1
+    cw, ch = x1 - x0, y1 - y0
+    if cw < w * 0.25 or ch < h * 0.25 or (cw > w * 0.96 and ch > h * 0.96):
+        return img, (0, 0, w, h)
+    return img.crop((x0, y0, x1, y1)), (x0, y0, cw, ch)
+
+
+def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h: int, turn: int):
+    t0 = time.time()
+    if AGENT_MODE == "probe_only" or turn <= 2:
+        key = "Space" if turn % 2 == 1 else "Enter"
+        return {"tool": "press_key", "params": {"key": key}, "cot": f"StartStep({key})", "latency_s": time.time() - t0}
+
+    raw_bytes = base64.b64decode(img_b64)
+    img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
+    cropped, (x0, y0, cw, ch) = detect_game_area(img)
+    img_small = cropped.resize((min(MAX_IMG_W, cw), min(MAX_IMG_H, ch)), Image.BILINEAR)
+
+    prompt = (
+        f"Real-time game. Goal/controls: {brief[:300]}\n"
+        f"Prev: {last_action}\n"
+        "Output ONLY JSON on 0-999 grid: "
+        '{"tool":"click","params":{"x":500,"y":500}} or '
+        '{"tool":"press_key","params":{"key":"Space"}} or '
+        '{"tool":"sequence","params":{"steps":[{"keys":["ArrowRight"],"duration_ms":150}]}}'
     )
-    print("Model loaded.")
+    messages = [{"role": "user", "content": [{"type": "image", "image": img_small}, {"type": "text", "text": prompt}]}]
+    text = vlm_processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True) + '{"tool":"'
+    from qwen_vl_utils import process_vision_info
+    image_inputs, video_inputs = process_vision_info(messages)
+
+    with infer_lock:
+        import torch
+        inputs = vlm_processor(text=[text], images=image_inputs, videos=video_inputs, padding=True, return_tensors="pt").to(vlm_model.device)
+        with torch.inference_mode():
+            out_ids = vlm_model.generate(**inputs, max_new_tokens=MAX_NEW_TOKENS, do_sample=False)
+        tail = vlm_processor.batch_decode(out_ids[:, inputs.input_ids.shape[1]:], skip_special_tokens=True)[0]
+
+    gen = '{"tool":"' + tail
+    tool, params = "skip", {}
+    m = re.search(r"\{.*\}", gen, re.DOTALL)
+    if m:
+        try:
+            obj = json.loads(m.group(0))
+            tool = obj.get("tool", "skip")
+            params = obj.get("params", {}) or {}
+            if "x" in params and "y" in params:
+                params["x"] = int(max(0, min(w - 1, x0 + params["x"] * cw / 1000.0)))
+                params["y"] = int(max(0, min(h - 1, y0 + params["y"] * ch / 1000.0)))
+            if tool == "sequence" and isinstance(params.get("steps"), list):
+                for st in params["steps"]:
+                    if isinstance(st, dict) and "x" in st and "y" in st:
+                        st["x"] = int(max(0, min(w - 1, x0 + st["x"] * cw / 1000.0)))
+                        st["y"] = int(max(0, min(h - 1, y0 + st["y"] * ch / 1000.0)))
+        except Exception:
+            pass
+    return {"tool": tool, "params": params, "cot": gen, "latency_s": time.time() - t0}
 
 
-class ColabTestAgent:
-    def __init__(self, mode: str = AGENT_MODE):
-        self.mode = mode
+class FastColabAgent:
+    def __init__(self):
         self.turn = 0
         self.last_cot = ""
         self.thought_s = 0.0
 
     def step(self, obs, tools):
-        t0 = time.time()
         self.turn += 1
-
-        if self.mode == "probe_only" or self.turn <= 2:
-            key = "Space" if self.turn % 2 == 1 else "Enter"
-            action = Action("press_key", {"key": key})
-            self.last_cot = f"StartStep probe ({key})"
-            self.thought_s = time.time() - t0
-            return action
-
-        # Game-area crop & resize for fast VLM inference
-        img = Image.open(io.BytesIO(obs.image)).convert("RGB")
-        w, h = img.size
-        img_small = img.resize((min(800, w), min(500, h)))
-
-        brief = obs.info.get("brief", "")[:400]
-        prompt = (
-            f"You are playing a real-time browser game. Brief: {brief}\\n"
-            f"Last action feedback: {obs.last_action}\\n"
-            "Return ONLY one JSON object on 0-999 normalized coordinates, e.g.:\\n"
-            '{"tool":"click","params":{"x":500,"y":500}} or '
-            '{"tool":"press_key","params":{"key":"ArrowRight"}} or '
-            '{"tool":"sequence","params":{"steps":[{"keys":["ArrowUp"],"duration_ms":150}]}}'
+        img_b64 = base64.b64encode(obs.image).decode("ascii")
+        res = infer_action_from_b64(
+            img_b64,
+            obs.info.get("brief", ""),
+            str(obs.last_action),
+            obs.info.get("width", 1600),
+            obs.info.get("height", 1000),
+            self.turn,
         )
+        self.last_cot = res["cot"]
+        self.thought_s = res["latency_s"]
+        return Action(res["tool"], res["params"])
 
-        messages = [{"role": "user", "content": [{"type": "image", "image": img_small}, {"type": "text", "text": prompt}]}]
-        text = vlm_processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
-        from qwen_vl_utils import process_vision_info
-        image_inputs, video_inputs = process_vision_info(messages)
-        inputs = vlm_processor(text=[text], images=image_inputs, videos=video_inputs, padding=True, return_tensors="pt").to(vlm_model.device)
 
-        with torch.no_grad():
-            out_ids = vlm_model.generate(**inputs, max_new_tokens=96, do_sample=False)
-        gen = vlm_processor.batch_decode(out_ids[:, inputs.input_ids.shape[1]:], skip_special_tokens=True)[0]
-        self.last_cot = gen
+# Open Jam サブプロセス評価用の軽量ローカル HTTP サーバー (127.0.0.1:8899)
+class _Handler(BaseHTTPRequestHandler):
+    def do_POST(self):
+        length = int(self.headers.get("Content-Length", 0))
+        req = json.loads(self.rfile.read(length))
+        res = infer_action_from_b64(
+            req["img_b64"], req["brief"], req["last_action"], req["w"], req["h"], req["turn"]
+        )
+        body = json.dumps(res).encode("utf-8")
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
 
-        action = Action("skip", {})
-        m = re.search(r"\\{.*\\}", gen, re.DOTALL)
-        if m:
-            try:
-                obj = json.loads(m.group(0))
-                tool = obj.get("tool", "skip")
-                params = obj.get("params", {})
-                if "x" in params and "y" in params:
-                    params["x"] = int(max(0, min(w - 1, params["x"] * w / 1000)))
-                    params["y"] = int(max(0, min(h - 1, params["y"] * h / 1000)))
-                action = Action(tool, params)
-            except Exception:
-                pass
+    def log_message(self, *args):
+        pass
 
-        self.thought_s = time.time() - t0
-        return action
+
+if not globals().get("_HTTP_STARTED"):
+    srv = ThreadingHTTPServer(("127.0.0.1", 8899), _Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    _HTTP_STARTED = True
+    print("Local inference server listening on http://127.0.0.1:8899")
 """),
-    code_cell("""
-#@title 5. 短縮ベンチマーク実行 & Tracer 保存
+    code_cell(r"""
+#@title 5. 公開4ゲーム 単体ベンチマーク & Tracer 出力 (B の速度計測)
 from statistics import median
 from IPython.display import HTML, display
 from gga.game import Game
@@ -300,7 +381,7 @@ PLAY_SECONDS = 45             #@param {type:"integer"}
 game = Game(GAME, video_dir="/content/traces")
 game.initialize({"minutes": PLAY_SECONDS / 60})
 tools = game.tools()
-agent = ColabTestAgent()
+agent = FastColabAgent()
 recorder = TraceRecorder(GAME)
 
 turns = 0
@@ -321,7 +402,74 @@ game.stop()
 viewer_path = recorder.save_html()
 print(f"Done: {GAME} | turns={turns} | median_latency={median(latencies)*1000:.1f}ms | max={max(latencies)*1000:.1f}ms | refused={len(refused)}")
 print(f"Tracer saved to: {viewer_path}")
-display(HTML(f"<p><b>Tracer generated:</b> <code>{viewer_path}</code> (download from Colab Files pane to inspect)</p>"))
+display(HTML(f"<p><b>Tracer generated:</b> <code>{viewer_path}</code></p>"))
+"""),
+    code_cell(r"""
+#@title 6. 未知ゲームベンチマーク (A: Open Jam Test Set で正規化スコア計測)
+import json, subprocess, sys, time
+from pathlib import Path
+import pandas as pd
+
+# サブプロセスが Cell 4 のローカル推論サーバー (127.0.0.1:8899) を叩くラッパーエージェントを書き出す
+Path("/content/open_jam_agent.py").write_text('''
+import base64, json, urllib.request
+from gga.protocol import Action
+
+class Agent:
+    def __init__(self):
+        self.turn = 0
+
+    def step(self, obs, tools):
+        self.turn += 1
+        payload = json.dumps({
+            "img_b64": base64.b64encode(obs.image).decode("ascii"),
+            "brief": obs.info.get("brief", ""),
+            "last_action": str(obs.last_action),
+            "w": obs.info.get("width", 1600),
+            "h": obs.info.get("height", 1000),
+            "turn": self.turn,
+        }).encode("utf-8")
+        req = urllib.request.Request("http://127.0.0.1:8899", data=payload, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            res = json.loads(resp.read())
+        return Action(res["tool"], res["params"])
+''')
+
+GAMES_TO_EVAL = "roads,falling_down,pulse"  #@param {type:"string"}
+MINUTES_PER_GAME = 0.5  #@param {type:"number"}
+TAG = "fast_v1"
+
+t0 = time.time()
+cmd = [
+    sys.executable, "-u", "tools/extra_games_score.py",
+    "--agent", "/content/open_jam_agent.py",
+    "--games", GAMES_TO_EVAL,
+    "--minutes", str(MINUTES_PER_GAME),
+    "--jobs", "1",
+    "--tag", TAG,
+]
+out = subprocess.run(cmd, cwd="/content/open_jam_work", capture_output=True, text=True)
+print(out.stdout[-3000:])
+if out.returncode != 0:
+    print("STDERR:", out.stderr[-2000:])
+
+meta = json.loads(Path("/content/open_jam_work/data/extra_games/games_extra.json").read_text())["games"]
+rows = []
+for g in [x.strip() for x in GAMES_TO_EVAL.split(",") if x.strip()]:
+    p = Path(f"/content/open_jam_work/logs/extra_games/runs/{TAG}/{g}.json")
+    raw = None
+    if p.exists():
+        r = json.loads(p.read_text()).get("reading") or {}
+        raw = r.get("best_value", r.get("value"))
+    sc = meta[g].get("scoring") or {}
+    norm = None
+    if raw is not None and sc and sc["reference"] > sc["idle"]:
+        norm = min(1.0, max(0.0, (float(raw) - sc["idle"]) / (sc["reference"] - sc["idle"])))
+    rows.append({"game": g, "genre": meta[g]["genre"], "raw": raw, "idle": sc.get("idle"), "ref": sc.get("reference"), "norm_score": norm})
+
+df_res = pd.DataFrame(rows)
+print(df_res.to_string(index=False))
+print(f"\nMean Normalised Score ({TAG}): {df_res['norm_score'].mean():.3f} | Wall time: {time.time()-t0:.1f}s")
 """),
 ]
 
