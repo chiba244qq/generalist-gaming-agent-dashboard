@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-04 04:03:47 UTC",
-  "last_updated_jst": "2026-12-04 13:03:47 JST",
+  "last_updated_utc": "2026-12-04 13:58:58 UTC",
+  "last_updated_jst": "2026-12-04 22:58:58 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -35,6 +35,12 @@
   ],
   "docs": [
     {
+      "filename": "COLAB_LATEST_REPORT.md",
+      "path": "docs/COLAB_LATEST_REPORT.md",
+      "title": "Colab Validation Report (fast_v4)",
+      "summary": "- Timestamp: 2026-12-04 12:19:13 UTC"
+    },
+    {
       "filename": "GGA_STRATEGY_AND_GUIDE.md",
       "path": "docs/GGA_STRATEGY_AND_GUIDE.md",
       "title": "Generalist Gaming Agent (GGA) — コンペティション徹底解説 & 攻略戦略ガイド",
@@ -60,10 +66,18 @@
     {
       "id": 764170,
       "title": "Anyone tried Lumine2",
-      "votes": 3,
+      "votes": 4,
       "comments": 3,
       "author": "maniceet",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
+    },
+    {
+      "id": 764917,
+      "title": "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks!",
+      "votes": 0,
+      "comments": 0,
+      "author": "yinxiaogang",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764917"
     },
     {
       "id": 764736,
@@ -104,6 +118,14 @@
       "comments": 2,
       "author": "bharat0",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764117"
+    },
+    {
+      "id": 763960,
+      "title": "Clarification on the Use of ChatGPT Plus for Competition Development",
+      "votes": -2,
+      "comments": 2,
+      "author": "tejaswarareddysakam",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763960"
     },
     {
       "id": 763460,
@@ -152,22 +174,6 @@
       "comments": 0,
       "author": "nihilisticneuralnet",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762867"
-    },
-    {
-      "id": 763960,
-      "title": "Clarification on the Use of ChatGPT Plus for Competition Development",
-      "votes": -2,
-      "comments": 1,
-      "author": "tejaswarareddysakam",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763960"
-    },
-    {
-      "id": 763810,
-      "title": "How noisy is the public LB? Pooled identical-code repeats, and how many resubmits a change needs",
-      "votes": 0,
-      "comments": 0,
-      "author": "arizalfirdaus123",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763810"
     }
   ],
   "pipeline": [
