@@ -1,11 +1,11 @@
 # Colab Validation Report (fast_v2)
-- Timestamp: 2026-12-04 11:14:43 UTC
+- Timestamp: 2026-12-04 12:11:49 UTC
 - Model: Qwen/Qwen2.5-VL-7B-Instruct (qwen25_vl_7b_fast) | Crop: True (512x320) | MaxNewTokens: 72
-- Wall time: 149.0s | Mean Normalised Score: 0.0000
+- Wall time: 148.0s | Mean Normalised Score: 0.0000
 
 ## Inference Stats
 - Calls: 84 (JSON OK: 84, Fail: 0)
-- Median latency: 856.4 ms | Max: 1306.0 ms
+- Median latency: 856.6 ms | Max: 1320.7 ms
 - Tool counts: `{"click": 36, "press_key": 48}`
 
 ## Game Scores
@@ -53,7 +53,7 @@ falling_down Platformer    0   0.0 102.0         0.0
     "turn": 9,
     "ok": true,
     "tool": "click",
-    "raw": "{\"tool\":\"click\",\"params\":{\"x\":100,\"y\":243}}"
+    "raw": "{\"tool\":\"click\",\"params\":{\"x\":120,\"y\":247}}"
   },
   {
     "turn": 10,
@@ -65,7 +65,7 @@ falling_down Platformer    0   0.0 102.0         0.0
     "turn": 11,
     "ok": true,
     "tool": "click",
-    "raw": "{\"tool\":\"click\",\"params\":{\"x\":76,\"y\":243}}"
+    "raw": "{\"tool\":\"click\",\"params\":{\"x\":500,\"y\":500}}"
   }
 ]
 ```
