@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-05 03:22:09 UTC",
-  "last_updated_jst": "2026-12-05 12:22:09 JST",
+  "last_updated_utc": "2026-12-05 12:56:03 UTC",
+  "last_updated_jst": "2026-12-05 21:56:03 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -37,8 +37,8 @@
     {
       "filename": "COLAB_LATEST_REPORT.md",
       "path": "docs/COLAB_LATEST_REPORT.md",
-      "title": "Colab Validation Report (fast_v4)",
-      "summary": "- Timestamp: 2026-12-04 12:19:13 UTC"
+      "title": "Colab Validation Report (fast_v5)",
+      "summary": "- Timestamp: 2026-12-05 09:51:30 UTC"
     },
     {
       "filename": "GGA_STRATEGY_AND_GUIDE.md",
@@ -58,7 +58,7 @@
     {
       "id": 760722,
       "title": "How to get started + Competition's Official Discord",
-      "votes": 3,
+      "votes": 4,
       "comments": 1,
       "author": "ashleyoldacre",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
@@ -114,7 +114,7 @@
     {
       "id": 761698,
       "title": "Play the public games here",
-      "votes": 35,
+      "votes": 36,
       "comments": 10,
       "author": "huikang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761698"
@@ -126,6 +126,14 @@
       "comments": 1,
       "author": "jonathanmz",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764164"
+    },
+    {
+      "id": 763460,
+      "title": "Harness distillation using teacher steering",
+      "votes": 4,
+      "comments": 2,
+      "author": "hengck23",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763460"
     },
     {
       "id": 764117,
@@ -142,14 +150,6 @@
       "comments": 2,
       "author": "tejaswarareddysakam",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763960"
-    },
-    {
-      "id": 763460,
-      "title": "Harness distillation using teacher steering",
-      "votes": 3,
-      "comments": 2,
-      "author": "hengck23",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763460"
     },
     {
       "id": 762902,
