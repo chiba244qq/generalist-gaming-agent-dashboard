@@ -27,11 +27,11 @@ def code_cell(code: str) -> dict:
 
 cells = [
     md_cell("""
-# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v4)
+# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v5)
 
 このノートブックは、Colab Pro (L4 / A100 / T4) 上で以下を高速検証・診断するための統合ハーネスです：
-1. **高速化実験 (B)**: ゲーム領域自動クロップ + 解像度最適化 (`512x320`) + `{"tool":"` プリフィル誘導 + 自動4bit量子化
-2. **ループ脱出 & 履歴フィードバック (v4)**: 例示座標バイアス除去 + ピクセル差分 (`pixel_diff`) 検知 + 連続無変化時の `sequence` 強制ローテーション
+1. **高速化実験 (B)**: ゲーム領域自動クロップ + 解像度最適化 (`512x320`) + 自動4bit量子化
+2. **v5 操作モード適応 & `sequence` プリフィル**: `brief` からキーボード主体ゲームを自動判定し、`{"tool":"sequence"...` プリフィルで `click` バイアスを排除＆生成トークン数を削減
 3. **未知ゲーム評価 (A)**: `alexchilton/gga-open-jam-games-test-set`（54本）で正規化スコアを算出し、`docs/COLAB_LATEST_REPORT.md` へ出力
 
 > **事前準備**: Colab 左メニューのシークレット（鍵アイコン）に `KAGGLE_USERNAME` と `KAGGLE_KEY` を登録してください。結果を自動で GitHub に Push したい場合は `GITHUB_TOKEN` も登録できます。
@@ -240,7 +240,7 @@ vlm_processor = None
 infer_lock = threading.Lock()
 
 STATS = {"calls": 0, "json_ok": 0, "json_fail": 0, "loop_breaks": 0, "latencies_ms": [], "samples": [], "tools": {}}
-SESSION_STATE = {"prev_arr": None, "history": [], "last_sig": None, "stall_count": 0, "recorder": None, "game_idx": 0}
+SESSION_STATE = {"prev_arr": None, "history": [], "last_sig": None, "stall_count": 0, "click_streak": 0, "recorder": None, "game_idx": 0}
 
 if AGENT_MODE == "qwen25_vl_7b_fast":
     import os
@@ -280,6 +280,7 @@ def reset_stats():
     SESSION_STATE["history"] = []
     SESSION_STATE["last_sig"] = None
     SESSION_STATE["stall_count"] = 0
+    SESSION_STATE["click_streak"] = 0
 
 
 def detect_game_area(img: Image.Image):
@@ -300,6 +301,17 @@ def detect_game_area(img: Image.Image):
     return img.crop((x0, y0, x1, y1)), (x0, y0, cw, ch)
 
 
+def infer_control_mode(brief: str) -> str:
+    b = (brief or "").lower()
+    kb_kw = ("arrow", "wasd", "keyboard", "steer", "jump", "spacebar", "space key", "left/right", "up/down", "move left", "move right")
+    mouse_kw = ("mouse", "click", "cursor", "drag", "aim")
+    has_kb = any(k in b for k in kb_kw)
+    has_mouse = any(k in b for k in mouse_kw)
+    if has_kb and not has_mouse:
+        return "keyboard_first"
+    return "hybrid"
+
+
 def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h: int, turn: int):
     t0 = time.time()
     if turn == 1:
@@ -312,6 +324,7 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
         SESSION_STATE["history"] = []
         SESSION_STATE["last_sig"] = None
         SESSION_STATE["stall_count"] = 0
+        SESSION_STATE["click_streak"] = 0
 
     raw_bytes = base64.b64decode(img_b64)
     img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
@@ -340,23 +353,36 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
         return {"tool": tool, "params": params, "cot": f"StartStep({tool})", "latency_s": lat}
 
     hist_str = " | ".join(SESSION_STATE["history"][-4:]) if SESSION_STATE["history"] else "none"
-    stall_warn = ""
-    if pixel_diff < 1.5:
-        stall_warn = "WARNING: Screen barely changed after previous action! Do NOT repeat the same click. Switch to keyboard movement (sequence/press_key) or click an actual UI button.\n"
+    ctrl_mode = infer_control_mode(brief)
+    force_seq = (ctrl_mode == "keyboard_first") or (SESSION_STATE["click_streak"] >= 3)
 
-    prompt = (
-        f"Real-time game. Goal/controls: {brief[:450]}\n"
-        f"Recent actions & screen diff: {hist_str}\n"
-        f"Current screen diff={pixel_diff:.1f}. {stall_warn}"
-        "Choose the best tool. Use keyboard 'sequence' with duration_ms=250 for movement/racing/platforming; use 'click' ONLY on visible buttons/targets.\n"
-        "Output ONLY one compact JSON object on 0-999 grid:\n"
-        '- {"tool":"sequence","params":{"steps":[{"keys":["<KeyName>"],"duration_ms":250}]}}\n'
-        '- {"tool":"press_key","params":{"key":"<KeyName>"}}\n'
-        '- {"tool":"click","params":{"x":<int 0-999>,"y":<int 0-999>}}\n'
-        "Valid KeyNames: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Space, Enter, w, a, s, d"
-    )
+    if force_seq:
+        prefill = '{"tool":"sequence","params":{"steps":[{"keys":["'
+        prompt = (
+            f"Real-time keyboard game. Goal/controls: {brief[:450]}\n"
+            f"Recent actions & screen diff: {hist_str}\n"
+            "Pick the best key(s) and duration_ms (150-350) to make progress right now.\n"
+            "Valid KeyNames: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Space, Enter, w, a, s, d.\n"
+            "Complete the JSON sequence:"
+        )
+    else:
+        prefill = '{"tool":"'
+        stall_warn = ""
+        if pixel_diff < 1.5:
+            stall_warn = "WARNING: Screen barely changed! Switch to keyboard sequence or click a different UI element.\n"
+        prompt = (
+            f"Real-time game. Goal/controls: {brief[:450]}\n"
+            f"Recent actions & screen diff: {hist_str}\n"
+            f"Current screen diff={pixel_diff:.1f}. {stall_warn}"
+            "Choose 'sequence' for movement/action or 'click' ONLY on visible buttons/targets.\n"
+            "Output ONLY one compact JSON object on 0-999 grid:\n"
+            '- {"tool":"sequence","params":{"steps":[{"keys":["<KeyName>"],"duration_ms":250}]}}\n'
+            '- {"tool":"click","params":{"x":<int 0-999>,"y":<int 0-999>}}\n'
+            "Valid KeyNames: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Space, Enter, w, a, s, d"
+        )
+
     messages = [{"role": "user", "content": [{"type": "image", "image": img_small}, {"type": "text", "text": prompt}]}]
-    text = vlm_processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True) + '{"tool":"'
+    text = vlm_processor.apply_chat_template(messages, tokenize=False, add_generation_prompt=True) + prefill
     from qwen_vl_utils import process_vision_info
     image_inputs, video_inputs = process_vision_info(messages)
 
@@ -367,7 +393,7 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
             out_ids = vlm_model.generate(**inputs, max_new_tokens=MAX_NEW_TOKENS, do_sample=False)
         tail = vlm_processor.batch_decode(out_ids[:, inputs.input_ids.shape[1]:], skip_special_tokens=True)[0]
 
-    gen = '{"tool":"' + tail
+    gen = prefill + tail
     tool, params = "skip", {}
     parsed_ok = False
     m = re.search(r"\{.*\}", gen, re.DOTALL)
@@ -403,6 +429,11 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
         params = {"steps": [{"keys": [rk], "duration_ms": 250}]}
         STATS["loop_breaks"] += 1
         gen = f"[LOOP_BREAK->{rk}] " + gen
+
+    if tool == "click":
+        SESSION_STATE["click_streak"] += 1
+    else:
+        SESSION_STATE["click_streak"] = 0
 
     lat = time.time() - t0
     STATS["calls"] += 1
@@ -577,7 +608,7 @@ class Agent:
 
 GAMES_TO_EVAL = "roads,falling_down,pulse"  #@param {type:"string"}
 MINUTES_PER_GAME = 0.5  #@param {type:"number"}
-TAG = "fast_v4"
+TAG = "fast_v5"
 
 t0 = time.time()
 cmd = [
