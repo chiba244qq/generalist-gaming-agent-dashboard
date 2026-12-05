@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-04 21:55:44 UTC",
-  "last_updated_jst": "2026-12-05 06:55:44 JST",
+  "last_updated_utc": "2026-12-05 03:22:09 UTC",
+  "last_updated_jst": "2026-12-05 12:22:09 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -75,9 +75,17 @@
       "id": 764736,
       "title": "Whats the deal with blarglike?",
       "votes": 2,
-      "comments": 1,
+      "comments": 4,
       "author": "mellamoa",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764736"
+    },
+    {
+      "id": 765086,
+      "title": "0.38 is 0.25 of sample games plus 0.13 from games you can't open",
+      "votes": 0,
+      "comments": 0,
+      "author": "chenshiyo",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765086"
     },
     {
       "id": 764917,
@@ -86,6 +94,14 @@
       "comments": 1,
       "author": "yinxiaogang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764917"
+    },
+    {
+      "id": 762534,
+      "title": "Are game-specific controllers for the four sample games within the rules?",
+      "votes": 1,
+      "comments": 6,
+      "author": "mikhailyurasov",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762534"
     },
     {
       "id": 764552,
@@ -158,22 +174,6 @@
       "comments": 9,
       "author": "hengck23",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761749"
-    },
-    {
-      "id": 763830,
-      "title": "Question regarding competition participation",
-      "votes": 0,
-      "comments": 0,
-      "author": "ritwikgaddam",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763830"
-    },
-    {
-      "id": 762867,
-      "title": "are we getting 5 subs/day throughout the competition??",
-      "votes": 3,
-      "comments": 0,
-      "author": "nihilisticneuralnet",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762867"
     }
   ],
   "pipeline": [
