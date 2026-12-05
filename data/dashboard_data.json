@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-05 12:56:03 UTC",
-  "last_updated_jst": "2026-12-05 21:56:03 JST",
+  "last_updated_utc": "2026-12-05 21:09:42 UTC",
+  "last_updated_jst": "2026-12-06 06:09:42 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -72,6 +72,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
     },
     {
+      "id": 765313,
+      "title": "Question: Use of AI-assisted coding tools during local development",
+      "votes": 0,
+      "comments": 0,
+      "author": "erdembozyel",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765313"
+    },
+    {
       "id": 764736,
       "title": "Whats the deal with blarglike?",
       "votes": 2,
@@ -83,7 +91,7 @@
       "id": 765086,
       "title": "0.38 is 0.25 of sample games plus 0.13 from games you can't open",
       "votes": 0,
-      "comments": 0,
+      "comments": 1,
       "author": "chenshiyo",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765086"
     },
@@ -106,7 +114,7 @@
     {
       "id": 764552,
       "title": "Every submission fails instantly with \"Kaggle Error\"",
-      "votes": 0,
+      "votes": 1,
       "comments": 0,
       "author": "anishamehajabin",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764552"
@@ -166,14 +174,6 @@
       "comments": 2,
       "author": "horizen12",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763861"
-    },
-    {
-      "id": 761749,
-      "title": "How to start: All harness engineering start with a tracer",
-      "votes": 14,
-      "comments": 9,
-      "author": "hengck23",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761749"
     }
   ],
   "pipeline": [
