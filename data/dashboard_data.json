@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-06 02:57:51 UTC",
-  "last_updated_jst": "2026-12-06 11:57:51 JST",
+  "last_updated_utc": "2026-12-06 11:37:26 UTC",
+  "last_updated_jst": "2026-12-06 20:37:26 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -78,12 +78,44 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764736"
     },
     {
+      "id": 765426,
+      "title": "A humble feedback so far for \"Generalist Gaming Agent\"",
+      "votes": 0,
+      "comments": 0,
+      "author": "hengck23",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
+    },
+    {
+      "id": 765399,
+      "title": "Is NVIDIA NitroGen allowed as a pre-trained model?",
+      "votes": 0,
+      "comments": 0,
+      "author": "reecevogel",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765399"
+    },
+    {
+      "id": 765358,
+      "title": "Question: Where should I start?",
+      "votes": 0,
+      "comments": 1,
+      "author": "gokturkcolak",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765358"
+    },
+    {
       "id": 764170,
       "title": "Anyone tried Lumine2",
       "votes": 5,
       "comments": 3,
       "author": "maniceet",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
+    },
+    {
+      "id": 765384,
+      "title": "Clarification on per-game scoring: best vs. final value, and how the human baseline is measured",
+      "votes": 0,
+      "comments": 0,
+      "author": "sophie555",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765384"
     },
     {
       "id": 765313,
@@ -113,7 +145,7 @@
       "id": 763717,
       "title": "How much Inference delay is right",
       "votes": 0,
-      "comments": 1,
+      "comments": 2,
       "author": "luvdwivedi",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763717"
     },
@@ -136,7 +168,7 @@
     {
       "id": 761698,
       "title": "Play the public games here",
-      "votes": 36,
+      "votes": 37,
       "comments": 10,
       "author": "huikang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761698"
@@ -148,38 +180,6 @@
       "comments": 1,
       "author": "jonathanmz",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764164"
-    },
-    {
-      "id": 763460,
-      "title": "Harness distillation using teacher steering",
-      "votes": 4,
-      "comments": 2,
-      "author": "hengck23",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763460"
-    },
-    {
-      "id": 764117,
-      "title": "Games recorded by oneself also needs to be made public?",
-      "votes": 0,
-      "comments": 2,
-      "author": "bharat0",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764117"
-    },
-    {
-      "id": 763960,
-      "title": "Clarification on the Use of ChatGPT Plus for Competition Development",
-      "votes": -2,
-      "comments": 2,
-      "author": "tejaswarareddysakam",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763960"
-    },
-    {
-      "id": 762902,
-      "title": "Run-to-run variance",
-      "votes": 2,
-      "comments": 6,
-      "author": "vaibhav486",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762902"
     }
   ],
   "pipeline": [
