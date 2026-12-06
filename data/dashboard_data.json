@@ -1,16 +1,16 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-06 01:53:47 UTC",
-  "last_updated_jst": "2026-12-06 10:53:47 JST",
+  "last_updated_utc": "2026-12-06 02:57:51 UTC",
+  "last_updated_jst": "2026-12-06 11:57:51 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
     "rank": null,
     "team_name": "Tsuyoshi Chiba",
-    "score": 0.317,
+    "score": 0.0,
     "is_my_team": true
   },
-  "best_score": 0.317,
+  "best_score": 0.0,
   "benchmarks": {
     "top_public_lb": 0.588,
     "public_notebook_best": 0.388,
@@ -18,43 +18,24 @@
     "official_starter_drex": 0.058,
     "human_baseline": 1.0
   },
-  "submissions": [
-    {
-      "ref": 59286950,
-      "date_utc": "2026-12-03 05:13:53 UTC",
-      "date_jst": "2026-12-03 14:13:53 JST",
-      "status": "COMPLETE",
-      "score": 0.317,
-      "description": "v02: 0.388 Stateful Thinking Coach + Fast Actor baseline",
-      "error": ""
-    },
-    {
-      "ref": 59282521,
-      "date_utc": "2026-12-03 02:55:15 UTC",
-      "date_jst": "2026-12-03 11:55:15 JST",
-      "status": "COMPLETE",
-      "score": 0.093,
-      "description": "v01: Official Gemma 4 31B starter baseline",
-      "error": ""
-    }
-  ],
+  "submissions": [],
   "kernel_runs": [
     {
       "ref": "tsuyoshichiba/gga-v03-tuned-coach-actor",
-      "status": "RUNNING",
-      "failure_message": "",
+      "status": "UNKNOWN",
+      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v03-tuned-coach-actor' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v03-tuned-coach-actor"
     },
     {
       "ref": "tsuyoshichiba/gga-v02-0388-baseline",
-      "status": "COMPLETE",
-      "failure_message": "",
+      "status": "UNKNOWN",
+      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v02-0388-baseline' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v02-0388-baseline"
     },
     {
       "ref": "tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline",
-      "status": "COMPLETE",
-      "failure_message": "",
+      "status": "UNKNOWN",
+      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline"
     }
   ],
@@ -78,98 +59,7 @@
       "summary": "公式スターター（Gemma 4 31B / Public LB `0.093`）は、**「1人の賢い人が、毎回じっくり画面を見てから1ボタンずつ押す」** スタイルでした。これでは 1手に 1秒以上かかり、リアルタイムゲームでは敵にぶつかっ"
     }
   ],
-  "leaderboard_sample": [
-    {
-      "rank": 1,
-      "team_name": "Daniel Franzen",
-      "score": 0.588,
-      "is_my_team": false
-    },
-    {
-      "rank": 2,
-      "team_name": "Majkel",
-      "score": 0.505,
-      "is_my_team": false
-    },
-    {
-      "rank": 3,
-      "team_name": "Elias T.-H. Shieh",
-      "score": 0.494,
-      "is_my_team": false
-    },
-    {
-      "rank": 4,
-      "team_name": "Android",
-      "score": 0.49,
-      "is_my_team": false
-    },
-    {
-      "rank": 5,
-      "team_name": "Keith Tyser",
-      "score": 0.477,
-      "is_my_team": false
-    },
-    {
-      "rank": 6,
-      "team_name": "Zero",
-      "score": 0.448,
-      "is_my_team": false
-    },
-    {
-      "rank": 7,
-      "team_name": "Emre Cirak",
-      "score": 0.446,
-      "is_my_team": false
-    },
-    {
-      "rank": 8,
-      "team_name": "Lebxgue.",
-      "score": 0.441,
-      "is_my_team": false
-    },
-    {
-      "rank": 9,
-      "team_name": "Mazka Buana Hidayat",
-      "score": 0.434,
-      "is_my_team": false
-    },
-    {
-      "rank": 10,
-      "team_name": "Mengfei Li",
-      "score": 0.433,
-      "is_my_team": false
-    },
-    {
-      "rank": 11,
-      "team_name": "Dries @ Tufa Labs",
-      "score": 0.422,
-      "is_my_team": false
-    },
-    {
-      "rank": 12,
-      "team_name": "hwlee",
-      "score": 0.42,
-      "is_my_team": false
-    },
-    {
-      "rank": 13,
-      "team_name": "Arihant Jain",
-      "score": 0.418,
-      "is_my_team": false
-    },
-    {
-      "rank": 14,
-      "team_name": "Charismatic Pizza Party🍕",
-      "score": 0.418,
-      "is_my_team": false
-    },
-    {
-      "rank": 15,
-      "team_name": "Weiqi Zhang q-Lab",
-      "score": 0.415,
-      "is_my_team": false
-    }
-  ],
+  "leaderboard_sample": [],
   "discussions": [
     {
       "id": 760722,
@@ -180,44 +70,12 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
     },
     {
-      "id": 765313,
-      "title": "Question: Use of AI-assisted coding tools during local development",
-      "votes": 0,
-      "comments": 0,
-      "author": "erdembozyel",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765313"
-    },
-    {
-      "id": 765086,
-      "title": "0.38 is 0.25 of sample games plus 0.13 from games you can't open",
-      "votes": 0,
-      "comments": 1,
-      "author": "chenshiyo",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765086"
-    },
-    {
-      "id": 764917,
-      "title": "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks!",
-      "votes": 0,
-      "comments": 1,
-      "author": "yinxiaogang",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764917"
-    },
-    {
       "id": 764736,
       "title": "Whats the deal with blarglike?",
       "votes": 2,
-      "comments": 5,
+      "comments": 6,
       "author": "mellamoa",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764736"
-    },
-    {
-      "id": 764552,
-      "title": "Every submission fails instantly with \"Kaggle Error\"",
-      "votes": 1,
-      "comments": 0,
-      "author": "anishamehajabin",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764552"
     },
     {
       "id": 764170,
@@ -228,12 +86,76 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
     },
     {
+      "id": 765313,
+      "title": "Question: Use of AI-assisted coding tools during local development",
+      "votes": 0,
+      "comments": 0,
+      "author": "erdembozyel",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765313"
+    },
+    {
+      "id": 764917,
+      "title": "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks!",
+      "votes": 0,
+      "comments": 2,
+      "author": "yinxiaogang",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764917"
+    },
+    {
+      "id": 765086,
+      "title": "0.38 is 0.25 of sample games plus 0.13 from games you can't open",
+      "votes": 0,
+      "comments": 1,
+      "author": "chenshiyo",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765086"
+    },
+    {
+      "id": 763717,
+      "title": "How much Inference delay is right",
+      "votes": 0,
+      "comments": 1,
+      "author": "luvdwivedi",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763717"
+    },
+    {
+      "id": 762534,
+      "title": "Are game-specific controllers for the four sample games within the rules?",
+      "votes": 1,
+      "comments": 6,
+      "author": "mikhailyurasov",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762534"
+    },
+    {
+      "id": 764552,
+      "title": "Every submission fails instantly with \"Kaggle Error\"",
+      "votes": 1,
+      "comments": 0,
+      "author": "anishamehajabin",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764552"
+    },
+    {
+      "id": 761698,
+      "title": "Play the public games here",
+      "votes": 36,
+      "comments": 10,
+      "author": "huikang",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761698"
+    },
+    {
       "id": 764164,
       "title": "Rules Clarification: Autonomous Learning",
       "votes": 0,
       "comments": 1,
       "author": "jonathanmz",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764164"
+    },
+    {
+      "id": 763460,
+      "title": "Harness distillation using teacher steering",
+      "votes": 4,
+      "comments": 2,
+      "author": "hengck23",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763460"
     },
     {
       "id": 764117,
@@ -252,51 +174,19 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763960"
     },
     {
-      "id": 763861,
-      "title": "Quick curiosity check: how many of us are routing the 4 public games to the public visual solvers on the LB?",
-      "votes": 0,
-      "comments": 2,
-      "author": "horizen12",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763861"
-    },
-    {
-      "id": 763830,
-      "title": "Question regarding competition participation",
-      "votes": 0,
-      "comments": 0,
-      "author": "ritwikgaddam",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763830"
-    },
-    {
-      "id": 763810,
-      "title": "How noisy is the public LB? Pooled identical-code repeats, and how many resubmits a change needs",
-      "votes": 0,
-      "comments": 0,
-      "author": "arizalfirdaus123",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763810"
-    },
-    {
-      "id": 763729,
-      "title": " NVIDIA RTX Pro 6000 (96 GB) GPU Access",
-      "votes": 1,
-      "comments": 1,
-      "author": "subhranilpaul",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763729"
-    },
-    {
-      "id": 763717,
-      "title": "How much Inference delay is right",
-      "votes": 0,
-      "comments": 0,
-      "author": "luvdwivedi",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763717"
+      "id": 762902,
+      "title": "Run-to-run variance",
+      "votes": 2,
+      "comments": 6,
+      "author": "vaibhav486",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762902"
     }
   ],
   "pipeline": [
     {
       "version": "v03: Tuned Coach-Actor (COACH_THINK=1024, SERVE_AT=12.5m)",
       "kernel_ref": "tsuyoshichiba/gga-v03-tuned-coach-actor",
-      "status": "RUNNING",
+      "status": "UNKNOWN",
       "expected_score": "Public 0.35〜0.40+ 狙い（Coach/Actor 間の GPU 競合緩和＋起動余裕拡大）",
       "objective": "v02 (0.317) からの改善：COACH_THINK 2000→1024, PLAN_MAX_TOKENS 1000→768, SERVE_AT_S 13.0m→12.5m",
       "next_step": "Save & Run All 完了後に Submit を実行して v02 (0.317) と比較"
@@ -304,7 +194,7 @@
     {
       "version": "v02: Stateful Thinking Coach + Fast Actor (0.388 Stack)",
       "kernel_ref": "tsuyoshichiba/gga-v02-0388-baseline",
-      "status": "COMPLETE",
+      "status": "UNKNOWN",
       "expected_score": "Public 0.317 確定（Ref 59286950）",
       "objective": "公開最高 0.388 スタックの再現と、96GB VRAM 環境での 6.5分起動・非同期制御・ログの確認",
       "next_step": "完了（v03 で Coach-Actor 競合緩和版を検証）"
@@ -312,7 +202,7 @@
     {
       "version": "v01: Official Gemma 4 31B Starter Baseline",
       "kernel_ref": "tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline",
-      "status": "COMPLETE",
+      "status": "UNKNOWN",
       "expected_score": "Public 0.093 確定（Ref 59282521）",
       "objective": "RTX Pro 6000 (96GB) 環境での GGAInferenceServer 疎通・評価時間・ログ形式のベースライン確認",
       "next_step": "完了"
