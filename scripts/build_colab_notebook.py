@@ -27,11 +27,11 @@ def code_cell(code: str) -> dict:
 
 cells = [
     md_cell("""
-# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v7)
+# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v8)
 
 このノートブックは、Colab Pro (L4 / A100 / T4) 上で以下を高速検証・診断するための統合ハーネスです：
-1. **v7 致命的バグ修正**: `obs.info` の説明キーが `brief` ではなく `description` 等だったため空文字になっていた問題を修正し、ゲームのルール・操作方法を正しく VLM と `infer_control_mode` に渡す
-2. **高速化実験 (B)**: `MAX_NEW_TOKENS=44` + `stop_strings=["}]}}"]` + ゲーム領域自動クロップ (`512x320`)
+1. **v8 `mouse_first` モード導入**: `"no keyboard"` / `"mouse-only"` / `"drag"` 等を正確に判定し、`click` / `move` / `buttons:["left"]` シーケンスでマウス専用ゲーム（`roads`, `falling_down`, `pulse`）に対応
+2. **Start Step 最適化**: Turn 2 からすぐ VLM が画面を見て `NEW GAME` ボタン等を直接操作
 3. **未知ゲーム評価 (A)**: `alexchilton/gga-open-jam-games-test-set`（54本）で正規化スコアを算出し、`docs/COLAB_LATEST_REPORT.md` へ出力
 
 > **事前準備**: Colab 左メニューのシークレット（鍵アイコン）に `KAGGLE_USERNAME` と `KAGGLE_KEY` を登録してください。結果を自動で GitHub に Push したい場合は `GITHUB_TOKEN` も登録できます。
@@ -232,7 +232,7 @@ MODEL_ID = "Qwen/Qwen2.5-VL-7B-Instruct"  #@param ["Qwen/Qwen2.5-VL-7B-Instruct"
 LOAD_IN_4BIT = "auto"  #@param ["auto", "always", "never"]
 MAX_IMG_W = 512   #@param {type:"integer"}
 MAX_IMG_H = 320   #@param {type:"integer"}
-MAX_NEW_TOKENS = 44  #@param {type:"integer"}
+MAX_NEW_TOKENS = 64  #@param {type:"integer"}
 USE_CROP = True   #@param {type:"boolean"}
 
 vlm_model = None
@@ -304,8 +304,15 @@ def detect_game_area(img: Image.Image):
 
 def infer_control_mode(brief: str) -> str:
     b = (brief or "").lower()
-    kb_kw = ("arrow", "wasd", "keyboard", "steer", "jump", "space", "left", "right", "up", "down", "key", "move")
-    if any(k in b for k in kb_kw):
+    if "no keyboard" in b or "mouse-only" in b or "mouse only" in b:
+        return "mouse_first"
+    kb_kw = ("arrow", "wasd", "keyboard", "spacebar", "space key")
+    mouse_kw = ("mouse", "click", "drag", "cursor")
+    has_kb = any(k in b for k in kb_kw)
+    has_mouse = any(k in b for k in mouse_kw)
+    if has_mouse and not has_kb:
+        return "mouse_first"
+    if has_kb and not has_mouse:
         return "keyboard_first"
     return "hybrid"
 
@@ -336,11 +343,8 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
         pixel_diff = float(np.abs(cur_arr - SESSION_STATE["prev_arr"]).mean())
     SESSION_STATE["prev_arr"] = cur_arr
 
-    if AGENT_MODE == "probe_only" or turn <= 2:
-        if turn == 1:
-            tool, params = "click", {"x": w // 2, "y": int(h * 0.65)}
-        else:
-            tool, params = "press_key", {"key": "Space"}
+    if AGENT_MODE == "probe_only" or turn <= 1:
+        tool, params = "click", {"x": w // 2, "y": int(h * 0.65)}
         lat = time.time() - t0
         STATS["calls"] += 1
         STATS["json_ok"] += 1
@@ -351,7 +355,7 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
 
     hist_str = " | ".join(SESSION_STATE["history"][-4:]) if SESSION_STATE["history"] else "none"
     ctrl_mode = infer_control_mode(brief)
-    force_seq = (ctrl_mode == "keyboard_first") or (SESSION_STATE["click_streak"] >= 3)
+    force_seq = (ctrl_mode == "keyboard_first") or (ctrl_mode != "mouse_first" and SESSION_STATE["click_streak"] >= 3)
 
     if force_seq:
         prefill = '{"tool":"sequence","params":{"steps":[{"keys":["'
@@ -361,6 +365,21 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
             "Pick the best single key and duration_ms (150-350) to make progress right now. Output ONLY 1 step and close JSON immediately.\n"
             "Valid KeyNames: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Space, Enter, w, a, s, d.\n"
             "Complete the JSON sequence:"
+        )
+    elif ctrl_mode == "mouse_first":
+        prefill = '{"tool":"'
+        stall_warn = ""
+        if pixel_diff < 1.5:
+            stall_warn = "WARNING: Screen barely changed! Try a different area, 'move', or a drag sequence.\n"
+        prompt = (
+            f"Real-time MOUSE-ONLY game. Goal/controls: {brief[:450]}\n"
+            f"Recent actions & screen diff: {hist_str}\n"
+            f"Current screen diff={pixel_diff:.1f}. {stall_warn}"
+            "Do NOT use keyboard keys. Choose the best mouse tool on 0-999 grid:\n"
+            '- {"tool":"click","params":{"x":<int 0-999>,"y":<int 0-999>}} (start/jump/click target)\n'
+            '- {"tool":"move","params":{"x":<int 0-999>,"y":<int 0-999>}} (steer/aim cursor)\n'
+            '- {"tool":"sequence","params":{"steps":[{"buttons":["left"],"x":<int>,"y":<int>,"duration_ms":200},{"buttons":["left"],"x":<int>,"y":<int>,"duration_ms":200}]}} (press/hold/drag)\n'
+            "Output ONLY one compact JSON object:"
         )
     else:
         prefill = '{"tool":"'
@@ -432,12 +451,18 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
     SESSION_STATE["last_sig"] = sig
 
     if SESSION_STATE["stall_count"] >= 2:
-        rot_keys = ["ArrowRight", "ArrowLeft", "ArrowUp", "Space"]
-        rk = rot_keys[(turn + SESSION_STATE["stall_count"]) % len(rot_keys)]
-        tool = "sequence"
-        params = {"steps": [{"keys": [rk], "duration_ms": 250}]}
+        if ctrl_mode == "mouse_first":
+            pts = [(int(w * 0.35), int(h * 0.5)), (int(w * 0.65), int(h * 0.5)), (int(w * 0.5), int(h * 0.4)), (int(w * 0.5), int(h * 0.7))]
+            px, py = pts[(turn + SESSION_STATE["stall_count"]) % len(pts)]
+            tool, params = "click", {"x": px, "y": py}
+            gen = f"[LOOP_BREAK->click({px},{py})] " + gen
+        else:
+            rot_keys = ["ArrowRight", "ArrowLeft", "ArrowUp", "Space"]
+            rk = rot_keys[(turn + SESSION_STATE["stall_count"]) % len(rot_keys)]
+            tool = "sequence"
+            params = {"steps": [{"keys": [rk], "duration_ms": 250}]}
+            gen = f"[LOOP_BREAK->{rk}] " + gen
         STATS["loop_breaks"] += 1
-        gen = f"[LOOP_BREAK->{rk}] " + gen
 
     if tool == "click":
         SESSION_STATE["click_streak"] += 1
@@ -635,7 +660,7 @@ class Agent:
 
 GAMES_TO_EVAL = "roads,falling_down,pulse"  #@param {type:"string"}
 MINUTES_PER_GAME = 0.5  #@param {type:"number"}
-TAG = "fast_v7"
+TAG = "fast_v8"
 
 t0 = time.time()
 cmd = [
