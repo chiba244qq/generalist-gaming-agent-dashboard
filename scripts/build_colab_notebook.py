@@ -27,11 +27,11 @@ def code_cell(code: str) -> dict:
 
 cells = [
     md_cell("""
-# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v6)
+# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v7)
 
 このノートブックは、Colab Pro (L4 / A100 / T4) 上で以下を高速検証・診断するための統合ハーネスです：
-1. **高速化実験 (B)**: `MAX_NEW_TOKENS=32` + 1ステップ救済パーサーにより `sequence` 重複生成を排除しレイテンシ半減を狙う
-2. **v6 `roads` / `falling_down` 攻略**: `brief` 原文をレポートに記録＋キーボード操作の優先度を引き上げ（`click` 偏重を抑制）
+1. **v7 致命的バグ修正**: `obs.info` の説明キーが `brief` ではなく `description` 等だったため空文字になっていた問題を修正し、ゲームのルール・操作方法を正しく VLM と `infer_control_mode` に渡す
+2. **高速化実験 (B)**: `MAX_NEW_TOKENS=44` + `stop_strings=["}]}}"]` + ゲーム領域自動クロップ (`512x320`)
 3. **未知ゲーム評価 (A)**: `alexchilton/gga-open-jam-games-test-set`（54本）で正規化スコアを算出し、`docs/COLAB_LATEST_REPORT.md` へ出力
 
 > **事前準備**: Colab 左メニューのシークレット（鍵アイコン）に `KAGGLE_USERNAME` と `KAGGLE_KEY` を登録してください。結果を自動で GitHub に Push したい場合は `GITHUB_TOKEN` も登録できます。
@@ -232,7 +232,7 @@ MODEL_ID = "Qwen/Qwen2.5-VL-7B-Instruct"  #@param ["Qwen/Qwen2.5-VL-7B-Instruct"
 LOAD_IN_4BIT = "auto"  #@param ["auto", "always", "never"]
 MAX_IMG_W = 512   #@param {type:"integer"}
 MAX_IMG_H = 320   #@param {type:"integer"}
-MAX_NEW_TOKENS = 32  #@param {type:"integer"}
+MAX_NEW_TOKENS = 44  #@param {type:"integer"}
 USE_CROP = True   #@param {type:"boolean"}
 
 vlm_model = None
@@ -462,6 +462,19 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
     return {"tool": tool, "params": params, "cot": gen, "latency_s": lat}
 
 
+def extract_brief(info: dict) -> str:
+    if not isinstance(info, dict):
+        return ""
+    parts = []
+    for k in ("description", "brief", "goal", "controls", "instructions", "title"):
+        v = info.get(k)
+        if v:
+            parts.append(f"{k}: {v}")
+    if not parts:
+        parts = [f"{k}: {v}" for k, v in info.items() if k not in ("width", "height", "remaining_s", "frame", "elapsed_s") and v]
+    return " | ".join(parts)
+
+
 class FastColabAgent:
     def __init__(self):
         self.turn = 0
@@ -472,7 +485,7 @@ class FastColabAgent:
         self.turn += 1
         img_b64 = base64.b64encode(obs.image).decode("ascii")
         res = infer_action_from_b64(
-            img_b64, obs.info.get("brief", ""), str(obs.last_action),
+            img_b64, extract_brief(obs.info), str(obs.last_action),
             obs.info.get("width", 1600), obs.info.get("height", 1000), self.turn,
         )
         self.last_cot = res["cot"]
@@ -602,12 +615,16 @@ class Agent:
 
     def step(self, obs, tools):
         self.turn += 1
+        info = obs.info if isinstance(obs.info, dict) else {}
+        parts = [f"{k}: {info[k]}" for k in ("description", "brief", "goal", "controls", "instructions", "title") if info.get(k)]
+        if not parts:
+            parts = [f"{k}: {v}" for k, v in info.items() if k not in ("width", "height", "remaining_s", "frame", "elapsed_s") and v]
         payload = json.dumps({
             "img_b64": base64.b64encode(obs.image).decode("ascii"),
-            "brief": obs.info.get("brief", ""),
+            "brief": " | ".join(parts),
             "last_action": str(obs.last_action),
-            "w": obs.info.get("width", 1600),
-            "h": obs.info.get("height", 1000),
+            "w": info.get("width", 1600),
+            "h": info.get("height", 1000),
             "turn": self.turn,
         }).encode("utf-8")
         req = urllib.request.Request("http://127.0.0.1:8899", data=payload, headers={"Content-Type": "application/json"})
@@ -618,7 +635,7 @@ class Agent:
 
 GAMES_TO_EVAL = "roads,falling_down,pulse"  #@param {type:"string"}
 MINUTES_PER_GAME = 0.5  #@param {type:"number"}
-TAG = "fast_v6"
+TAG = "fast_v7"
 
 t0 = time.time()
 cmd = [
@@ -716,8 +733,13 @@ else:
     subprocess.run(["git", "-C", str(repo_dir), "config", "user.name", "Colab Runner"], check=True)
     subprocess.run(["git", "-C", str(repo_dir), "add", "docs/COLAB_LATEST_REPORT.md"], check=True)
     subprocess.run(["git", "-C", str(repo_dir), "commit", "-m", "chore: update Colab latest validation report"], check=False)
-    subprocess.run(["git", "-C", str(repo_dir), "push", "origin", "main"], check=True)
-    print("Pushed docs/COLAB_LATEST_REPORT.md to GitHub! Dashboard Docs section will also show it.")
+    subprocess.run(["git", "-C", str(repo_dir), "pull", "--rebase", "origin", "main"], check=False)
+    res = subprocess.run(["git", "-C", str(repo_dir), "push", "origin", "main"], capture_output=True, text=True)
+    if res.returncode != 0:
+        print("Push failed:", res.stderr)
+        print("Note: Copy the Cell 6 report text above instead.")
+    else:
+        print("Pushed docs/COLAB_LATEST_REPORT.md to GitHub! Dashboard Docs section will also show it.")
 """),
 ]
 
