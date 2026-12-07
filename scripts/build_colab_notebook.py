@@ -27,11 +27,11 @@ def code_cell(code: str) -> dict:
 
 cells = [
     md_cell("""
-# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v5)
+# Generalist Gaming Agent (GGA) — Colab Pro 検証 & Tracer ノートブック (v6)
 
 このノートブックは、Colab Pro (L4 / A100 / T4) 上で以下を高速検証・診断するための統合ハーネスです：
-1. **高速化実験 (B)**: ゲーム領域自動クロップ + 解像度最適化 (`512x320`) + 自動4bit量子化
-2. **v5 操作モード適応 & `sequence` プリフィル**: `brief` からキーボード主体ゲームを自動判定し、`{"tool":"sequence"...` プリフィルで `click` バイアスを排除＆生成トークン数を削減
+1. **高速化実験 (B)**: `MAX_NEW_TOKENS=32` + 1ステップ救済パーサーにより `sequence` 重複生成を排除しレイテンシ半減を狙う
+2. **v6 `roads` / `falling_down` 攻略**: `brief` 原文をレポートに記録＋キーボード操作の優先度を引き上げ（`click` 偏重を抑制）
 3. **未知ゲーム評価 (A)**: `alexchilton/gga-open-jam-games-test-set`（54本）で正規化スコアを算出し、`docs/COLAB_LATEST_REPORT.md` へ出力
 
 > **事前準備**: Colab 左メニューのシークレット（鍵アイコン）に `KAGGLE_USERNAME` と `KAGGLE_KEY` を登録してください。結果を自動で GitHub に Push したい場合は `GITHUB_TOKEN` も登録できます。
@@ -232,14 +232,14 @@ MODEL_ID = "Qwen/Qwen2.5-VL-7B-Instruct"  #@param ["Qwen/Qwen2.5-VL-7B-Instruct"
 LOAD_IN_4BIT = "auto"  #@param ["auto", "always", "never"]
 MAX_IMG_W = 512   #@param {type:"integer"}
 MAX_IMG_H = 320   #@param {type:"integer"}
-MAX_NEW_TOKENS = 72  #@param {type:"integer"}
+MAX_NEW_TOKENS = 32  #@param {type:"integer"}
 USE_CROP = True   #@param {type:"boolean"}
 
 vlm_model = None
 vlm_processor = None
 infer_lock = threading.Lock()
 
-STATS = {"calls": 0, "json_ok": 0, "json_fail": 0, "loop_breaks": 0, "latencies_ms": [], "samples": [], "tools": {}}
+STATS = {"calls": 0, "json_ok": 0, "json_fail": 0, "loop_breaks": 0, "latencies_ms": [], "samples": [], "tools": {}, "briefs": []}
 SESSION_STATE = {"prev_arr": None, "history": [], "last_sig": None, "stall_count": 0, "click_streak": 0, "recorder": None, "game_idx": 0}
 
 if AGENT_MODE == "qwen25_vl_7b_fast":
@@ -276,6 +276,7 @@ def reset_stats():
     STATS["latencies_ms"] = []
     STATS["samples"] = []
     STATS["tools"] = {}
+    STATS["briefs"] = []
     SESSION_STATE["prev_arr"] = None
     SESSION_STATE["history"] = []
     SESSION_STATE["last_sig"] = None
@@ -303,11 +304,8 @@ def detect_game_area(img: Image.Image):
 
 def infer_control_mode(brief: str) -> str:
     b = (brief or "").lower()
-    kb_kw = ("arrow", "wasd", "keyboard", "steer", "jump", "spacebar", "space key", "left/right", "up/down", "move left", "move right")
-    mouse_kw = ("mouse", "click", "cursor", "drag", "aim")
-    has_kb = any(k in b for k in kb_kw)
-    has_mouse = any(k in b for k in mouse_kw)
-    if has_kb and not has_mouse:
+    kb_kw = ("arrow", "wasd", "keyboard", "steer", "jump", "space", "left", "right", "up", "down", "key", "move")
+    if any(k in b for k in kb_kw):
         return "keyboard_first"
     return "hybrid"
 
@@ -325,6 +323,7 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
         SESSION_STATE["last_sig"] = None
         SESSION_STATE["stall_count"] = 0
         SESSION_STATE["click_streak"] = 0
+        STATS["briefs"].append({"game_idx": SESSION_STATE["game_idx"], "mode": infer_control_mode(brief), "brief": (brief or "")[:300]})
 
     raw_bytes = base64.b64decode(img_b64)
     img = Image.open(io.BytesIO(raw_bytes)).convert("RGB")
@@ -337,13 +336,11 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
         pixel_diff = float(np.abs(cur_arr - SESSION_STATE["prev_arr"]).mean())
     SESSION_STATE["prev_arr"] = cur_arr
 
-    if AGENT_MODE == "probe_only" or turn <= 3:
+    if AGENT_MODE == "probe_only" or turn <= 2:
         if turn == 1:
-            tool, params = "click", {"x": w // 2, "y": int(h * 0.6)}
-        elif turn == 2:
-            tool, params = "press_key", {"key": "Space"}
+            tool, params = "click", {"x": w // 2, "y": int(h * 0.65)}
         else:
-            tool, params = "press_key", {"key": "Enter"}
+            tool, params = "press_key", {"key": "Space"}
         lat = time.time() - t0
         STATS["calls"] += 1
         STATS["json_ok"] += 1
@@ -361,7 +358,7 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
         prompt = (
             f"Real-time keyboard game. Goal/controls: {brief[:450]}\n"
             f"Recent actions & screen diff: {hist_str}\n"
-            "Pick the best key(s) and duration_ms (150-350) to make progress right now.\n"
+            "Pick the best single key and duration_ms (150-350) to make progress right now. Output ONLY 1 step and close JSON immediately.\n"
             "Valid KeyNames: ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Space, Enter, w, a, s, d.\n"
             "Complete the JSON sequence:"
         )
@@ -390,7 +387,10 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
         import torch
         inputs = vlm_processor(text=[text], images=image_inputs, videos=video_inputs, padding=True, return_tensors="pt").to(vlm_model.device)
         with torch.inference_mode():
-            out_ids = vlm_model.generate(**inputs, max_new_tokens=MAX_NEW_TOKENS, do_sample=False)
+            out_ids = vlm_model.generate(
+                **inputs, max_new_tokens=MAX_NEW_TOKENS, do_sample=False,
+                stop_strings=["}]}}"], tokenizer=vlm_processor.tokenizer,
+            )
         tail = vlm_processor.batch_decode(out_ids[:, inputs.input_ids.shape[1]:], skip_special_tokens=True)[0]
 
     gen = prefill + tail
@@ -413,6 +413,15 @@ def infer_action_from_b64(img_b64: str, brief: str, last_action: str, w: int, h:
             parsed_ok = True
         except Exception:
             pass
+
+    if not parsed_ok and force_seq:
+        km = re.search(r'"keys":\s*\["([^"]+)"', gen)
+        if km:
+            dm = re.search(r'"duration_ms":\s*(\d+)', gen)
+            dur = int(dm.group(1)) if dm else 250
+            tool = "sequence"
+            params = {"steps": [{"keys": [km.group(1)], "duration_ms": min(400, max(50, dur))}]}
+            parsed_ok = True
 
     # Anti-loop fallback: if identical action repeats with near-zero screen diff, rotate keyboard sequence
     sig = f"{tool}:{json.dumps(params, sort_keys=True)}"
@@ -495,6 +504,7 @@ class _Handler(BaseHTTPRequestHandler):
                 "max_ms": max(lats) if lats else 0.0,
                 "tools": STATS["tools"],
                 "samples": STATS["samples"],
+                "briefs": STATS["briefs"],
             }
             body = json.dumps(summary, ensure_ascii=False).encode("utf-8")
         self.send_response(200)
@@ -608,7 +618,7 @@ class Agent:
 
 GAMES_TO_EVAL = "roads,falling_down,pulse"  #@param {type:"string"}
 MINUTES_PER_GAME = 0.5  #@param {type:"number"}
-TAG = "fast_v5"
+TAG = "fast_v6"
 
 t0 = time.time()
 cmd = [
@@ -665,6 +675,11 @@ report_md = f'''# Colab Validation Report ({TAG})
 ## Sample Raw Outputs
 ```json
 {json.dumps(stats['samples'], ensure_ascii=False, indent=2)}
+```
+
+## Game Briefs & Control Modes
+```json
+{json.dumps(stats.get('briefs', []), ensure_ascii=False, indent=2)}
 ```
 
 ## Raw Run Log Snippets
