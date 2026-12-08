@@ -9,6 +9,7 @@ COMPETITION = "generalist-gaming-agent"
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = BASE_DIR / "data" / "dashboard_data.json"
 TRACKED_KERNELS = [
+    "tsuyoshichiba/gga-v04-0429-turn-mode",
     "tsuyoshichiba/gga-v03-tuned-coach-actor",
     "tsuyoshichiba/gga-v02-0388-baseline",
     "tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline",
@@ -195,7 +196,7 @@ def main():
         "best_score": best_score,
         "benchmarks": {
             "top_public_lb": top_score,
-            "public_notebook_best": 0.388,
+            "public_notebook_best": 0.429,
             "official_starter_gemma4": 0.093,
             "official_starter_drex": 0.058,
             "human_baseline": 1.0,
@@ -207,25 +208,33 @@ def main():
         "discussions": topics,
         "pipeline": [
             {
+                "version": "v04: 0.429 Turn Mode v2 + Controller Trial/Lead (Tuned)",
+                "kernel_ref": "tsuyoshichiba/gga-v04-0429-turn-mode",
+                "status": kernel_runs[0]["status"] if len(kernel_runs) > 0 else "RUNNING",
+                "expected_score": "Public 0.39〜0.43+ 狙い（Bronze 0.381 / Silver 0.392 圏内）",
+                "objective": "0.429 Turn Mode v2 + ctl_trial()/s.lead()/ctl_motion_mask() + COACH_THINK=1280, SERVE_AT=12.5m",
+                "next_step": "Save & Run All 完了後に Submit を実行",
+            },
+            {
                 "version": "v03: Tuned Coach-Actor (COACH_THINK=1024, SERVE_AT=12.5m)",
                 "kernel_ref": "tsuyoshichiba/gga-v03-tuned-coach-actor",
-                "status": kernel_runs[0]["status"] if len(kernel_runs) > 0 else "RUNNING",
-                "expected_score": "Public 0.35〜0.40+ 狙い（Coach/Actor 間の GPU 競合緩和＋起動余裕拡大）",
+                "status": kernel_runs[1]["status"] if len(kernel_runs) > 1 else "COMPLETE",
+                "expected_score": "Public 0.349 確定（Ref 59440003）",
                 "objective": "v02 (0.317) からの改善：COACH_THINK 2000→1024, PLAN_MAX_TOKENS 1000→768, SERVE_AT_S 13.0m→12.5m",
-                "next_step": "Save & Run All 完了後に Submit を実行して v02 (0.317) と比較",
+                "next_step": "完了（v04 で Turn Mode v2 へ進化）",
             },
             {
                 "version": "v02: Stateful Thinking Coach + Fast Actor (0.388 Stack)",
                 "kernel_ref": "tsuyoshichiba/gga-v02-0388-baseline",
-                "status": kernel_runs[1]["status"] if len(kernel_runs) > 1 else "COMPLETE",
+                "status": kernel_runs[2]["status"] if len(kernel_runs) > 2 else "COMPLETE",
                 "expected_score": "Public 0.317 確定（Ref 59286950）",
                 "objective": "公開最高 0.388 スタックの再現と、96GB VRAM 環境での 6.5分起動・非同期制御・ログの確認",
-                "next_step": "完了（v03 で Coach-Actor 競合緩和版を検証）",
+                "next_step": "完了",
             },
             {
                 "version": "v01: Official Gemma 4 31B Starter Baseline",
                 "kernel_ref": "tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline",
-                "status": kernel_runs[2]["status"] if len(kernel_runs) > 2 else "COMPLETE",
+                "status": kernel_runs[3]["status"] if len(kernel_runs) > 3 else "COMPLETE",
                 "expected_score": "Public 0.093 確定（Ref 59282521）",
                 "objective": "RTX Pro 6000 (96GB) 環境での GGAInferenceServer 疎通・評価時間・ログ形式のベースライン確認",
                 "next_step": "完了",
