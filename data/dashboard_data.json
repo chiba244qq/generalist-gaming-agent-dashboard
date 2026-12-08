@@ -1,9 +1,16 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-08 02:55:13 UTC",
-  "last_updated_jst": "2026-12-08 11:55:13 JST",
+  "last_updated_utc": "2026-12-08 05:15:44 UTC",
+  "last_updated_jst": "2026-12-08 14:15:44 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
-  "active_job": null,
+  "active_job": {
+    "ref": 59528306,
+    "description": "v04: 0.429 Turn Mode v2 + Controller Trial/Lead (COACH_THINK=1280, SERVE_AT=12.5m)",
+    "start_jst": "2026-12-08 14:15:29 JST",
+    "elapsed_hours": 0.0,
+    "progress_pct": 5.0,
+    "est_completion_jst": "2026-12-08 20:45:29 JST"
+  },
   "my_team": {
     "rank": null,
     "team_name": "Tsuyoshi Chiba",
@@ -19,6 +26,15 @@
     "human_baseline": 1.0
   },
   "submissions": [
+    {
+      "ref": 59528306,
+      "date_utc": "2026-12-08 05:15:29 UTC",
+      "date_jst": "2026-12-08 14:15:29 JST",
+      "status": "PENDING",
+      "score": null,
+      "description": "v04: 0.429 Turn Mode v2 + Controller Trial/Lead (COACH_THINK=1280, SERVE_AT=12.5m)",
+      "error": ""
+    },
     {
       "ref": 59440003,
       "date_utc": "2026-12-06 12:05:49 UTC",
@@ -50,7 +66,7 @@
   "kernel_runs": [
     {
       "ref": "tsuyoshichiba/gga-v04-0429-turn-mode",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "failure_message": "",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v04-0429-turn-mode"
     },
@@ -311,7 +327,7 @@
     {
       "version": "v04: 0.429 Turn Mode v2 + Controller Trial/Lead (Tuned)",
       "kernel_ref": "tsuyoshichiba/gga-v04-0429-turn-mode",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "expected_score": "Public 0.39〜0.43+ 狙い（Bronze 0.381 / Silver 0.392 圏内）",
       "objective": "0.429 Turn Mode v2 + ctl_trial()/s.lead()/ctl_motion_mask() + COACH_THINK=1280, SERVE_AT=12.5m",
       "next_step": "Save & Run All 完了後に Submit を実行"
