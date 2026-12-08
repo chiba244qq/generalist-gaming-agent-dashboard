@@ -15,8 +15,9 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 nb = json.loads(SRC_NB.read_text(encoding="utf-8"))
 
 patches = [
-    (6, "FULL_COMMIT = True", "FULL_COMMIT = False"),
+    (6, "FULL_COMMIT = True", "FULL_COMMIT = False\nPLAY_LIVE_WATCH = False  # True (Interactive Edit only): start model server & watch live gameplay"),
     (6, "SERVE_AT_S = 13.5 * 60", "SERVE_AT_S = 12.5 * 60"),
+    (8, "if not (RERUN or FULL_COMMIT):", "if not (RERUN or FULL_COMMIT or PLAY_LIVE_WATCH):"),
     (10, "COACH_THINK = 2000", "COACH_THINK = 1280"),
     (10, "PLAN_MAX_TOKENS=1000", "PLAN_MAX_TOKENS=896"),
 ]
@@ -26,6 +27,61 @@ for cell_idx, old, new in patches:
     assert old in src, f"Target {old!r} not found in cell {cell_idx}"
     src = src.replace(old, new, 1)
     nb["cells"][cell_idx]["source"] = [line + "\n" for line in src.splitlines()]
+
+watch_md = {
+    "cell_type": "markdown",
+    "metadata": {},
+    "source": [
+        "## 5.5 Live Watch (Interactive Edit Only)\n",
+        "\n",
+        "Cell 6 で `PLAY_LIVE_WATCH = True` にしてこのセルを実行すると、RTX Pro 6000 上で AI がゲームをプレイする様子をライブ表示・動画保存します（本番 `RERUN` 時は自動スキップされます）。\n",
+    ],
+}
+watch_code = {
+    "cell_type": "code",
+    "execution_count": None,
+    "metadata": {},
+    "outputs": [],
+    "source": [line + "\n" for line in """WATCH_GAME = 'asteroid_capitalist'  # asteroid_capitalist, blarglike, cavebots, off_line
+WATCH_SECONDS = 45
+USE_SOLVER = False                  # False: watch Qwen3.8 Coach+Actor | True: watch scripted solver
+
+if not RERUN and PLAY_LIVE_WATCH:
+    from statistics import median
+    from IPython.display import HTML, Image as Frame, display
+    from gga.game import Game
+
+    MANAGER.wait_until(SERVE_AT_S)
+    print(f'Live watch ready at {time.time() - NOTEBOOK_START_TIME:.0f}s, model={MANAGER.state}')
+    game = Game(WATCH_GAME, video_dir='/kaggle/working')
+    game.initialize({'minutes': WATCH_SECONDS / 60})
+    tools = game.tools()
+    watch_agent = Agent() if USE_SOLVER else StartStepAgent()
+
+    screen = display(HTML('<i>Starting...</i>'), display_id=True)
+    status = display(HTML(''), display_id=True)
+    turns, latencies = 0, []
+
+    while not game.is_terminal():
+        obs = game.get_observation()
+        screen.update(Frame(data=obs.image, width=800))
+        action = watch_agent.step(obs, tools)
+        game.handle_tool(action.tool, action.params)
+        turns += 1
+        latencies.append(watch_agent.thought_s)
+        notes = getattr(getattr(watch_agent, 'gemma', None), 'notes', '') or ''
+        status.update(HTML(
+            f'Turn {turns} | t={obs.elapsed_s:.1f}s | lat={watch_agent.thought_s*1000:.0f}ms | '
+            f'<code>{watch_agent.last_action}</code><br><small>{notes[:200]}</small>'
+        ))
+
+    game.stop()
+    print(f'Done: {WATCH_GAME} | turns={turns} | median_latency={median(latencies)*1000:.0f}ms')
+""".splitlines()],
+}
+
+# Insert watch cells just before "## 6. Submit" (last 2 cells)
+nb["cells"] = nb["cells"][:-2] + [watch_md, watch_code] + nb["cells"][-2:]
 
 for i, c in enumerate(nb["cells"]):
     if c.get("cell_type") == "code":
