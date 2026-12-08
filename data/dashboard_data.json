@@ -1,16 +1,9 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-08 05:15:44 UTC",
-  "last_updated_jst": "2026-12-08 14:15:44 JST",
+  "last_updated_utc": "2026-12-08 08:18:53 UTC",
+  "last_updated_jst": "2026-12-08 17:18:53 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
-  "active_job": {
-    "ref": 59528306,
-    "description": "v04: 0.429 Turn Mode v2 + Controller Trial/Lead (COACH_THINK=1280, SERVE_AT=12.5m)",
-    "start_jst": "2026-12-08 14:15:29 JST",
-    "elapsed_hours": 0.0,
-    "progress_pct": 5.0,
-    "est_completion_jst": "2026-12-08 20:45:29 JST"
-  },
+  "active_job": null,
   "my_team": {
     "rank": null,
     "team_name": "Tsuyoshi Chiba",
@@ -30,10 +23,10 @@
       "ref": 59528306,
       "date_utc": "2026-12-08 05:15:29 UTC",
       "date_jst": "2026-12-08 14:15:29 JST",
-      "status": "PENDING",
+      "status": "COMPLETE",
       "score": null,
       "description": "v04: 0.429 Turn Mode v2 + Controller Trial/Lead (COACH_THINK=1280, SERVE_AT=12.5m)",
-      "error": ""
+      "error": "Your submission notebook's inference server was disconnected unexpectedly, or a request timed out."
     },
     {
       "ref": 59440003,
@@ -184,20 +177,20 @@
     },
     {
       "rank": 13,
+      "team_name": "Jiawei Liu159",
+      "score": 0.436,
+      "is_my_team": false
+    },
+    {
+      "rank": 14,
       "team_name": "Mazka Buana Hidayat",
       "score": 0.434,
       "is_my_team": false
     },
     {
-      "rank": 14,
+      "rank": 15,
       "team_name": "idreamer",
       "score": 0.434,
-      "is_my_team": false
-    },
-    {
-      "rank": 15,
-      "team_name": "Mengfei Li",
-      "score": 0.433,
       "is_my_team": false
     }
   ],
@@ -211,9 +204,25 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
     },
     {
+      "id": 764170,
+      "title": "Anyone tried Lumine2",
+      "votes": 5,
+      "comments": 4,
+      "author": "maniceet",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
+    },
+    {
+      "id": 765399,
+      "title": "Is NVIDIA NitroGen allowed as a pre-trained model?",
+      "votes": 1,
+      "comments": 1,
+      "author": "reecevogel",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765399"
+    },
+    {
       "id": 765426,
       "title": "A humble feedback so far for \"Generalist Gaming Agent\"",
-      "votes": 6,
+      "votes": 7,
       "comments": 8,
       "author": "hengck23",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
@@ -257,14 +266,6 @@
       "comments": 1,
       "author": "gokturkcolak",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765358"
-    },
-    {
-      "id": 765399,
-      "title": "Is NVIDIA NitroGen allowed as a pre-trained model?",
-      "votes": 1,
-      "comments": 0,
-      "author": "reecevogel",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765399"
     },
     {
       "id": 765384,
@@ -313,14 +314,6 @@
       "comments": 2,
       "author": "bharat0",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764117"
-    },
-    {
-      "id": 764164,
-      "title": "Rules Clarification: Autonomous Learning",
-      "votes": 0,
-      "comments": 1,
-      "author": "jonathanmz",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764164"
     }
   ],
   "pipeline": [
