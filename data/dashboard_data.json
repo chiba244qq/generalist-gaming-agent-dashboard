@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-08 11:39:15 UTC",
-  "last_updated_jst": "2026-12-08 20:39:15 JST",
+  "last_updated_utc": "2026-12-08 23:06:16 UTC",
+  "last_updated_jst": "2026-12-09 08:06:16 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -70,7 +70,7 @@
     {
       "id": 760722,
       "title": "How to get started + Competition's Official Discord",
-      "votes": 4,
+      "votes": 5,
       "comments": 1,
       "author": "ashleyoldacre",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
@@ -78,8 +78,8 @@
     {
       "id": 765426,
       "title": "A humble feedback so far for \"Generalist Gaming Agent\"",
-      "votes": 8,
-      "comments": 8,
+      "votes": 10,
+      "comments": 9,
       "author": "hengck23",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
     },
@@ -87,9 +87,25 @@
       "id": 764170,
       "title": "Anyone tried Lumine2",
       "votes": 5,
-      "comments": 4,
+      "comments": 5,
       "author": "maniceet",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
+    },
+    {
+      "id": 766155,
+      "title": "GGA Practice Pack: three of the 14 games may score 0 for any agent (bounce_back, pulsegrid, a_dark_room)",
+      "votes": 0,
+      "comments": 0,
+      "author": "arizalfirdaus123",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766155"
+    },
+    {
+      "id": 764917,
+      "title": "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks!",
+      "votes": 0,
+      "comments": 4,
+      "author": "yinxiaogang",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764917"
     },
     {
       "id": 764736,
@@ -132,14 +148,6 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765384"
     },
     {
-      "id": 764917,
-      "title": "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks!",
-      "votes": 1,
-      "comments": 2,
-      "author": "yinxiaogang",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764917"
-    },
-    {
       "id": 765086,
       "title": "0.38 is 0.25 of sample games plus 0.13 from games you can't open",
       "votes": 0,
@@ -178,14 +186,6 @@
       "comments": 0,
       "author": "anishamehajabin",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764552"
-    },
-    {
-      "id": 761698,
-      "title": "Play the public games here",
-      "votes": 38,
-      "comments": 10,
-      "author": "huikang",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761698"
     }
   ],
   "pipeline": [
