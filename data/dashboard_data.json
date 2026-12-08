@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-07 10:58:31 UTC",
-  "last_updated_jst": "2026-12-07 19:58:31 JST",
+  "last_updated_utc": "2026-12-08 00:25:26 UTC",
+  "last_updated_jst": "2026-12-08 09:25:26 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -142,6 +142,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765086"
     },
     {
+      "id": 763335,
+      "title": "Winner MIT license and Apache-2.0 code from public notebooks",
+      "votes": 1,
+      "comments": 1,
+      "author": "mohameds727",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763335"
+    },
+    {
       "id": 763717,
       "title": "How much Inference delay is right",
       "votes": 0,
@@ -172,14 +180,6 @@
       "comments": 10,
       "author": "huikang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/761698"
-    },
-    {
-      "id": 764164,
-      "title": "Rules Clarification: Autonomous Learning",
-      "votes": 0,
-      "comments": 1,
-      "author": "jonathanmz",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764164"
     }
   ],
   "pipeline": [
