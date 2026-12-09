@@ -1,9 +1,16 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-09 02:19:46 UTC",
-  "last_updated_jst": "2026-12-09 11:19:46 JST",
+  "last_updated_utc": "2026-12-09 04:02:57 UTC",
+  "last_updated_jst": "2026-12-09 13:02:57 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
-  "active_job": null,
+  "active_job": {
+    "ref": 59581478,
+    "description": "v05: v03 stable base + 0.415 Turn Mode v2",
+    "start_jst": "2026-12-09 13:02:54 JST",
+    "elapsed_hours": 0.0,
+    "progress_pct": 5.0,
+    "est_completion_jst": "2026-12-09 19:32:54 JST"
+  },
   "my_team": {
     "rank": null,
     "team_name": "Tsuyoshi Chiba",
@@ -19,6 +26,15 @@
     "human_baseline": 1.0
   },
   "submissions": [
+    {
+      "ref": 59581478,
+      "date_utc": "2026-12-09 04:02:54 UTC",
+      "date_jst": "2026-12-09 13:02:54 JST",
+      "status": "PENDING",
+      "score": null,
+      "description": "v05: v03 stable base + 0.415 Turn Mode v2",
+      "error": ""
+    },
     {
       "ref": 59528306,
       "date_utc": "2026-12-08 05:15:29 UTC",
@@ -59,7 +75,7 @@
   "kernel_runs": [
     {
       "ref": "tsuyoshichiba/gga-v05-turn-mode-stable",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "failure_message": "",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v05-turn-mode-stable"
     },
@@ -148,7 +164,7 @@
     {
       "rank": 7,
       "team_name": "Naoism",
-      "score": 0.451,
+      "score": 0.453,
       "is_my_team": false
     },
     {
@@ -228,7 +244,7 @@
     {
       "id": 765426,
       "title": "A humble feedback so far for \"Generalist Gaming Agent\"",
-      "votes": 10,
+      "votes": 11,
       "comments": 9,
       "author": "hengck23",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
@@ -236,7 +252,7 @@
     {
       "id": 764170,
       "title": "Anyone tried Lumine2",
-      "votes": 5,
+      "votes": 6,
       "comments": 5,
       "author": "maniceet",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
@@ -326,7 +342,7 @@
     {
       "version": "v05: v03 Stable Base + 0.415 Turn Mode v2",
       "kernel_ref": "tsuyoshichiba/gga-v05-turn-mode-stable",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "expected_score": "Public 0.38〜0.42+ 狙い（Bronze 0.381 / Silver 0.392 圏内）",
       "objective": "v03 (0.349 安定完走基盤) に 0.415 の Turn Mode v2 + turn_hold ガードのみを移植",
       "next_step": "Save & Run All 完了後に Submit を実行"
