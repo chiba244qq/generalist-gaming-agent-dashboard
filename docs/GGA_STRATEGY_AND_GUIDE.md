@@ -1,6 +1,6 @@
 # Generalist Gaming Agent (GGA) — コンペティション徹底解説 & 攻略戦略ガイド
 
-> **最終更新**: 2026-12-03  
+> **最終更新**: 2026-12-09  
 > **対象コンペ**: [Generalist Gaming Agent (Kaggle)](https://www.kaggle.com/competitions/generalist-gaming-agent)  
 > **情報源**: Overview / Rules / Discussion / 上位公開 Code（0.388 解法含む）の調査結果に基づく
 
@@ -113,6 +113,32 @@ Colab Pro を併用する場合、Kaggle の週次 GPU クォータを温存し�
 |---|---|---|
 | **Colab Pro** (L4 24GB / A100 40–80GB) | ・Tracer（`viewer.html`）を使った行動ログ可視化<br>・`gga-open-jam-games-test-set` での短縮ベンチマーク（`PLAY_SECONDS=60〜120`）<br>・Coach + Actor 非同期制御、Change Image、Start Step、JSON パース等のロジック検証 | ・`Qwen3.8-Flash-Next`（96GB前提）は L4/A100 40GB では OOM の可能性あり（軽量 VLM での代用が必要）<br>・SM120 向け事前キャッシュ（`gga-sglang-cache-builder`）は非互換<br>・CPU コア数差により画像デコードやブラウザ負荷の絶対レイテンシが本番とズレる |
 | **Kaggle 本番** (RTX Pro 6000 96GB / 48 CPU) | ・`Qwen3.8-Flash-Next` + SGLang (SM120 cache) のメモリ・15分起動制限・200ms 追従性の最終確認<br>・32ゲームフル評価への Submit | ・1回の提出に約6〜7時間かかるため、ロジックバグの切り分けは事前に Colab で済ませる |
+
+---
+
+## 7. 最新技術トレンド & コミュニティ知見（2026-12-09 追記）
+
+### 7.1 公開上位スタックの進化（`0.388 → 0.429`）
+* **Turn Mode v2（`ozertuu/gga-agent-0-429` / `kindasomethin` 0.415）**:
+  * ターン制・パズル系ゲームを検知するとリアルタイム連打を止め、`TURN_SETTLE_S = 0.8 / 3.0`（または `dennis6886` 氏の最大 2.45秒設定）で盤面が落ち着くのを待ってから次を判断するモードを導入。
+* **5 Hz Python コントローラの高度化**:
+  * `ctl_trial()`（本番投入前の試行検証）、`s.lead()`（先読みリード射撃）、`ctl_motion_mask()`（動体検知マスク）、`coach_reply_can_act`（遅延した古い Coach 応答の破棄）が上位の標準装備になりつつあります。
+* **3層アーキテクチャの整理（#766214）**:
+  * **Tier 0 (CPU Reflex <20ms)**: フレーム差分・メニュー復帰・スタック検知、`sequence` 実行中の `skip` 返却。
+  * **Tier 1 (Fast VLM Actor 250–400ms)**: 思考 OFF、固定システムプロンプトによる Prefix Cache ヒット維持。
+  * **Tier 2 (Async Coach)**: 思考 ON、10–15秒周期またはスコア/死亡/停滞イベント時に追記型メモを更新。
+
+### 7.2 推論エンジン & 新モデル動向
+* **SGLang vs vLLM（#766215）**: `SGLang` の Prefix Cache は `vLLM` より約3倍高速。`Qwen3.8-Flash-Next`（W4A16）は RTX Pro 6000 で ~171 tok/s、MTP Drafter 有効で **207〜264 tok/s**。
+* **`Qwen4-35B-A3B`（Apache 2.0 / #764917）**: 3B Active でありながら `Qwen3.8-Flash-Next`（6B Active）と同等〜ごくわずかに劣る水準を示し、RTX Pro 6000 で **1,500〜3,000 tok/s** への高速化余地が議論されています（低遅延特化や蒸留先候補）。
+* **`Lumine2-EN`（#764170） / `NitroGen`（#765399）**: `Lumine2-EN` はゼロショットでは弱く追加学習が必要、`NitroGen` はゲームパッド前提のため変換工夫が必要と報告されています。
+
+### 7.3 ホスト公式確認 & 検証上の注意点
+* **ホスト公式回答（Matin Urdu 氏 / #765426）**:
+  * **全ベンチマークゲームは 2D であることが確定**（3D 対応不要）。
+  * 探索フェーズと採点フェーズの分離は行わない（初見へのオンライン適応自体が評価対象）。
+* **レイテンシ感度（#765086）**: 応答遅延を 50 ms 増やしただけで `off_line` スコアが約 62% 低下した実測が共有されています。
+* **Practice Pack 14ゲームの不具合（#766155）**: `bounce_back`, `pulsegrid`, `a_dark_room` の 3本は環境・スコアリーダー側の問題で常に 0点になるため、ローカル評価は残り 11本で行うのが適切とされています。
 
 ---
 
