@@ -9,6 +9,7 @@ COMPETITION = "generalist-gaming-agent"
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = BASE_DIR / "data" / "dashboard_data.json"
 TRACKED_KERNELS = [
+    "tsuyoshichiba/gga-v05-turn-mode-stable",
     "tsuyoshichiba/gga-v04-0429-turn-mode",
     "tsuyoshichiba/gga-v03-tuned-coach-actor",
     "tsuyoshichiba/gga-v02-0388-baseline",
@@ -208,12 +209,20 @@ def main():
         "discussions": topics,
         "pipeline": [
             {
+                "version": "v05: v03 Stable Base + 0.415 Turn Mode v2",
+                "kernel_ref": "tsuyoshichiba/gga-v05-turn-mode-stable",
+                "status": kernel_runs[0]["status"] if len(kernel_runs) > 0 else "RUNNING",
+                "expected_score": "Public 0.38〜0.42+ 狙い（Bronze 0.381 / Silver 0.392 圏内）",
+                "objective": "v03 (0.349 安定完走基盤) に 0.415 の Turn Mode v2 + turn_hold ガードのみを移植",
+                "next_step": "Save & Run All 完了後に Submit を実行",
+            },
+            {
                 "version": "v04: 0.429 Turn Mode v2 + Controller Trial/Lead (Tuned)",
                 "kernel_ref": "tsuyoshichiba/gga-v04-0429-turn-mode",
-                "status": kernel_runs[0]["status"] if len(kernel_runs) > 0 else "RUNNING",
-                "expected_score": "Public 0.39〜0.43+ 狙い（Bronze 0.381 / Silver 0.392 圏内）",
+                "status": kernel_runs[1]["status"] if len(kernel_runs) > 1 else "COMPLETE",
+                "expected_score": "Server Disconnected / Timeout（Ref 59528306）",
                 "objective": "0.429 Turn Mode v2 + ctl_trial()/s.lead()/ctl_motion_mask() + COACH_THINK=1280, SERVE_AT=12.5m",
-                "next_step": "Save & Run All 完了後に Submit を実行",
+                "next_step": "v05 へ安定版アプローチを切り替えて再検証",
             },
             {
                 "version": "v03: Tuned Coach-Actor (COACH_THINK=1024, SERVE_AT=12.5m)",
