@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-10 02:13:18 UTC",
-  "last_updated_jst": "2026-12-10 11:13:18 JST",
+  "last_updated_utc": "2026-12-10 07:55:41 UTC",
+  "last_updated_jst": "2026-12-10 16:55:41 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -66,6 +66,12 @@
     }
   ],
   "kernel_runs": [
+    {
+      "ref": "tsuyoshichiba/gga-v06-faster-turns-64k",
+      "status": "RUNNING",
+      "failure_message": "",
+      "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v06-faster-turns-64k"
+    },
     {
       "ref": "tsuyoshichiba/gga-v05-turn-mode-stable",
       "status": "COMPLETE",
@@ -144,26 +150,26 @@
     },
     {
       "rank": 5,
+      "team_name": "Naoism",
+      "score": 0.484,
+      "is_my_team": false
+    },
+    {
+      "rank": 6,
+      "team_name": "Zero",
+      "score": 0.478,
+      "is_my_team": false
+    },
+    {
+      "rank": 7,
       "team_name": "Keith Tyser",
       "score": 0.477,
       "is_my_team": false
     },
     {
-      "rank": 6,
+      "rank": 8,
       "team_name": "root",
       "score": 0.473,
-      "is_my_team": false
-    },
-    {
-      "rank": 7,
-      "team_name": "Naoism",
-      "score": 0.462,
-      "is_my_team": false
-    },
-    {
-      "rank": 8,
-      "team_name": "Zero",
-      "score": 0.448,
       "is_my_team": false
     },
     {
@@ -227,12 +233,52 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766295"
     },
     {
+      "id": 764170,
+      "title": "Anyone tried Lumine2",
+      "votes": 7,
+      "comments": 12,
+      "author": "maniceet",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
+    },
+    {
+      "id": 764917,
+      "title": "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks!",
+      "votes": 0,
+      "comments": 6,
+      "author": "yinxiaogang",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764917"
+    },
+    {
       "id": 766264,
       "title": "A straight copy of the 0.429 notebook scores 0.358 for us. What do copies score for others?",
       "votes": 1,
       "comments": 0,
       "author": "amir909",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766264"
+    },
+    {
+      "id": 762534,
+      "title": "Are game-specific controllers for the four sample games within the rules?",
+      "votes": 1,
+      "comments": 8,
+      "author": "mikhailyurasov",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762534"
+    },
+    {
+      "id": 763335,
+      "title": "Winner MIT license and Apache-2.0 code from public notebooks",
+      "votes": 1,
+      "comments": 2,
+      "author": "mohameds727",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763335"
+    },
+    {
+      "id": 765399,
+      "title": "Is NVIDIA NitroGen allowed as a pre-trained model?",
+      "votes": 1,
+      "comments": 2,
+      "author": "reecevogel",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765399"
     },
     {
       "id": 766215,
@@ -267,52 +313,12 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
     },
     {
-      "id": 765399,
-      "title": "Is NVIDIA NitroGen allowed as a pre-trained model?",
-      "votes": 1,
-      "comments": 2,
-      "author": "reecevogel",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765399"
-    },
-    {
-      "id": 765384,
-      "title": "Clarification on per-game scoring: best vs. final value, and how the human baseline is measured",
-      "votes": 1,
-      "comments": 0,
-      "author": "sophie555",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765384"
-    },
-    {
-      "id": 765358,
-      "title": "Question: Where should I start?",
-      "votes": 1,
-      "comments": 1,
-      "author": "gokturkcolak",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765358"
-    },
-    {
       "id": 765313,
       "title": "Question: Use of AI-assisted coding tools during local development",
       "votes": 0,
       "comments": 3,
       "author": "erdembozyel",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765313"
-    },
-    {
-      "id": 765086,
-      "title": "0.38 is 0.25 of sample games plus 0.13 from games you can't open",
-      "votes": 0,
-      "comments": 1,
-      "author": "chenshiyo",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765086"
-    },
-    {
-      "id": 764917,
-      "title": "Qwen4-35B-A3B is open-weight under Apache 2.0, ready to tackle your real-world tasks!",
-      "votes": 0,
-      "comments": 6,
-      "author": "yinxiaogang",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764917"
     },
     {
       "id": 764736,
@@ -323,22 +329,30 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764736"
     },
     {
-      "id": 764552,
-      "title": "Every submission fails instantly with \"Kaggle Error\"",
-      "votes": 1,
-      "comments": 0,
-      "author": "anishamehajabin",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764552"
+      "id": 763717,
+      "title": "How much Inference delay is right",
+      "votes": 0,
+      "comments": 2,
+      "author": "luvdwivedi",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/763717"
     }
   ],
   "pipeline": [
     {
+      "version": "v06: v05 Base + Faster Turns (0.8s/3.0s) + 60k Convo + Re-plan 10s",
+      "kernel_ref": "tsuyoshichiba/gga-v06-faster-turns-64k",
+      "status": "RUNNING",
+      "expected_score": "Public 0.37〜0.41+ 狙い（Bronze 0.387 / Silver 0.399 圏内）",
+      "objective": "v05 (0.360) に sonnguyen 0.403 の 4パッチ（CONVO_TRIM_AT=60000, KEEP_PAIRS=4, TURN_SETTLE_S=0.8/3.0）と PLAN_EVERY_S=10.0 を適用",
+      "next_step": "Save & Run All 完了後に Submit を実行"
+    },
+    {
       "version": "v05: v03 Stable Base + 0.415 Turn Mode v2",
       "kernel_ref": "tsuyoshichiba/gga-v05-turn-mode-stable",
       "status": "COMPLETE",
-      "expected_score": "Public 0.38〜0.42+ 狙い（Bronze 0.381 / Silver 0.392 圏内）",
+      "expected_score": "Public 0.360 確定（Ref 59581478 / 自己ベスト）",
       "objective": "v03 (0.349 安定完走基盤) に 0.415 の Turn Mode v2 + turn_hold ガードのみを移植",
-      "next_step": "Save & Run All 完了後に Submit を実行"
+      "next_step": "完了（v06 で Faster Turns & 60k 履歴保持へ進化）"
     },
     {
       "version": "v04: 0.429 Turn Mode v2 + Controller Trial/Lead (Tuned)",

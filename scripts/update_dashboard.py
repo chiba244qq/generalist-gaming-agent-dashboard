@@ -9,6 +9,7 @@ COMPETITION = "generalist-gaming-agent"
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = BASE_DIR / "data" / "dashboard_data.json"
 TRACKED_KERNELS = [
+    "tsuyoshichiba/gga-v06-faster-turns-64k",
     "tsuyoshichiba/gga-v05-turn-mode-stable",
     "tsuyoshichiba/gga-v04-0429-turn-mode",
     "tsuyoshichiba/gga-v03-tuned-coach-actor",
@@ -209,12 +210,20 @@ def main():
         "discussions": topics,
         "pipeline": [
             {
+                "version": "v06: v05 Base + Faster Turns (0.8s/3.0s) + 60k Convo + Re-plan 10s",
+                "kernel_ref": "tsuyoshichiba/gga-v06-faster-turns-64k",
+                "status": kernel_runs[0]["status"] if len(kernel_runs) > 0 else "RUNNING",
+                "expected_score": "Public 0.37〜0.41+ 狙い（Bronze 0.387 / Silver 0.399 圏内）",
+                "objective": "v05 (0.360) に sonnguyen 0.403 の 4パッチ（CONVO_TRIM_AT=60000, KEEP_PAIRS=4, TURN_SETTLE_S=0.8/3.0）と PLAN_EVERY_S=10.0 を適用",
+                "next_step": "Save & Run All 完了後に Submit を実行",
+            },
+            {
                 "version": "v05: v03 Stable Base + 0.415 Turn Mode v2",
                 "kernel_ref": "tsuyoshichiba/gga-v05-turn-mode-stable",
-                "status": kernel_runs[0]["status"] if len(kernel_runs) > 0 else "RUNNING",
-                "expected_score": "Public 0.38〜0.42+ 狙い（Bronze 0.381 / Silver 0.392 圏内）",
+                "status": kernel_runs[1]["status"] if len(kernel_runs) > 1 else "COMPLETE",
+                "expected_score": "Public 0.360 確定（Ref 59581478 / 自己ベスト）",
                 "objective": "v03 (0.349 安定完走基盤) に 0.415 の Turn Mode v2 + turn_hold ガードのみを移植",
-                "next_step": "Save & Run All 完了後に Submit を実行",
+                "next_step": "完了（v06 で Faster Turns & 60k 履歴保持へ進化）",
             },
             {
                 "version": "v04: 0.429 Turn Mode v2 + Controller Trial/Lead (Tuned)",
