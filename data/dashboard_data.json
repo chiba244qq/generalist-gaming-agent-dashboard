@@ -1,9 +1,16 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-10 07:55:41 UTC",
-  "last_updated_jst": "2026-12-10 16:55:41 JST",
+  "last_updated_utc": "2026-12-10 07:56:47 UTC",
+  "last_updated_jst": "2026-12-10 16:56:47 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
-  "active_job": null,
+  "active_job": {
+    "ref": 59642638,
+    "description": "v06: v05 + faster turns (0.8s/3.0s) + 60k convo + replan 10s",
+    "start_jst": "2026-12-10 16:56:43 JST",
+    "elapsed_hours": 0.0,
+    "progress_pct": 5.0,
+    "est_completion_jst": "2026-12-10 23:26:43 JST"
+  },
   "my_team": {
     "rank": null,
     "team_name": "Tsuyoshi Chiba",
@@ -19,6 +26,15 @@
     "human_baseline": 1.0
   },
   "submissions": [
+    {
+      "ref": 59642638,
+      "date_utc": "2026-12-10 07:56:43 UTC",
+      "date_jst": "2026-12-10 16:56:43 JST",
+      "status": "PENDING",
+      "score": null,
+      "description": "v06: v05 + faster turns (0.8s/3.0s) + 60k convo + replan 10s",
+      "error": ""
+    },
     {
       "ref": 59581478,
       "date_utc": "2026-12-09 04:02:54 UTC",
@@ -68,7 +84,7 @@
   "kernel_runs": [
     {
       "ref": "tsuyoshichiba/gga-v06-faster-turns-64k",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "failure_message": "",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v06-faster-turns-64k"
     },
@@ -341,7 +357,7 @@
     {
       "version": "v06: v05 Base + Faster Turns (0.8s/3.0s) + 60k Convo + Re-plan 10s",
       "kernel_ref": "tsuyoshichiba/gga-v06-faster-turns-64k",
-      "status": "RUNNING",
+      "status": "COMPLETE",
       "expected_score": "Public 0.37〜0.41+ 狙い（Bronze 0.387 / Silver 0.399 圏内）",
       "objective": "v05 (0.360) に sonnguyen 0.403 の 4パッチ（CONVO_TRIM_AT=60000, KEEP_PAIRS=4, TURN_SETTLE_S=0.8/3.0）と PLAN_EVERY_S=10.0 を適用",
       "next_step": "Save & Run All 完了後に Submit を実行"
