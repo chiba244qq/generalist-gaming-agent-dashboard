@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-13 06:45:10 UTC",
-  "last_updated_jst": "2026-12-13 15:45:10 JST",
+  "last_updated_utc": "2026-12-13 22:35:39 UTC",
+  "last_updated_jst": "2026-12-14 07:35:39 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -96,6 +96,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766900"
     },
     {
+      "id": 767715,
+      "title": "Hardware limits or design?",
+      "votes": 0,
+      "comments": 0,
+      "author": "bayar1",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/767715"
+    },
+    {
       "id": 766295,
       "title": "What our first 10 submissions taught us: copy variance, two harness ideas that hurt, and startup timing",
       "votes": 5,
@@ -112,20 +120,20 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/767388"
     },
     {
+      "id": 766753,
+      "title": "Training data on public games",
+      "votes": 3,
+      "comments": 0,
+      "author": "navneetprabhat",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766753"
+    },
+    {
       "id": 765426,
       "title": "A humble feedback so far for \"Generalist Gaming Agent\"",
       "votes": 12,
       "comments": 9,
       "author": "hengck23",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
-    },
-    {
-      "id": 766753,
-      "title": "Training data on public games",
-      "votes": 2,
-      "comments": 0,
-      "author": "navneetprabhat",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766753"
     },
     {
       "id": 764170,
@@ -138,7 +146,7 @@
     {
       "id": 766682,
       "title": "Anyone here considering fine tuning a model?",
-      "votes": 0,
+      "votes": 1,
       "comments": 2,
       "author": "ayush756",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766682"
@@ -190,14 +198,6 @@
       "comments": 0,
       "author": "arizalfirdaus123",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766155"
-    },
-    {
-      "id": 765399,
-      "title": "Is NVIDIA NitroGen allowed as a pre-trained model?",
-      "votes": 1,
-      "comments": 2,
-      "author": "reecevogel",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765399"
     }
   ],
   "pipeline": [
