@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-14 00:22:04 UTC",
-  "last_updated_jst": "2026-12-14 09:22:04 JST",
+  "last_updated_utc": "2026-12-14 02:43:43 UTC",
+  "last_updated_jst": "2026-12-14 11:43:43 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -75,6 +75,12 @@
     }
   ],
   "kernel_runs": [
+    {
+      "ref": "tsuyoshichiba/gga-v07-0410-adaptive-digitfix",
+      "status": "QUEUED",
+      "failure_message": "",
+      "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v07-0410-adaptive-digitfix"
+    },
     {
       "ref": "tsuyoshichiba/gga-v06-faster-turns-64k",
       "status": "COMPLETE",
@@ -348,12 +354,20 @@
   ],
   "pipeline": [
     {
+      "version": "v07: 0.410 Adaptive Coach + Failure Notes + Digit-Key Fix",
+      "kernel_ref": "tsuyoshichiba/gga-v07-0410-adaptive-digitfix",
+      "status": "QUEUED",
+      "expected_score": "Public 0.38〜0.42+ 狙い（Bronze 0.394 / Silver 0.407 圏内）",
+      "objective": "alexchilton 0.410 (Adaptive Coach 1300/2000 + Failure Notes) + goodpjw OURS_DIGIT_KEYS (1-9キー修正) + SERVE_AT=13.5m",
+      "next_step": "Save & Run All 完了後に Submit を実行"
+    },
+    {
       "version": "v06: v05 Base + Faster Turns (0.8s/3.0s) + 60k Convo + Re-plan 10s",
       "kernel_ref": "tsuyoshichiba/gga-v06-faster-turns-64k",
       "status": "COMPLETE",
-      "expected_score": "Public 0.37〜0.41+ 狙い（Bronze 0.387 / Silver 0.399 圏内）",
+      "expected_score": "Public 0.353 確定（Ref 59642638）",
       "objective": "v05 (0.360) に sonnguyen 0.403 の 4パッチ（CONVO_TRIM_AT=60000, KEEP_PAIRS=4, TURN_SETTLE_S=0.8/3.0）と PLAN_EVERY_S=10.0 を適用",
-      "next_step": "Save & Run All 完了後に Submit を実行"
+      "next_step": "完了（v07 で Adaptive Coach + Digit-Key Fix へ進化）"
     },
     {
       "version": "v05: v03 Stable Base + 0.415 Turn Mode v2",

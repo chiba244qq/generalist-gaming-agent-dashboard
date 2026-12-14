@@ -9,6 +9,7 @@ COMPETITION = "generalist-gaming-agent"
 BASE_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = BASE_DIR / "data" / "dashboard_data.json"
 TRACKED_KERNELS = [
+    "tsuyoshichiba/gga-v07-0410-adaptive-digitfix",
     "tsuyoshichiba/gga-v06-faster-turns-64k",
     "tsuyoshichiba/gga-v05-turn-mode-stable",
     "tsuyoshichiba/gga-v04-0429-turn-mode",
@@ -210,12 +211,20 @@ def main():
         "discussions": topics,
         "pipeline": [
             {
+                "version": "v07: 0.410 Adaptive Coach + Failure Notes + Digit-Key Fix",
+                "kernel_ref": "tsuyoshichiba/gga-v07-0410-adaptive-digitfix",
+                "status": kernel_runs[0]["status"] if len(kernel_runs) > 0 else "RUNNING",
+                "expected_score": "Public 0.38〜0.42+ 狙い（Bronze 0.394 / Silver 0.407 圏内）",
+                "objective": "alexchilton 0.410 (Adaptive Coach 1300/2000 + Failure Notes) + goodpjw OURS_DIGIT_KEYS (1-9キー修正) + SERVE_AT=13.5m",
+                "next_step": "Save & Run All 完了後に Submit を実行",
+            },
+            {
                 "version": "v06: v05 Base + Faster Turns (0.8s/3.0s) + 60k Convo + Re-plan 10s",
                 "kernel_ref": "tsuyoshichiba/gga-v06-faster-turns-64k",
-                "status": kernel_runs[0]["status"] if len(kernel_runs) > 0 else "RUNNING",
-                "expected_score": "Public 0.37〜0.41+ 狙い（Bronze 0.387 / Silver 0.399 圏内）",
+                "status": kernel_runs[1]["status"] if len(kernel_runs) > 1 else "COMPLETE",
+                "expected_score": "Public 0.353 確定（Ref 59642638）",
                 "objective": "v05 (0.360) に sonnguyen 0.403 の 4パッチ（CONVO_TRIM_AT=60000, KEEP_PAIRS=4, TURN_SETTLE_S=0.8/3.0）と PLAN_EVERY_S=10.0 を適用",
-                "next_step": "Save & Run All 完了後に Submit を実行",
+                "next_step": "完了（v07 で Adaptive Coach + Digit-Key Fix へ進化）",
             },
             {
                 "version": "v05: v03 Stable Base + 0.415 Turn Mode v2",
