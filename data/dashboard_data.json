@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-16 04:06:31 UTC",
-  "last_updated_jst": "2026-12-16 13:06:31 JST",
+  "last_updated_utc": "2026-12-16 15:47:31 UTC",
+  "last_updated_jst": "2026-12-17 00:47:31 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -88,7 +88,7 @@
     {
       "id": 760722,
       "title": "How to get started + Competition's Official Discord",
-      "votes": 5,
+      "votes": 6,
       "comments": 1,
       "author": "ashleyoldacre",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
@@ -104,26 +104,26 @@
     {
       "id": 768247,
       "title": "OpenAI Skydive",
-      "votes": 1,
+      "votes": 0,
       "comments": 1,
       "author": "lustchitue",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768247"
     },
     {
+      "id": 768171,
+      "title": "Clarification on GPU Usage Restrictions for Competition Participants",
+      "votes": -1,
+      "comments": 2,
+      "author": "lbophc",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768171"
+    },
+    {
       "id": 768484,
       "title": "Do the public and private game sets include the rhythm genre?",
-      "votes": 0,
+      "votes": -1,
       "comments": 0,
       "author": "lopure",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768484"
-    },
-    {
-      "id": 768171,
-      "title": "Clarification on GPU Usage Restrictions for Competition Participants",
-      "votes": 0,
-      "comments": 1,
-      "author": "lbophc",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768171"
     },
     {
       "id": 766682,
