@@ -1,16 +1,9 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-15 10:34:02 UTC",
-  "last_updated_jst": "2026-12-15 19:34:02 JST",
+  "last_updated_utc": "2026-12-16 00:10:03 UTC",
+  "last_updated_jst": "2026-12-16 09:10:03 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
-  "active_job": {
-    "ref": 59914544,
-    "description": "v07: 0.410 Adaptive Coach + Failure Notes + OURS_DIGIT_KEYS",
-    "start_jst": "2026-12-15 19:33:57 JST",
-    "elapsed_hours": 0.0,
-    "progress_pct": 5.0,
-    "est_completion_jst": "2026-12-16 02:03:57 JST"
-  },
+  "active_job": null,
   "my_team": {
     "rank": null,
     "team_name": "Tsuyoshi Chiba",
@@ -30,8 +23,8 @@
       "ref": 59914544,
       "date_utc": "2026-12-15 10:33:57 UTC",
       "date_jst": "2026-12-15 19:33:57 JST",
-      "status": "PENDING",
-      "score": null,
+      "status": "COMPLETE",
+      "score": 0.351,
       "description": "v07: 0.410 Adaptive Coach + Failure Notes + OURS_DIGIT_KEYS",
       "error": ""
     },
@@ -256,6 +249,22 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
     },
     {
+      "id": 768247,
+      "title": "OpenAI Skydive",
+      "votes": 1,
+      "comments": 1,
+      "author": "lustchitue",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768247"
+    },
+    {
+      "id": 765426,
+      "title": "A humble feedback so far for \"Generalist Gaming Agent\"",
+      "votes": 13,
+      "comments": 10,
+      "author": "hengck23",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
+    },
+    {
       "id": 768171,
       "title": "Clarification on GPU Usage Restrictions for Competition Participants",
       "votes": 0,
@@ -266,7 +275,7 @@
     {
       "id": 766682,
       "title": "Anyone here considering fine tuning a model?",
-      "votes": 1,
+      "votes": 2,
       "comments": 7,
       "author": "ayush756",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766682"
@@ -350,22 +359,6 @@
       "comments": 6,
       "author": "yinxiaogang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764917"
-    },
-    {
-      "id": 766264,
-      "title": "A straight copy of the 0.429 notebook scores 0.358 for us. What do copies score for others?",
-      "votes": 2,
-      "comments": 0,
-      "author": "amir909",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766264"
-    },
-    {
-      "id": 762534,
-      "title": "Are game-specific controllers for the four sample games within the rules?",
-      "votes": 0,
-      "comments": 8,
-      "author": "mikhailyurasov",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/762534"
     }
   ],
   "pipeline": [
