@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-17 09:36:19 UTC",
-  "last_updated_jst": "2026-12-17 18:36:19 JST",
+  "last_updated_utc": "2026-12-17 16:17:07 UTC",
+  "last_updated_jst": "2026-12-18 01:17:07 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -92,6 +92,14 @@
       "comments": 1,
       "author": "ashleyoldacre",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
+    },
+    {
+      "id": 769176,
+      "title": "Evaluation details - decision cadence, episodes per game, viewport",
+      "votes": 0,
+      "comments": 1,
+      "author": "ecilsi",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769176"
     },
     {
       "id": 765426,
@@ -196,14 +204,6 @@
       "comments": 0,
       "author": "navneetprabhat",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766753"
-    },
-    {
-      "id": 764170,
-      "title": "Anyone tried Lumine2",
-      "votes": 8,
-      "comments": 13,
-      "author": "maniceet",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
     }
   ],
   "pipeline": [
