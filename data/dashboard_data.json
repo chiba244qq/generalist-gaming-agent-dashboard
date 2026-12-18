@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-18 00:17:10 UTC",
-  "last_updated_jst": "2026-12-18 09:17:10 JST",
+  "last_updated_utc": "2026-12-18 06:14:10 UTC",
+  "last_updated_jst": "2026-12-18 15:14:10 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -97,7 +97,7 @@
       "id": 769176,
       "title": "Evaluation details - decision cadence, episodes per game, viewport",
       "votes": 0,
-      "comments": 2,
+      "comments": 3,
       "author": "ecilsi",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769176"
     },
