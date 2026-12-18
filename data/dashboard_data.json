@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-18 13:38:59 UTC",
-  "last_updated_jst": "2026-12-18 22:38:59 JST",
+  "last_updated_utc": "2026-12-18 18:38:15 UTC",
+  "last_updated_jst": "2026-12-19 03:38:15 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -92,6 +92,14 @@
       "comments": 1,
       "author": "ashleyoldacre",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
+    },
+    {
+      "id": 769714,
+      "title": "What 15 submissions taught us about a no-solver agent: LB noise, paired A/B, frozen-screen detection",
+      "votes": 0,
+      "comments": 1,
+      "author": "danielandresmiranda",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769714"
     },
     {
       "id": 769176,
@@ -196,14 +204,6 @@
       "comments": 0,
       "author": "kawasakiniko",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/767388"
-    },
-    {
-      "id": 766753,
-      "title": "Training data on public games",
-      "votes": 3,
-      "comments": 0,
-      "author": "navneetprabhat",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766753"
     }
   ],
   "pipeline": [
