@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-19 13:50:48 UTC",
-  "last_updated_jst": "2026-12-19 22:50:48 JST",
+  "last_updated_utc": "2026-12-19 18:06:05 UTC",
+  "last_updated_jst": "2026-12-20 03:06:05 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -94,6 +94,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
     },
     {
+      "id": 770253,
+      "title": "Hosts: Are Qwen3.8-Flash-Next weights allowed under the winner MIT licence pretrained-model carve-out?",
+      "votes": 0,
+      "comments": 0,
+      "author": "shubhangchakrawarty",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770253"
+    },
+    {
       "id": 769848,
       "title": "Does an unresolved Persona verification affect submissions or prize eligibility in this competition?",
       "votes": 0,
@@ -158,6 +166,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768484"
     },
     {
+      "id": 765399,
+      "title": "Is NVIDIA NitroGen allowed as a pre-trained model?",
+      "votes": 2,
+      "comments": 3,
+      "author": "reecevogel",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765399"
+    },
+    {
       "id": 768171,
       "title": "Clarification on GPU Usage Restrictions for Competition Participants",
       "votes": -3,
@@ -188,22 +204,6 @@
       "comments": 2,
       "author": "neoistheone",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/767994"
-    },
-    {
-      "id": 766900,
-      "title": "Stop Writing Per-Game Hacks: How Game-Agnostic APC Hit 0.392-0.406 LB",
-      "votes": 8,
-      "comments": 0,
-      "author": "reymond88",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766900"
-    },
-    {
-      "id": 767715,
-      "title": "Hardware limits or design?",
-      "votes": 0,
-      "comments": 0,
-      "author": "bayar1",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/767715"
     }
   ],
   "pipeline": [
