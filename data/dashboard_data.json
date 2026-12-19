@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-18 22:37:56 UTC",
-  "last_updated_jst": "2026-12-19 07:37:56 JST",
+  "last_updated_utc": "2026-12-19 01:53:37 UTC",
+  "last_updated_jst": "2026-12-19 10:53:37 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -94,20 +94,20 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
     },
     {
+      "id": 769848,
+      "title": "Does an unresolved Persona verification affect submissions or prize eligibility in this competition?",
+      "votes": 0,
+      "comments": 1,
+      "author": "hunterbenai",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769848"
+    },
+    {
       "id": 769872,
       "title": "Holiday schedule: Slower forum responses through early January",
       "votes": 0,
       "comments": 0,
       "author": "ashleyoldacre",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769872"
-    },
-    {
-      "id": 769848,
-      "title": "Does an unresolved Persona verification affect submissions or prize eligibility in this competition?",
-      "votes": 0,
-      "comments": 0,
-      "author": "hunterbenai",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769848"
     },
     {
       "id": 769714,
