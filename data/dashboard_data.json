@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-19 18:06:05 UTC",
-  "last_updated_jst": "2026-12-20 03:06:05 JST",
+  "last_updated_utc": "2026-12-19 21:53:06 UTC",
+  "last_updated_jst": "2026-12-20 06:53:06 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -88,7 +88,7 @@
     {
       "id": 760722,
       "title": "How to get started + Competition's Official Discord",
-      "votes": 6,
+      "votes": 7,
       "comments": 1,
       "author": "ashleyoldacre",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
@@ -144,7 +144,7 @@
     {
       "id": 765426,
       "title": "A humble feedback so far for \"Generalist Gaming Agent\"",
-      "votes": 16,
+      "votes": 17,
       "comments": 10,
       "author": "hengck23",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
@@ -192,7 +192,7 @@
     {
       "id": 768008,
       "title": "Executable World Models",
-      "votes": 0,
+      "votes": 1,
       "comments": 0,
       "author": "luvdwivedi",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768008"
