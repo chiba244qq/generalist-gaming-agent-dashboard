@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-20 05:53:55 UTC",
-  "last_updated_jst": "2026-12-20 14:53:55 JST",
+  "last_updated_utc": "2026-12-20 11:38:28 UTC",
+  "last_updated_jst": "2026-12-20 20:38:28 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -118,6 +118,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769872"
     },
     {
+      "id": 768484,
+      "title": "Do the public and private game sets include the rhythm genre?",
+      "votes": -1,
+      "comments": 2,
+      "author": "lopure",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768484"
+    },
+    {
       "id": 769714,
       "title": "What 15 submissions taught us about a no-solver agent: LB noise, paired A/B, frozen-screen detection",
       "votes": 1,
@@ -156,14 +164,6 @@
       "comments": 1,
       "author": "lustchitue",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768247"
-    },
-    {
-      "id": 768484,
-      "title": "Do the public and private game sets include the rhythm genre?",
-      "votes": -1,
-      "comments": 0,
-      "author": "lopure",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768484"
     },
     {
       "id": 765399,
