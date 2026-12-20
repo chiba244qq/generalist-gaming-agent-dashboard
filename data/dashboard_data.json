@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-20 16:49:37 UTC",
-  "last_updated_jst": "2026-12-21 01:49:37 JST",
+  "last_updated_utc": "2026-12-20 20:27:36 UTC",
+  "last_updated_jst": "2026-12-21 05:27:36 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -94,12 +94,28 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
     },
     {
+      "id": 770671,
+      "title": "Looking for teammates (0.458 public, ~0.42 mean over 3 runs)",
+      "votes": 0,
+      "comments": 0,
+      "author": "phnghiapro",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770671"
+    },
+    {
       "id": 770253,
       "title": "Hosts: Are Qwen3.8-Flash-Next weights allowed under the winner MIT licence pretrained-model carve-out?",
       "votes": 0,
       "comments": 0,
       "author": "shubhangchakrawarty",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770253"
+    },
+    {
+      "id": 769176,
+      "title": "Evaluation details - decision cadence, episodes per game, viewport",
+      "votes": 0,
+      "comments": 4,
+      "author": "ecilsi",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769176"
     },
     {
       "id": 769848,
@@ -140,14 +156,6 @@
       "comments": 1,
       "author": "aniket0202",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768887"
-    },
-    {
-      "id": 769176,
-      "title": "Evaluation details - decision cadence, episodes per game, viewport",
-      "votes": 0,
-      "comments": 3,
-      "author": "ecilsi",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769176"
     },
     {
       "id": 765426,
@@ -196,14 +204,6 @@
       "comments": 0,
       "author": "luvdwivedi",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768008"
-    },
-    {
-      "id": 767994,
-      "title": "GGA Base415 Think Notebook is still in queued for a long time.",
-      "votes": 0,
-      "comments": 2,
-      "author": "neoistheone",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/767994"
     }
   ],
   "pipeline": [
