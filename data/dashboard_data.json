@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-21 00:11:44 UTC",
-  "last_updated_jst": "2026-12-21 09:11:44 JST",
+  "last_updated_utc": "2026-12-21 06:52:27 UTC",
+  "last_updated_jst": "2026-12-21 15:52:27 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -94,10 +94,18 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
     },
     {
+      "id": 770839,
+      "title": "Is cross-game online learning allowed within a single evaluation run?",
+      "votes": 0,
+      "comments": 0,
+      "author": "kaicedo",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770839"
+    },
+    {
       "id": 770671,
       "title": "Looking for teammates (0.458 public, ~0.42 mean over 3 runs)",
       "votes": 0,
-      "comments": 0,
+      "comments": 2,
       "author": "phnghiapro",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770671"
     },
@@ -196,14 +204,6 @@
       "comments": 7,
       "author": "ayush756",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766682"
-    },
-    {
-      "id": 768008,
-      "title": "Executable World Models",
-      "votes": 0,
-      "comments": 0,
-      "author": "luvdwivedi",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768008"
     }
   ],
   "pipeline": [
