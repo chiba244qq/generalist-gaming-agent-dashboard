@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-21 16:38:01 UTC",
-  "last_updated_jst": "2026-12-22 01:38:01 JST",
+  "last_updated_utc": "2026-12-21 23:27:09 UTC",
+  "last_updated_jst": "2026-12-22 08:27:09 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -23,43 +23,43 @@
     {
       "ref": "tsuyoshichiba/gga-v07-0410-adaptive-digitfix",
       "status": "UNKNOWN",
-      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v07-0410-adaptive-digitfix' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
+      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v07-0410-adaptive-digitfix' (Permission 'kernels.get' was denied). Either no notebook has this slug or your account may not see it. Check the slug against the notebook URL (kaggle.com/code/OWNER/KERNEL-SLUG); for a benchmark task, the benchmark_task_slug from get_benchmark_leaderboard can differ from it, so use the URL. A private notebook must be owned by or shared with the account in your credentials.",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v07-0410-adaptive-digitfix"
     },
     {
       "ref": "tsuyoshichiba/gga-v06-faster-turns-64k",
       "status": "UNKNOWN",
-      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v06-faster-turns-64k' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
+      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v06-faster-turns-64k' (Permission 'kernels.get' was denied). Either no notebook has this slug or your account may not see it. Check the slug against the notebook URL (kaggle.com/code/OWNER/KERNEL-SLUG); for a benchmark task, the benchmark_task_slug from get_benchmark_leaderboard can differ from it, so use the URL. A private notebook must be owned by or shared with the account in your credentials.",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v06-faster-turns-64k"
     },
     {
       "ref": "tsuyoshichiba/gga-v05-turn-mode-stable",
       "status": "UNKNOWN",
-      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v05-turn-mode-stable' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
+      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v05-turn-mode-stable' (Permission 'kernels.get' was denied). Either no notebook has this slug or your account may not see it. Check the slug against the notebook URL (kaggle.com/code/OWNER/KERNEL-SLUG); for a benchmark task, the benchmark_task_slug from get_benchmark_leaderboard can differ from it, so use the URL. A private notebook must be owned by or shared with the account in your credentials.",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v05-turn-mode-stable"
     },
     {
       "ref": "tsuyoshichiba/gga-v04-0429-turn-mode",
       "status": "UNKNOWN",
-      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v04-0429-turn-mode' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
+      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v04-0429-turn-mode' (Permission 'kernels.get' was denied). Either no notebook has this slug or your account may not see it. Check the slug against the notebook URL (kaggle.com/code/OWNER/KERNEL-SLUG); for a benchmark task, the benchmark_task_slug from get_benchmark_leaderboard can differ from it, so use the URL. A private notebook must be owned by or shared with the account in your credentials.",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v04-0429-turn-mode"
     },
     {
       "ref": "tsuyoshichiba/gga-v03-tuned-coach-actor",
       "status": "UNKNOWN",
-      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v03-tuned-coach-actor' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
+      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v03-tuned-coach-actor' (Permission 'kernels.get' was denied). Either no notebook has this slug or your account may not see it. Check the slug against the notebook URL (kaggle.com/code/OWNER/KERNEL-SLUG); for a benchmark task, the benchmark_task_slug from get_benchmark_leaderboard can differ from it, so use the URL. A private notebook must be owned by or shared with the account in your credentials.",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v03-tuned-coach-actor"
     },
     {
       "ref": "tsuyoshichiba/gga-v02-0388-baseline",
       "status": "UNKNOWN",
-      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v02-0388-baseline' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
+      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v02-0388-baseline' (Permission 'kernels.get' was denied). Either no notebook has this slug or your account may not see it. Check the slug against the notebook URL (kaggle.com/code/OWNER/KERNEL-SLUG); for a benchmark task, the benchmark_task_slug from get_benchmark_leaderboard can differ from it, so use the URL. A private notebook must be owned by or shared with the account in your credentials.",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v02-0388-baseline"
     },
     {
       "ref": "tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline",
       "status": "UNKNOWN",
-      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline' (Permission 'kernels.get' was denied). The most likely cause is a wrong kernel slug. The benchmark_task_slug returned by get_benchmark_leaderboard differs from the actual kernel slug — use the slug from the notebook URL (kaggle.com/code/owner/KERNEL-SLUG), not from the leaderboard. It can also occur if the notebook is private.",
+      "failure_message": "Cannot access kernel 'tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline' (Permission 'kernels.get' was denied). Either no notebook has this slug or your account may not see it. Check the slug against the notebook URL (kaggle.com/code/OWNER/KERNEL-SLUG); for a benchmark task, the benchmark_task_slug from get_benchmark_leaderboard can differ from it, so use the URL. A private notebook must be owned by or shared with the account in your credentials.",
       "url": "https://www.kaggle.com/code/tsuyoshichiba/gga-v01-gemma-4-31b-starter-baseline"
     }
   ],
@@ -85,6 +85,14 @@
   ],
   "leaderboard_sample": [],
   "discussions": [
+    {
+      "id": 771151,
+      "title": "Update to Daily Submission Limit",
+      "votes": 3,
+      "comments": 0,
+      "author": "martynaplomecka",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771151"
+    },
     {
       "id": 760722,
       "title": "How to get started + Competition's Official Discord",
@@ -196,14 +204,6 @@
       "comments": 2,
       "author": "lbophc",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768171"
-    },
-    {
-      "id": 766682,
-      "title": "Anyone here considering fine tuning a model?",
-      "votes": 2,
-      "comments": 7,
-      "author": "ayush756",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766682"
     }
   ],
   "pipeline": [
