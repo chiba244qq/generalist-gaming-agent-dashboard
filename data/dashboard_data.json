@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-21 23:27:09 UTC",
-  "last_updated_jst": "2026-12-22 08:27:09 JST",
+  "last_updated_utc": "2026-12-22 05:33:45 UTC",
+  "last_updated_jst": "2026-12-22 14:33:45 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -88,15 +88,15 @@
     {
       "id": 771151,
       "title": "Update to Daily Submission Limit",
-      "votes": 3,
-      "comments": 0,
+      "votes": 5,
+      "comments": 2,
       "author": "martynaplomecka",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771151"
     },
     {
       "id": 760722,
       "title": "How to get started + Competition's Official Discord",
-      "votes": 7,
+      "votes": 8,
       "comments": 1,
       "author": "ashleyoldacre",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
@@ -112,7 +112,7 @@
     {
       "id": 770839,
       "title": "Is cross-game online learning allowed within a single evaluation run?",
-      "votes": 0,
+      "votes": 1,
       "comments": 0,
       "author": "kaicedo",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770839"
@@ -176,7 +176,7 @@
     {
       "id": 765426,
       "title": "A humble feedback so far for \"Generalist Gaming Agent\"",
-      "votes": 18,
+      "votes": 19,
       "comments": 10,
       "author": "hengck23",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
