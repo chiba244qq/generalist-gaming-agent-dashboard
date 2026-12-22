@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-22 13:29:10 UTC",
-  "last_updated_jst": "2026-12-22 22:29:10 JST",
+  "last_updated_utc": "2026-12-22 20:12:47 UTC",
+  "last_updated_jst": "2026-12-23 05:12:47 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -88,8 +88,8 @@
     {
       "id": 771151,
       "title": "Update to Daily Submission Limit",
-      "votes": 7,
-      "comments": 2,
+      "votes": 8,
+      "comments": 3,
       "author": "martynaplomecka",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771151"
     },
@@ -105,7 +105,7 @@
       "id": 770671,
       "title": "Looking for teammates (0.458 public, ~0.42 mean over 3 runs)",
       "votes": 0,
-      "comments": 6,
+      "comments": 8,
       "author": "phnghiapro",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770671"
     },
@@ -134,6 +134,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769176"
     },
     {
+      "id": 768484,
+      "title": "Do the public and private game sets include the rhythm genre?",
+      "votes": -1,
+      "comments": 2,
+      "author": "lopure",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768484"
+    },
+    {
       "id": 769848,
       "title": "Does an unresolved Persona verification affect submissions or prize eligibility in this competition?",
       "votes": 0,
@@ -148,14 +156,6 @@
       "comments": 0,
       "author": "ashleyoldacre",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769872"
-    },
-    {
-      "id": 768484,
-      "title": "Do the public and private game sets include the rhythm genre?",
-      "votes": -1,
-      "comments": 2,
-      "author": "lopure",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768484"
     },
     {
       "id": 769714,
