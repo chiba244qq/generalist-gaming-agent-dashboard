@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-23 16:17:45 UTC",
-  "last_updated_jst": "2026-12-24 01:17:45 JST",
+  "last_updated_utc": "2026-12-23 21:49:52 UTC",
+  "last_updated_jst": "2026-12-24 06:49:52 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -88,7 +88,7 @@
     {
       "id": 771151,
       "title": "Update to Daily Submission Limit",
-      "votes": 8,
+      "votes": 7,
       "comments": 4,
       "author": "martynaplomecka",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771151"
@@ -104,7 +104,7 @@
     {
       "id": 771653,
       "title": "[Bug Report] Team merge submission cap retroactively dropped to 31 after daily limit changed from 5 to 1",
-      "votes": 1,
+      "votes": 3,
       "comments": 1,
       "author": "yinma0902",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
@@ -142,6 +142,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770253"
     },
     {
+      "id": 768484,
+      "title": "Do the public and private game sets include the rhythm genre?",
+      "votes": -1,
+      "comments": 2,
+      "author": "lopure",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768484"
+    },
+    {
       "id": 769176,
       "title": "Evaluation details - decision cadence, episodes per game, viewport",
       "votes": 0,
@@ -150,12 +158,12 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769176"
     },
     {
-      "id": 768484,
-      "title": "Do the public and private game sets include the rhythm genre?",
-      "votes": -1,
-      "comments": 2,
-      "author": "lopure",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768484"
+      "id": 766155,
+      "title": "GGA Practice Pack: three of the 14 games may score 0 for any agent (bounce_back, pulsegrid, a_dark_room)",
+      "votes": 2,
+      "comments": 1,
+      "author": "arizalfirdaus123",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766155"
     },
     {
       "id": 769848,
@@ -196,14 +204,6 @@
       "comments": 10,
       "author": "hengck23",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
-    },
-    {
-      "id": 768247,
-      "title": "OpenAI Skydive",
-      "votes": 0,
-      "comments": 1,
-      "author": "lustchitue",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768247"
     }
   ],
   "pipeline": [
