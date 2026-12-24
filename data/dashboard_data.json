@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-24 09:50:35 UTC",
-  "last_updated_jst": "2026-12-24 18:50:35 JST",
+  "last_updated_utc": "2026-12-24 17:00:44 UTC",
+  "last_updated_jst": "2026-12-25 02:00:44 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -102,6 +102,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
     },
     {
+      "id": 772022,
+      "title": "QuickGameBench - one minute games that focuses on thinking and acting fast",
+      "votes": 5,
+      "comments": 2,
+      "author": "huikang",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022"
+    },
+    {
       "id": 771653,
       "title": "[Bug Report] Team merge submission cap retroactively dropped to 31 after daily limit changed from 5 to 1",
       "votes": 4,
@@ -110,25 +118,25 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
     },
     {
-      "id": 772022,
-      "title": "QuickGameBench - one minute games that focuses on thinking and acting fast",
-      "votes": 2,
+      "id": 772208,
+      "title": "May the first readiness ping wait for model loading beyond 15 minutes?",
+      "votes": 0,
       "comments": 0,
-      "author": "huikang",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022"
+      "author": "jiangxiwu",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772208"
     },
     {
       "id": 770671,
       "title": "Looking for teammates (0.458 public, ~0.42 mean over 3 runs)",
-      "votes": 1,
-      "comments": 18,
+      "votes": 2,
+      "comments": 19,
       "author": "phnghiapro",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770671"
     },
     {
       "id": 766900,
       "title": "Stop Writing Per-Game Hacks: How Game-Agnostic APC Hit 0.392-0.406 LB",
-      "votes": 10,
+      "votes": 12,
       "comments": 1,
       "author": "reymond88",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766900"
@@ -196,14 +204,6 @@
       "comments": 1,
       "author": "danielandresmiranda",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769714"
-    },
-    {
-      "id": 768887,
-      "title": "License Question",
-      "votes": 0,
-      "comments": 1,
-      "author": "aniket0202",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768887"
     }
   ],
   "pipeline": [
