@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-24 17:00:44 UTC",
-  "last_updated_jst": "2026-12-25 02:00:44 JST",
+  "last_updated_utc": "2026-12-24 22:29:03 UTC",
+  "last_updated_jst": "2026-12-25 07:29:03 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -89,7 +89,7 @@
       "id": 771151,
       "title": "Update to Daily Submission Limit",
       "votes": 7,
-      "comments": 4,
+      "comments": 6,
       "author": "martynaplomecka",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771151"
     },
@@ -104,18 +104,26 @@
     {
       "id": 772022,
       "title": "QuickGameBench - one minute games that focuses on thinking and acting fast",
-      "votes": 5,
-      "comments": 2,
+      "votes": 6,
+      "comments": 3,
       "author": "huikang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022"
     },
     {
       "id": 771653,
       "title": "[Bug Report] Team merge submission cap retroactively dropped to 31 after daily limit changed from 5 to 1",
-      "votes": 4,
-      "comments": 2,
+      "votes": 5,
+      "comments": 7,
       "author": "yinma0902",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
+    },
+    {
+      "id": 772260,
+      "title": "\"Kaggle Error\"",
+      "votes": 1,
+      "comments": 1,
+      "author": "conquer0r",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772260"
     },
     {
       "id": 772208,
@@ -196,14 +204,6 @@
       "comments": 0,
       "author": "ashleyoldacre",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769872"
-    },
-    {
-      "id": 769714,
-      "title": "What 15 submissions taught us about a no-solver agent: LB noise, paired A/B, frozen-screen detection",
-      "votes": 1,
-      "comments": 1,
-      "author": "danielandresmiranda",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769714"
     }
   ],
   "pipeline": [
