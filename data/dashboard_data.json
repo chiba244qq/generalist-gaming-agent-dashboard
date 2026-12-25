@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-25 09:53:12 UTC",
-  "last_updated_jst": "2026-12-25 18:53:12 JST",
+  "last_updated_utc": "2026-12-25 17:03:19 UTC",
+  "last_updated_jst": "2026-12-26 02:03:19 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -88,7 +88,7 @@
     {
       "id": 771151,
       "title": "Update to Daily Submission Limit",
-      "votes": 7,
+      "votes": 8,
       "comments": 6,
       "author": "martynaplomecka",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771151"
@@ -104,8 +104,8 @@
     {
       "id": 772022,
       "title": "QuickGameBench - one minute games that focuses on thinking fast",
-      "votes": 6,
-      "comments": 4,
+      "votes": 9,
+      "comments": 5,
       "author": "huikang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022"
     },
