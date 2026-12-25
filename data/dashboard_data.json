@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-25 02:53:53 UTC",
-  "last_updated_jst": "2026-12-25 11:53:53 JST",
+  "last_updated_utc": "2026-12-25 09:53:12 UTC",
+  "last_updated_jst": "2026-12-25 18:53:12 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -118,6 +118,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
     },
     {
+      "id": 772422,
+      "title": "Looking for teammates | 0.380 public LB | Generalist Gaming Agent",
+      "votes": 0,
+      "comments": 0,
+      "author": "vinsymoyya",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772422"
+    },
+    {
       "id": 772260,
       "title": "\"Kaggle Error\"",
       "votes": 1,
@@ -196,14 +204,6 @@
       "comments": 1,
       "author": "hunterbenai",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769848"
-    },
-    {
-      "id": 769872,
-      "title": "Holiday schedule: Slower forum responses through early January",
-      "votes": 0,
-      "comments": 0,
-      "author": "ashleyoldacre",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769872"
     }
   ],
   "pipeline": [
