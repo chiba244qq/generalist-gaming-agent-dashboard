@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-25 22:28:58 UTC",
-  "last_updated_jst": "2026-12-26 07:28:58 JST",
+  "last_updated_utc": "2026-12-26 02:45:42 UTC",
+  "last_updated_jst": "2026-12-26 11:45:42 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -88,7 +88,7 @@
     {
       "id": 771151,
       "title": "Update to Daily Submission Limit",
-      "votes": 8,
+      "votes": 9,
       "comments": 6,
       "author": "martynaplomecka",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771151"
@@ -104,7 +104,7 @@
     {
       "id": 772022,
       "title": "QuickGameBench - one minute games that focuses on thinking fast",
-      "votes": 10,
+      "votes": 11,
       "comments": 5,
       "author": "huikang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022"
@@ -112,7 +112,7 @@
     {
       "id": 771653,
       "title": "[Bug Report] Team merge submission cap retroactively dropped to 31 after daily limit changed from 5 to 1",
-      "votes": 6,
+      "votes": 7,
       "comments": 7,
       "author": "yinma0902",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
