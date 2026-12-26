@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-26 09:25:57 UTC",
-  "last_updated_jst": "2026-12-26 18:25:57 JST",
+  "last_updated_utc": "2026-12-26 16:00:45 UTC",
+  "last_updated_jst": "2026-12-27 01:00:45 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -88,7 +88,7 @@
     {
       "id": 771151,
       "title": "Update to Daily Submission Limit",
-      "votes": 9,
+      "votes": 10,
       "comments": 6,
       "author": "martynaplomecka",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771151"
@@ -116,6 +116,14 @@
       "comments": 7,
       "author": "yinma0902",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
+    },
+    {
+      "id": 772840,
+      "title": "Do all evaluation games fit their window?",
+      "votes": 0,
+      "comments": 0,
+      "author": "mikhailyurasov",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772840"
     },
     {
       "id": 772422,
@@ -196,14 +204,6 @@
       "comments": 4,
       "author": "ecilsi",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769176"
-    },
-    {
-      "id": 769848,
-      "title": "Does an unresolved Persona verification affect submissions or prize eligibility in this competition?",
-      "votes": 0,
-      "comments": 1,
-      "author": "hunterbenai",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769848"
     }
   ],
   "pipeline": [
