@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-26 20:38:26 UTC",
-  "last_updated_jst": "2026-12-27 05:38:26 JST",
+  "last_updated_utc": "2026-12-27 00:22:08 UTC",
+  "last_updated_jst": "2026-12-27 09:22:08 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -118,6 +118,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
     },
     {
+      "id": 772997,
+      "title": "Public LB without the 4 sample-game solvers",
+      "votes": 0,
+      "comments": 1,
+      "author": "rayanbabur",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772997"
+    },
+    {
       "id": 772840,
       "title": "Do all evaluation games fit their window?",
       "votes": 0,
@@ -128,7 +136,7 @@
     {
       "id": 772422,
       "title": "Looking for teammates | 0.380 public LB | Generalist Gaming Agent",
-      "votes": 0,
+      "votes": 1,
       "comments": 0,
       "author": "vinsymoyya",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772422"
@@ -196,14 +204,6 @@
       "comments": 2,
       "author": "lopure",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/768484"
-    },
-    {
-      "id": 769176,
-      "title": "Evaluation details - decision cadence, episodes per game, viewport",
-      "votes": 0,
-      "comments": 4,
-      "author": "ecilsi",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769176"
     }
   ],
   "pipeline": [
