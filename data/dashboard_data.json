@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-28 04:47:34 UTC",
-  "last_updated_jst": "2026-12-28 13:47:34 JST",
+  "last_updated_utc": "2026-12-28 13:54:25 UTC",
+  "last_updated_jst": "2026-12-28 22:54:25 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -112,7 +112,7 @@
     {
       "id": 772022,
       "title": "QuickGameBench - one minute games that focuses on thinking fast",
-      "votes": 13,
+      "votes": 14,
       "comments": 5,
       "author": "huikang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022"
@@ -124,6 +124,14 @@
       "comments": 7,
       "author": "yinma0902",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
+    },
+    {
+      "id": 770671,
+      "title": "Looking for teammates (0.458 public, ~0.42 mean over 3 runs)",
+      "votes": 2,
+      "comments": 23,
+      "author": "phnghiapro",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770671"
     },
     {
       "id": 772840,
@@ -164,14 +172,6 @@
       "comments": 0,
       "author": "jiangxiwu",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772208"
-    },
-    {
-      "id": 770671,
-      "title": "Looking for teammates (0.458 public, ~0.42 mean over 3 runs)",
-      "votes": 2,
-      "comments": 19,
-      "author": "phnghiapro",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770671"
     },
     {
       "id": 766295,
