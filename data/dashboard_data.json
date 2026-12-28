@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-27 23:29:11 UTC",
-  "last_updated_jst": "2026-12-28 08:29:11 JST",
+  "last_updated_utc": "2026-12-28 04:47:34 UTC",
+  "last_updated_jst": "2026-12-28 13:47:34 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -89,7 +89,7 @@
       "id": 771151,
       "title": "Update to Daily Submission Limit",
       "votes": 10,
-      "comments": 6,
+      "comments": 7,
       "author": "martynaplomecka",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771151"
     },
