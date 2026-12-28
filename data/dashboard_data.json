@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-28 13:54:25 UTC",
-  "last_updated_jst": "2026-12-28 22:54:25 JST",
+  "last_updated_utc": "2026-12-28 23:39:19 UTC",
+  "last_updated_jst": "2026-12-29 08:39:19 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -88,8 +88,8 @@
     {
       "id": 771151,
       "title": "Update to Daily Submission Limit",
-      "votes": 10,
-      "comments": 7,
+      "votes": 11,
+      "comments": 8,
       "author": "martynaplomecka",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771151"
     },
@@ -100,6 +100,14 @@
       "comments": 1,
       "author": "ashleyoldacre",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/760722"
+    },
+    {
+      "id": 771653,
+      "title": "[Bug Report] Team merge submission cap retroactively dropped to 31 after daily limit changed from 5 to 1",
+      "votes": 8,
+      "comments": 9,
+      "author": "yinma0902",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
     },
     {
       "id": 772997,
@@ -118,12 +126,12 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022"
     },
     {
-      "id": 771653,
-      "title": "[Bug Report] Team merge submission cap retroactively dropped to 31 after daily limit changed from 5 to 1",
-      "votes": 8,
-      "comments": 7,
-      "author": "yinma0902",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
+      "id": 773819,
+      "title": "Sharing my code: a public repo for a small agent with no model (MIT)",
+      "votes": 0,
+      "comments": 0,
+      "author": "owenpkent",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/773819"
     },
     {
       "id": 770671,
@@ -182,28 +190,20 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766295"
     },
     {
+      "id": 764170,
+      "title": "Anyone tried Lumine2",
+      "votes": 10,
+      "comments": 14,
+      "author": "maniceet",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
+    },
+    {
       "id": 766900,
       "title": "Stop Writing Per-Game Hacks: How Game-Agnostic APC Hit 0.392-0.406 LB",
       "votes": 12,
       "comments": 1,
       "author": "reymond88",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766900"
-    },
-    {
-      "id": 766155,
-      "title": "GGA Practice Pack: three of the 14 games may score 0 for any agent (bounce_back, pulsegrid, a_dark_room)",
-      "votes": 4,
-      "comments": 3,
-      "author": "arizalfirdaus123",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766155"
-    },
-    {
-      "id": 770839,
-      "title": "Is cross-game online learning allowed within a single evaluation run?",
-      "votes": 1,
-      "comments": 0,
-      "author": "kaicedo",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770839"
     }
   ],
   "pipeline": [
