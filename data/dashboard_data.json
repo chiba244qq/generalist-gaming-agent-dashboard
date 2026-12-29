@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-29 05:55:28 UTC",
-  "last_updated_jst": "2026-12-29 14:55:28 JST",
+  "last_updated_utc": "2026-12-29 14:33:25 UTC",
+  "last_updated_jst": "2026-12-29 23:33:25 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -105,7 +105,7 @@
       "id": 771653,
       "title": "[Bug Report] Team merge submission cap retroactively dropped to 31 after daily limit changed from 5 to 1",
       "votes": 8,
-      "comments": 10,
+      "comments": 11,
       "author": "yinma0902",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
     },
@@ -126,10 +126,18 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022"
     },
     {
+      "id": 772840,
+      "title": "Do all evaluation games fit their window?",
+      "votes": 2,
+      "comments": 1,
+      "author": "mikhailyurasov",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772840"
+    },
+    {
       "id": 773819,
       "title": "Sharing my code: a public repo for a small agent with no model (MIT)",
       "votes": 1,
-      "comments": 0,
+      "comments": 1,
       "author": "owenpkent",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/773819"
     },
@@ -140,14 +148,6 @@
       "comments": 23,
       "author": "phnghiapro",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770671"
-    },
-    {
-      "id": 772840,
-      "title": "Do all evaluation games fit their window?",
-      "votes": 1,
-      "comments": 0,
-      "author": "mikhailyurasov",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772840"
     },
     {
       "id": 772422,
@@ -168,7 +168,7 @@
     {
       "id": 765426,
       "title": "A humble feedback so far for \"Generalist Gaming Agent\"",
-      "votes": 19,
+      "votes": 20,
       "comments": 11,
       "author": "hengck23",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
@@ -180,6 +180,14 @@
       "comments": 0,
       "author": "jiangxiwu",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772208"
+    },
+    {
+      "id": 766155,
+      "title": "GGA Practice Pack: three of the 14 games may score 0 for any agent (bounce_back, pulsegrid, a_dark_room)",
+      "votes": 4,
+      "comments": 4,
+      "author": "arizalfirdaus123",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766155"
     },
     {
       "id": 766295,
@@ -196,14 +204,6 @@
       "comments": 14,
       "author": "maniceet",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/764170"
-    },
-    {
-      "id": 766900,
-      "title": "Stop Writing Per-Game Hacks: How Game-Agnostic APC Hit 0.392-0.406 LB",
-      "votes": 12,
-      "comments": 1,
-      "author": "reymond88",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766900"
     }
   ],
   "pipeline": [
