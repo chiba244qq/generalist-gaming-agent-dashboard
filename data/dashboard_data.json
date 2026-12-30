@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-30 10:18:17 UTC",
-  "last_updated_jst": "2026-12-30 19:18:17 JST",
+  "last_updated_utc": "2026-12-30 18:16:24 UTC",
+  "last_updated_jst": "2026-12-31 03:16:24 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -104,7 +104,7 @@
     {
       "id": 772022,
       "title": "QuickGameBench - one minute games that focuses on thinking fast",
-      "votes": 15,
+      "votes": 16,
       "comments": 6,
       "author": "huikang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022"
@@ -116,6 +116,14 @@
       "comments": 11,
       "author": "yinma0902",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
+    },
+    {
+      "id": 774751,
+      "title": "Loading a big model inside the 900 s limit: disk speed matters more than GPU speed",
+      "votes": 0,
+      "comments": 0,
+      "author": "adiltajdar",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/774751"
     },
     {
       "id": 774266,
@@ -150,6 +158,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/773819"
     },
     {
+      "id": 772422,
+      "title": "Looking for teammates | 0.380 public LB | Generalist Gaming Agent",
+      "votes": 1,
+      "comments": 4,
+      "author": "vinsymoyya",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772422"
+    },
+    {
       "id": 770671,
       "title": "Looking for teammates (0.458 public, ~0.42 mean over 3 runs)",
       "votes": 2,
@@ -174,14 +190,6 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
     },
     {
-      "id": 772422,
-      "title": "Looking for teammates | 0.380 public LB | Generalist Gaming Agent",
-      "votes": 1,
-      "comments": 1,
-      "author": "vinsymoyya",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772422"
-    },
-    {
       "id": 769714,
       "title": "What 15 submissions taught us about a no-solver agent: LB noise, paired A/B, frozen-screen detection",
       "votes": 1,
@@ -190,20 +198,12 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769714"
     },
     {
-      "id": 772208,
-      "title": "May the first readiness ping wait for model loading beyond 15 minutes?",
-      "votes": 0,
-      "comments": 0,
-      "author": "jiangxiwu",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772208"
-    },
-    {
-      "id": 766155,
-      "title": "GGA Practice Pack: three of the 14 games may score 0 for any agent (bounce_back, pulsegrid, a_dark_room)",
-      "votes": 4,
-      "comments": 4,
-      "author": "arizalfirdaus123",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766155"
+      "id": 766682,
+      "title": "Anyone here considering fine tuning a model?",
+      "votes": 2,
+      "comments": 9,
+      "author": "ayush756",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766682"
     }
   ],
   "pipeline": [
