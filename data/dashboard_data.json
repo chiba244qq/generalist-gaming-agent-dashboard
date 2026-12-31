@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2026-12-31 00:19:30 UTC",
-  "last_updated_jst": "2026-12-31 09:19:30 JST",
+  "last_updated_utc": "2026-12-31 07:41:51 UTC",
+  "last_updated_jst": "2026-12-31 16:41:51 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -104,10 +104,18 @@
     {
       "id": 772022,
       "title": "QuickGameBench - one minute games that focuses on thinking fast",
-      "votes": 16,
+      "votes": 17,
       "comments": 6,
       "author": "huikang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022"
+    },
+    {
+      "id": 774937,
+      "title": "22 submissions, no proven gain: lessons from a solver-free game agent",
+      "votes": 1,
+      "comments": 1,
+      "author": "madjidd",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/774937"
     },
     {
       "id": 771653,
@@ -158,20 +166,20 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/773819"
     },
     {
+      "id": 770671,
+      "title": "Looking for teammates (0.458 public, ~0.42 mean over 3 runs)",
+      "votes": 2,
+      "comments": 27,
+      "author": "phnghiapro",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770671"
+    },
+    {
       "id": 772422,
       "title": "Looking for teammates | 0.380 public LB | Generalist Gaming Agent",
       "votes": 1,
       "comments": 4,
       "author": "vinsymoyya",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772422"
-    },
-    {
-      "id": 770671,
-      "title": "Looking for teammates (0.458 public, ~0.42 mean over 3 runs)",
-      "votes": 2,
-      "comments": 25,
-      "author": "phnghiapro",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770671"
     },
     {
       "id": 772260,
@@ -196,14 +204,6 @@
       "comments": 2,
       "author": "danielandresmiranda",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/769714"
-    },
-    {
-      "id": 766682,
-      "title": "Anyone here considering fine tuning a model?",
-      "votes": 2,
-      "comments": 9,
-      "author": "ayush756",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/766682"
     }
   ],
   "pipeline": [
