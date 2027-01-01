@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2027-01-01 02:26:41 UTC",
-  "last_updated_jst": "2027-01-01 11:26:41 JST",
+  "last_updated_utc": "2027-01-01 10:41:25 UTC",
+  "last_updated_jst": "2027-01-01 19:41:25 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -118,20 +118,20 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/774937"
     },
     {
+      "id": 774751,
+      "title": "Loading a big model inside the 900 s limit: disk speed matters more than GPU speed",
+      "votes": 1,
+      "comments": 1,
+      "author": "adiltajdar",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/774751"
+    },
+    {
       "id": 771653,
       "title": "[Bug Report] Team merge submission cap retroactively dropped to 31 after daily limit changed from 5 to 1",
       "votes": 8,
       "comments": 11,
       "author": "yinma0902",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/771653"
-    },
-    {
-      "id": 774751,
-      "title": "Loading a big model inside the 900 s limit: disk speed matters more than GPU speed",
-      "votes": 1,
-      "comments": 0,
-      "author": "adiltajdar",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/774751"
     },
     {
       "id": 774266,
