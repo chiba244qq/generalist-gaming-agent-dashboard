@@ -1,7 +1,7 @@
 {
   "competition": "generalist-gaming-agent",
-  "last_updated_utc": "2027-01-01 18:43:45 UTC",
-  "last_updated_jst": "2027-01-02 03:43:45 JST",
+  "last_updated_utc": "2027-01-02 00:28:31 UTC",
+  "last_updated_jst": "2027-01-02 09:28:31 JST",
   "deadline_utc": "2027-03-01 23:59:00 UTC",
   "active_job": null,
   "my_team": {
@@ -112,26 +112,18 @@
     {
       "id": 772022,
       "title": "QuickGameBench - one minute games that focuses on thinking fast",
-      "votes": 17,
+      "votes": 18,
       "comments": 6,
       "author": "huikang",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772022"
     },
     {
-      "id": 775634,
-      "title": "114 public models in one blend: the one it misses most ranks 105th alone",
+      "id": 775679,
+      "title": "this competition is similar to ARC-AGI3",
       "votes": 0,
       "comments": 0,
-      "author": "abishek9324",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/775634"
-    },
-    {
-      "id": 775630,
-      "title": "24 offline practice games with scores, and a tool that tells you if a change really helped",
-      "votes": 0,
-      "comments": 0,
-      "author": "abishek9324",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/775630"
+      "author": "shojapan",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/775679"
     },
     {
       "id": 774751,
@@ -158,6 +150,14 @@
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/770671"
     },
     {
+      "id": 772840,
+      "title": "Do all evaluation games fit their window?",
+      "votes": 3,
+      "comments": 1,
+      "author": "mikhailyurasov",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772840"
+    },
+    {
       "id": 774266,
       "title": "Clarification on LLM distillation and synthetic data sharing",
       "votes": -1,
@@ -172,14 +172,6 @@
       "comments": 5,
       "author": "rayanbabur",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772997"
-    },
-    {
-      "id": 772840,
-      "title": "Do all evaluation games fit their window?",
-      "votes": 2,
-      "comments": 1,
-      "author": "mikhailyurasov",
-      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772840"
     },
     {
       "id": 773819,
@@ -204,6 +196,14 @@
       "comments": 2,
       "author": "conquer0r",
       "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/772260"
+    },
+    {
+      "id": 765426,
+      "title": "A humble feedback so far for \"Generalist Gaming Agent\"",
+      "votes": 21,
+      "comments": 12,
+      "author": "hengck23",
+      "url": "https://www.kaggle.com/competitions/generalist-gaming-agent/discussion/765426"
     }
   ],
   "pipeline": [
